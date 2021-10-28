@@ -10,5 +10,5 @@
 # Advanced usage
 
 + [[Constructing DomTemplate objects]]
-+ [[Difference between `innerText` and `innerHTML`]]
++ [[Difference between innerText and innerHTML]]
 + [[Binding objects]]
