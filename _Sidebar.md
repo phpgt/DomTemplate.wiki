@@ -7,6 +7,8 @@
 + [Using objects to represent bindable data](objects)
 + [Template pages using Partial HTML](partials)
 
-# More information
+# Advanced usage
 
 + [[Constructing DomTemplate objects]]
++ [[Difference between `innerText` and `innerHTML`]]
++ [[Binding objects]]
