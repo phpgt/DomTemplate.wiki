@@ -20,7 +20,30 @@ What's happening in this example is the `<h1>` element is having its `textConten
 
 On any element that you wish to bind data to, an _bind attribute_ can be set that is made up of the following:
 
-+ a **key** starting with `data-bind`
++ the attribute name starting with `data-bind`
 + followed by a colon
-+ followed by what property to bind to
-+ optionally, a bind key can be supplied as the attribute's value 
++ followed by the _bind property_ - what property to bind to
++ optionally, a _bind key_ can be supplied as the attribute's value
+
+### Bind properties
+
+Here is a list of the bind properties that have special behaviour:
+
++ `text`, `innertext`, `inner-text`, `text-content` and `text-content` are synonyms that will set the `textContent` of the element
++ `html`, `inner-html` and `innerhtml` are synonyms that will set the `innerHTML` of the element (what's the [[difference between innerText and innerHTML]]?)
++ `class` will either **add** a value to the `classList` of the element, or using _modifier characters_ can toggle the presence of a class in the list
++ `table` will bind data to rows and cells, maintaining integrity with any headers specified on the table. [[Tables]] are explained in more depth in their own section.
+
+Additionally to the above list, any bind property can be used to set the attribute value to the bound value with optional usage of _modifier characters_.
+
+### Examples
+
++ `<h1 data-bind:text>Name</h1>` - the _bind property_ is `text`, and there is no _bind key_ specified. A value can be passed to the `bindValue` method, which will set the `h1`'s innerText. The value passed must be a `string` or `Stringable` object.
++ `<input name="user" data-bind:value="username" required />` - the _bind property_ is `value`, and the _bind key_ is specified as `username`.
++ `<img src="/blank.png" alt="Profile image" data-bind:src="profileImage" />` - the _bind property_ is `src`, and the _bind key_ is specified as `profileImage`.
++ `<li class="menu-option" data-bind:class=":selected"><a href="/contact">Contact us</a></li>` - the _bind property_ is `class` and the _bind key_ is `selected`, with a boolean _bind modifier_. More about bind modifiers later in this section.
+
+#### 
+
+### Bind keys
+
