@@ -4,11 +4,11 @@ Directly manipulating the DOM in your code can lead to tightly coupling the logi
 
 ## Main functionality
 
-+ [Bind data to HTML elements with `data-bind` attributes.](binding)
-+ [Inject data into HTML with `{{curly braces}}`.](injection)
-+ [Bind lists of data with `data-template` attributes.](lists)
-+ [Bind tabular data into HTML tables.](tables)
-+ [Using objects to represent bindable data.](objects)
-+ [Template pages using Partial HTML.](partials)
++ [Bind data to HTML elements with `data-bind` attributes](binding)
++ [Inject data into HTML with `{{curly braces}}`](injection)
++ [Bind lists of data with `data-template` attributes](lists)
++ [Bind tabular data into HTML tables](tables)
++ [Using objects to represent bindable data](objects)
++ [Template pages using Partial HTML](partials)
 
 [dom]: https://www.php.gt/dom
