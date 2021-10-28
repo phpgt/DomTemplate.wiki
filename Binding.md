@@ -16,6 +16,11 @@ function example(DocumentBinder $binder):void {
 
 What's happening in this example is the `<h1>` element is having its `textContent` set to `Cody`. You may choose to only bind the value under certain circumstances, like if the user has clicked a button for example. If the `bindValue()` method isn't called, the `textContent` of the element remains as `Name`. This allows default values to be set in the HTML source.
 
-## Breakdown of a `data-bind` attribute
+## The `data-bind` attribute
 
-On any element that you wish to bind data to, an attribute must be set that starts with `data-bind`, followed by a colon
+On any element that you wish to bind data to, an _bind attribute_ can be set that is made up of the following:
+
++ a **key** starting with `data-bind`
++ followed by a colon
++ followed by what property to bind to
++ optionally, a bind key can be supplied as the attribute's value 
