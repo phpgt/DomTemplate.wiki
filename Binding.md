@@ -51,4 +51,12 @@ Adding a bind key to a bind attribute is optional. When `$binder->bindValue($val
 
 When elements have a bind key, they can be bound by calling `$binder->bindKeyValue($key, $value);`, where `$key` is the name of the bind key to set. This technique allows a single element to set multiple bind properties, but also enables us to use more advanced DOM Template functionality.
 
-Rather than setting each key and value with individual calls to the `bindKeyValue` function, it's possible to pass a key-value-pair data structure to the `bindData` function.
+Rather than setting each key and value with individual calls to the `bindKeyValue` function, it's possible to pass a key-value-pair data structure to the [`bindData` function](#bind-functions).
+
+### Bind functions
+
+// TODO: bindValue
+// TODO: bindKeyValue
+// TODO: bindData
+// TODO: bindTable
+// TODO: bindList
