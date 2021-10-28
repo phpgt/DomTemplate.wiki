@@ -18,7 +18,7 @@ What's happening in this example is the `<h1>` element is having its `textConten
 
 ## The `data-bind` attribute
 
-On any element that you wish to bind data to, an _bind attribute_ can be set that is made up of the following:
+On any element that you wish to bind data to, a _bind attribute_ can be set that is made up of the following:
 
 + the attribute name starting with `data-bind`
 + followed by a colon
@@ -34,16 +34,17 @@ Here is a list of the bind properties that have special behaviour:
 + `class` will either **add** a value to the `classList` of the element, or using _modifier characters_ can toggle the presence of a class in the list
 + `table` will bind data to rows and cells, maintaining integrity with any headers specified on the table. [[Tables]] are explained in more depth in their own section.
 
-Additionally to the above list, any bind property can be used to set the attribute value to the bound value with optional usage of _modifier characters_.
+Additionally to the above list, any bind property can be used to set the corresponding element attribute to the bound value with optional usage of _modifier characters_.
 
 ### Examples
 
-+ `<h1 data-bind:text>Name</h1>` - the _bind property_ is `text`, and there is no _bind key_ specified. A value can be passed to the `bindValue` method, which will set the `h1`'s innerText. The value passed must be a `string` or `Stringable` object.
++ `<h1 data-bind:text>Name</h1>` - the _bind property_ is `text`, and there is no _bind key_ specified. A value can be passed to the `bindValue` method, which will set the `h1`'s innerText. The value passed must be a `string` or `Stringable` object, or a `callable` that returns a `string`/`Stringable`.
 + `<input name="user" data-bind:value="username" required />` - the _bind property_ is `value`, and the _bind key_ is specified as `username`.
 + `<img src="/blank.png" alt="Profile image" data-bind:src="profileImage" />` - the _bind property_ is `src`, and the _bind key_ is specified as `profileImage`.
 + `<li class="menu-option" data-bind:class=":selected"><a href="/contact">Contact us</a></li>` - the _bind property_ is `class` and the _bind key_ is `selected`, with a boolean _bind modifier_. More about bind modifiers later in this section.
 
-#### 
-
 ### Bind keys
 
+Adding a bind key to a bind attribute is optional. When `bindValue($value)` is called, it will set the value on any element in the Document that has a keyless bind attribute. It's possible to pass a context element as the second parameter like this: `bindValue($value, $element)`, which can be used to reduce the scope of what elements are bound, but there are many other possibilities available by adding a bind key.
+
+Bind keys are the optional value of the `data-bind` attribute on an element. 
