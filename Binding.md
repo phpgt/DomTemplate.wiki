@@ -1,6 +1,6 @@
 One of the most common usages of DomTemplate is to bind data to the document. DomTemplate uses `data-bind` attributes on HTML elements to indicate what, where and how to bind data.
 
-All examples in this section assume an `HTMLDocument` object is created with the example HTML and passed to the `DocumentBinder` constructor. Learn more about [[constructing DomTemplate objects]].
+All examples in this section assume an `HTMLDocument` object is construced and passed to the `DocumentBinder` constructor. Learn more about [[constructing DomTemplate objects]].
 
 ## Simplest example
 
