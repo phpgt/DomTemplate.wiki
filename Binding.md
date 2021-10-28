@@ -56,7 +56,11 @@ Rather than setting each key and value with individual calls to the `bindKeyValu
 ### Bind functions
 
 // TODO: bindValue
+
 // TODO: bindKeyValue
+
 // TODO: bindData
+
 // TODO: bindTable
+
 // TODO: bindList
