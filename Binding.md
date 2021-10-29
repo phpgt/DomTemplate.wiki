@@ -4,6 +4,8 @@ All examples in this section assume an `HTMLDocument` object is construced and p
 
 ## Simplest example
 
+For more advanced examples, see the end of this section.
+
 ```html
 <h1 data-bind:text>Name</h1>
 ```
