@@ -63,8 +63,8 @@ To keep this documentation easy to read, type aliases (or _typedef_s) `BindableV
 
 + `BindableValue` can be a `string`, `Stringable` or `callable():string|Stringable` - the actual value that will be bound to the Document. You may pass a scalar value such as an `int` and PHP will cast the value to a string prior to binding. If a callable is passed, it will be called once at the time of binding, and the `string` value of what is returned will be used for binding.
 + `BindableKVP` can be an associative `array`, `ArrayAccess`, `object` with public parameters, or an `object` with one or more `Bind` Attributes. Values of the array, object properties or return types of the object's methods must be `BindableValue`. See [[binding objects]] for more information on how to use instances of your application's classes to bind to the Document.
-+ `BindableTable` can be an `iterator<int, array<int, BindableValue>>`, `iterator<int, array<int|string, BindableValue>>` or `iterator<array<int, BindableValue>>>`. See [[tables]] for more information on working with table binding.
-+ `BindableList` can be an `iterator<BindableKVP>`. See [[lists]] for more information on working with list binding.
++ `BindableTable` can be an `iterator<int, array<int, BindableValue>>`, `iterator<int, array<int|string, BindableValue>>` or `iterator<array<int, BindableValue>>>`. See [[binding tables]] for more information.
++ `BindableList` can be an `iterator<BindableKVP>`. See [[binding lists]] for more information.
 
 #### `bindValue(BindableValue $value, ?HTMLElement $context = null):void`
 
