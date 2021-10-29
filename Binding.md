@@ -93,7 +93,11 @@ To keep this documentation easy to read, type aliases (or _typedef_s) `BindableV
 + `BindableTable` can be an `iterator<int, array<int, BindableValue>>`, `iterator<int, array<int|string, BindableValue>>` or `iterator<array<int, BindableValue>>>`. See [[binding tables]] for more information.
 + `BindableList` can be an `iterator<BindableKVP>`. See [[binding lists]] for more information.
 
+With all bind functions, the last parameter is an optional `HTMLElement` called $context`, which defines the scope of where the binding will occur. Passing an `HTMLElement` object will only bind elements within the tree of that Element. Leave the parameter unset to have the scope set to the whole Document.
+
 #### `bindValue(BindableValue $value, ?HTMLElement $context = null):void`
+
+Calling `bindValue` will set the string representation of `$value` anywhere within the `$context` that there is a `data-bind` attribute that has no bind key (no value to the `data-bind` attribute).
 
 #### `bindKeyValue(string $key, BindableValue $value, ?HTMLElement $context = null):void`
 
