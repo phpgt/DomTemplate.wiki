@@ -165,7 +165,9 @@ With all bind functions, the last parameter is an optional `HTMLElement` called 
 
 Note: in all examples in this section, we assume a call to `DocumentBinder::cleanDatasets()` is made before the Document is rendered. This removes all `data-bind` attributes.
 
-#### `bindValue(BindableValue $value, ?HTMLElement $context = null):void`
+#### bindValue
+
+`DocumentBinder::bindValue(BindableValue $value, ?HTMLElement $context = null):void`
 
 Calling `bindValue` will set the string representation of `$value` anywhere within the `$context` that there is a `data-bind` attribute that has no bind key (no value to the `data-bind` attribute).
 
@@ -191,7 +193,9 @@ Output HTML:
 <p>This is an updated example</p>
 ```
 
-#### `bindKeyValue(string $key, BindableValue $value, ?HTMLElement $context = null):void`
+#### bindKeyValue
+
+`DocumentBinder::bindKeyValue(string $key, BindableValue $value, ?HTMLElement $context = null):void`
 
 Calling `bindKeyValue` will set the string representation of `$value` anywhere within the `$context` that there is a `data-bind` attribute that has a bind key matching `$key`.
 
@@ -217,7 +221,9 @@ Output HTML:
 <h1>Hello, <span>Cody</span>!</h1>
 ```
 
-#### `bindData(BindableKVP $data, ?HTMLElement $context = null):void`
+#### bindData
+
+`DocumentBinder::bindData(BindableKVP $data, ?HTMLElement $context = null):void`
 
 When you have a data stricture that contains multiple key-value-pairs, you can call the `bindData` function to set each key-value-pair in one operation.
 
@@ -265,8 +271,20 @@ Output HTML:
 </div>
 ```
 
-#### `bindTable(BindableTable $tableData, ?HTMLElement $context = null):void`
+#### bindTable
 
-#### `bindList(BindableList $listData, ?HTMLElement $context = null):int`
+`DocumentBinder::bindTable(BindableTable $tableData, ?HTMLElement $context = null):void`
 
-#### `bindListCallback(BindableList $listData, callable $callback, ?HTMLElement $context = null):int`
+// TODO.
+
+#### bindList
+
+`DocumentBinder::bindList(BindableList $listData, ?HTMLElement $context = null):int`
+
+// TODO.
+
+#### bindListCallback
+
+`DocumentBinder::bindListCallback(BindableList $listData, callable $callback, ?HTMLElement $context = null):int`
+
+// TODO.
