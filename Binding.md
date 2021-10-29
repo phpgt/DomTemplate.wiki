@@ -55,18 +55,25 @@ Rather than setting each key and value with individual calls to the `bindKeyValu
 
 ### Bind functions
 
-With an instance of the `DocumentBinder`, the following bind functions are available to you: `bindValue($value, [$context])`, `bindKeyValue($key, $value, [$context])`, `bindData($kvp, [$context])`, `bindTable($tableData, [$context])`, `bindList($list, [$context])` and `bindListCallback($list, $callback, [$context])`.
+On any instance of the `DocumentBinder`, the following bind functions are available to you: `bindValue($value, [$context])`, `bindKeyValue($key, $value, [$context])`, `bindData($kvp, [$context])`, `bindTable($tableData, [$context])`, `bindList($list, [$context])` and `bindListCallback($list, $callback, [$context])`.
 
 All functions take appropriate arguments for binding the type of data they deal with, along with an optional `$context` argument, which allows you to pass an `HTMLElement` to restrict the scope of the binding within the document.
 
-#### `bindValue(string|callable():string $value, ?HTMLElement $context = null):void`
+To keep this documentation easy to read, type aliases (or _typedef_s) `BindableValue`, `BindableKVP`, `BindableTable` and `BindableList` are used:
 
-#### `bindKeyValue(string $key, string|callable():string $value, ?HTMLElement $context = null):void`
++ `BindableValue` can be a `string`, `Stringable` or `callable():string|Stringable` - the actual value that will be bound to the Document. You may pass a scalar value such as an `int` and PHP will cast the value to a string prior to binding. If a callable is passed, it will be called once at the time of binding, and the `string` value of what is returned will be used for binding.
++ `BindableKVP` can be an associative `array`, `ArrayAccess`, `object` with public parameters, or an `object` with one or more `Bind` Attributes. Values of the array, object properties or return types of the object's methods must be `BindableValue`. See [[binding objects]] for more information on how to use instances of your application's classes to bind to the Document.
++ `BindableTable` can be an `iterator<int, array<int, BindableValue>>`, `iterator<int, array<int|string, BindableValue>>` or `iterator<array<int, BindableValue>>>`. See [[tables]] for more information on working with table binding.
++ `BindableList` can be an `iterator<BindableKVP>`. See [[lists]] for more information on working with list binding.
 
-#### `bindData(mixed $data, ?HTMLElement $context = null):void`
+#### `bindValue(BindableValue $value, ?HTMLElement $context = null):void`
 
-#### `bindTable(mixed $tableData, ?HTMLElement $context = null):void`
+#### `bindKeyValue(string $key, BindableValue $value, ?HTMLElement $context = null):void`
 
-#### `bindList(iterable $listData, ?HTMLElement $context = null):int`
+#### `bindData(BindableKVP $data, ?HTMLElement $context = null):void`
 
-#### `bindListCallback(iterable $listData, callable $callback, ?HTMLElement $context = null):int`
+#### `bindTable(BindableTable $tableData, ?HTMLElement $context = null):void`
+
+#### `bindList(BindableList $listData, ?HTMLElement $context = null):int`
+
+#### `bindListCallback(BindableList $listData, callable $callback, ?HTMLElement $context = null):int`
