@@ -157,7 +157,7 @@ All functions take appropriate arguments for binding the type of data they deal 
 To keep this documentation easy to read, type aliases (or _typedef_s) `BindableValue`, `BindableKVP`, `BindableTable` and `BindableList` are used:
 
 + `BindableValue` can be a `string`, `Stringable` or `callable():string|Stringable` - the actual value that will be bound to the Document. You may pass a scalar value such as an `int` and PHP will cast the value to a string prior to binding. If a callable is passed, it will be called once at the time of binding, and the `string` value of what is returned will be used for binding.
-+ `BindableKVP` can be an associative `array`, `ArrayAccess`, `object` with public parameters, or an `object` with one or more `Bind` Attributes. Values of the array, object properties or return types of the object's methods must be `BindableValue`. See [[binding objects]] for more information on how to use instances of your application's classes to bind to the Document.
++ `BindableKVP` can be an associative `array`, `ArrayAccess`, `object` with public parameters, or an `object` with one or more `Bind`-Attributed functions. Values of the array, object properties or return types of the object's methods must be `BindableValue`. See [[binding objects]] for more information on how to use instances of your application's classes to bind to the Document.
 + `BindableTable` can be an `iterator<int, array<int, BindableValue>>`, `iterator<int, array<int|string, BindableValue>>` or `iterator<array<int, BindableValue>>>`. See [[binding tables]] for more information.
 + `BindableList` can be an `iterator<BindableKVP>`. See [[binding lists]] for more information.
 
@@ -218,6 +218,52 @@ Output HTML:
 ```
 
 #### `bindData(BindableKVP $data, ?HTMLElement $context = null):void`
+
+When you have a data stricture that contains multiple key-value-pairs, you can call the `bindData` function to set each key-value-pair in one operation.
+
+The `$data` parameter can be an associative `array, `ArrayAccess`, `object` with public parameters, or an `object` with one or more `Bind`-Attributed functions. Values of the array, object properties or return types of the object's methods must be `BindableValue`. See [[binding objects]] for more information on how to use instances of your application's classes to bind to the Document.
+
+##### Example
+
+Source HTML:
+
+```html
+<h1>User profile</h1>
+
+<div>
+	<h2 data-bind:text="username">Username</h2>
+	<p>Full name: <span data-bind:text="fullName">Full Name</p>
+	<p>Bio: <span data-bind:text="bio">Bio goes here</span></p>
+</div>
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder):void {
+	// In a real application, $data might be supplied from the database 
+	// and could contain model objects rather than associative arrays.
+	$data = [
+		"username" => "PhpNut",
+		"fullName" => "Larry E. Masters",
+		"bio" => "Christian - Dad - 4x Grandad - Co-Founder of @CakePHP - Developer - Open Source Advocate",
+	];
+
+	$binder->bindData($data);
+}
+```
+
+Output HTML:
+
+```html
+<h1>User profile</h1>
+
+<div>
+	<h2>PhpNut</h2>
+	<p>Full name: <span>Larry E. Masters</p>
+	<p>Bio: <span>Christian - Dad - 4x Grandad - Co-Founder of @CakePHP - Developer - Open Source Advocate</span></p>
+</div>
+```
 
 #### `bindTable(BindableTable $tableData, ?HTMLElement $context = null):void`
 
