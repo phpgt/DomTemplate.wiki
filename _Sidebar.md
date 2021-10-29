@@ -12,3 +12,5 @@
 + [[Constructing DomTemplate objects]]
 + [[Difference between innerText and innerHTML]]
 + [[Binding objects]]
++ [[Binding tables]]
++ [[Binding lists]]
