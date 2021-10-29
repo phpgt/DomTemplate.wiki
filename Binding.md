@@ -95,9 +95,33 @@ To keep this documentation easy to read, type aliases (or _typedef_s) `BindableV
 
 With all bind functions, the last parameter is an optional `HTMLElement` called $context`, which defines the scope of where the binding will occur. Passing an `HTMLElement` object will only bind elements within the tree of that Element. Leave the parameter unset to have the scope set to the whole Document.
 
+Note: in all examples in this section, we assume a call to `DocumentBinder::cleanDatasets()` is made before the Document is rendered. This removes all `data-bind` attributes.
+
 #### `bindValue(BindableValue $value, ?HTMLElement $context = null):void`
 
 Calling `bindValue` will set the string representation of `$value` anywhere within the `$context` that there is a `data-bind` attribute that has no bind key (no value to the `data-bind` attribute).
+
+Example:
+
+Source HTML:
+
+```html
+<p data-bind:text>This is a quick example</p>
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder):void {
+	$binder->bindValue("This is an updated example");
+}
+```
+
+Output HTML:
+
+```html
+<p>This is an updated example</p>
+```
 
 #### `bindKeyValue(string $key, BindableValue $value, ?HTMLElement $context = null):void`
 
