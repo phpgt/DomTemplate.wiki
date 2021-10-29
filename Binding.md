@@ -4,6 +4,8 @@ All examples in this section assume an `HTMLDocument` object is construced and p
 
 ## Simple example
 
+### Simplest possible usage
+
 ```html
 <h1 data-bind:text>Name</h1>
 ```
@@ -15,6 +17,29 @@ function example(DocumentBinder $binder):void {
 ```
 
 What's happening in this example is the `<h1>` element is having its `textContent` set to `Cody`. You may choose to only bind the value under certain circumstances, like if the user has clicked a button for example. If the `bindValue()` function isn't called, the `textContent` of the element remains as `Name`. This allows default values to be set in the HTML source.
+
+### Non-trivial usage
+
+```html
+<h1>Top three drivers</h1>
+
+<ul>
+	<li data-template>
+		<h2 data-bind:text="name">Name of driver</h2>
+		<h3 data-bind:text="team">Team Name</h3>
+
+		<p>Points: <span data-bind:text="points">0</span>
+		<div>
+			<img src="/flag/{country}.png" alt="{country} flag" />
+			<p data-bind:text="country">Country</p>
+		</div>
+	</li>
+</ul>
+```
+
+```php
+// TODO.
+```
 
 See more [advanced examples](#advanced-examples) at the end of this section.
 
