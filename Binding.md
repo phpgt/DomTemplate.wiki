@@ -6,9 +6,13 @@ All examples in this section assume an `HTMLDocument` object is construced and p
 
 ### Simplest possible usage
 
+Source HTML:
+
 ```html
 <h1 data-bind:text>Name</h1>
 ```
+
+PHP:
 
 ```php
 function example(DocumentBinder $binder):void {
@@ -16,12 +20,20 @@ function example(DocumentBinder $binder):void {
 }
 ```
 
+Output HTML:
+
+```html
+<h1>Cody</h1>
+```
+
 What's happening in this example is the `<h1>` element is having its `textContent` set to `Cody`. You may choose to only bind the value under certain circumstances, like if the user has clicked a button for example. If the `bindValue()` function isn't called, the `textContent` of the element remains as `Name`. This allows default values to be set in the HTML source.
 
 ### Non-trivial usage
 
+Source HTML:
+
 ```html
-<h1>Top three drivers</h1>
+<h1>Top three drivers of <span data-bind:text="year">0000</span></h1>
 
 <ul>
 	<li data-template>
@@ -30,15 +42,69 @@ What's happening in this example is the `<h1>` element is having its `textConten
 
 		<p>Points: <span data-bind:text="points">0</span>
 		<div>
-			<img src="/flag/{country}.png" alt="{country} flag" />
-			<p data-bind:text="country">Country</p>
+			<img src="/flag/{countryCode}.png" alt="Flag of {countryName}" />
+			<p data-bind:text="countryName">Country</p>
 		</div>
 	</li>
 </ul>
 ```
 
+PHP:
+
 ```php
-// TODO.
+function example(DocumentBinder $binder, DriverRepository $driverRepo):void {
+	$now = new DateTime();
+	$currentYear = $now->format("Y");
+
+	// Here we're calling an example data source to get an array of Driver objects.
+	$drivers = $driverRepo->getDrivers(
+		year: $currentYear,
+		orderBy: "points", 
+		limit: 3,
+	);
+
+	$binder->bindKeyValue("year", $currentYear);
+	$binder->bindList($drivers);
+}
+```
+
+Output HTML:
+
+```html
+<h1>Top three drivers of <span>2020</span></h1>
+
+<ul>
+	<li>
+		<h2>Lewis Hamilton</h2>
+		<h3>Mercedes</h3>
+
+		<p>Points: <span>347</span>
+		<div>
+			<img src="/flag/GBR.png" alt="Flag of United Kingdom" />
+			<p>United Kingdom</p>
+		</div>
+	</li>
+	<li>
+		<h2>Valtteri Bottas</h2>
+		<h3>Mercedes</h3>
+
+		<p>Points: <span>223</span>
+		<div>
+			<img src="/flag/FIN.png" alt="Flag of Finland" />
+			<p>Finland</p>
+		</div>
+	</li>
+	<li>
+		<h2>Max Verstappen</h2>
+		<h3>Red Bull Racing Honda</h3>
+
+		<p>Points: <span>214</span>
+		<div>
+			<img src="/flag/NED.png" alt="Netherlands flag" />
+			<p>Netherlands</p>
+		</div>
+	</li>
+</ul>
 ```
 
 See more [advanced examples](#advanced-examples) at the end of this section.
