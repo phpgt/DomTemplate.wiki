@@ -101,7 +101,7 @@ Note: in all examples in this section, we assume a call to `DocumentBinder::clea
 
 Calling `bindValue` will set the string representation of `$value` anywhere within the `$context` that there is a `data-bind` attribute that has no bind key (no value to the `data-bind` attribute).
 
-Example:
+##### Example
 
 Source HTML:
 
@@ -124,6 +124,30 @@ Output HTML:
 ```
 
 #### `bindKeyValue(string $key, BindableValue $value, ?HTMLElement $context = null):void`
+
+Calling `bindKeyValue` will set the string representation of `$value` anywhere within the `$context` that there is a `data-bind` attribute that has a bind key matching `$key`.
+
+##### Example
+
+Source HTML:
+
+```html
+<h1>Hello, <span data-bind:text="name">you</span>!</h1>
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder):void {
+	$binder->bindKeyValue("name", "Cody");
+}
+```
+
+Output HTML:
+
+```html
+<h1>Hello, <span>Cody</span>!</h1>
+```
 
 #### `bindData(BindableKVP $data, ?HTMLElement $context = null):void`
 
