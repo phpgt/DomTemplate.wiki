@@ -283,6 +283,8 @@ Output HTML:
 
 An HTML Element can be marked as a _template element_ so that it's repeated for every item in the `BindableList`. This is done by adding the `data-template` attribute to the element you wish to repeat. By doing this, the original element will be removed from the Document but its original position will be retained. That way, when a `BindableList` is bound, the element will be cloned for every item in the list, data from each `BindableKVP` will be bound on each new cloned element, and finally each cloned element will be placed back into the Document in the position of the original template element. 
 
+When only one list is represented in a given context, there is no need to add a value to the `data-template` attribute, but it's possible to bind multiple lists, or even nested lists, using named template elements or providing a context element. See [[binding lists]] for more information.
+
 ##### Example
 
 Source HTML:
