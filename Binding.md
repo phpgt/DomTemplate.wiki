@@ -338,7 +338,8 @@ The callback will be called with the following parameters:
 
 The callback allows you to manipulate the inserted element for each iteration. This is useful for when data is being provided from a source that is difficult/inefficient to manipulate beforehand.
 
-##### Example
+<details>
+<summary>Example</summary>
 
 Source HTML:
 
@@ -376,3 +377,4 @@ Output HTML:
 	<li>Plain flour (item 3)</li>
 </ul>
 ```
+</details>
