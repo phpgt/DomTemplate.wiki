@@ -393,4 +393,86 @@ Output HTML:
 
 `DocumentBinder::bindTable(BindableTable $tableData, ?HTMLElement $context = null):void`
 
-Outputting a data structure to an HTML Table could easily be achieved by adding the `data-template` attribute to a `<tr>` element, then using `bindList` an described in the previous example. However, HTML tables come with more structure that can be provided to the DocumentBinder, such as what existing headers exist in the `thead` element, or the order of pre-existing fields in the database.
+Outputting a data structure to an HTML Table could easily be achieved by adding the `data-template` attribute to a `<tr>` element, then using `bindList` an described in the previous example. However, because HTML tables can define their data structure by defining a `<thead>`, the `bindTable` function allows mapping different data structures to a pre-defined output.
+
+The content of `BindableTable $tableData` can be:
+
++ An `iterable` with `integer` keys, whose value is an iterator of `BindableValue`s (where the first value represents the headers) - this is the data structure provided by `fgetcsv`
++ An `iterable` with `string` keys that match the table headers, whose value is an array of `BindableValue`s
++ An `iterable` with `integer` keys, where the first value is an iterator of `BindableValue`s representing the headers, and the second value is an `iterator` with `string` keys where the key represents the first field of the row and the value is an `iterator` of `BindableValue`s representing subsequent field values
+
+The different types of data structure `BindableTable` can represent, and more information on usage, see the [[binding tables]] section.
+
+<detail>
+<summary>Example</summary>
+
+Source HTML:
+
+```html
+<table>
+	<thead>
+		<tr>
+			<th>Day</th>
+			<th>Weather</th>
+		</tr>
+	</thead>
+</table>
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder):void {
+	$tableData = [
+		"Day" => ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+		"Weather" => ["Rain", "Cloud", "Cloud", "Sun", "Sun", "Cloud", "Cloud"],
+	];
+
+	$binder->bindTable($tableData);
+}
+```
+
+Output HTML:
+
+```html
+<table>
+	<thead>
+		<tr>
+			<th>Day</th>
+			<th>Weather</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>Mon</td>
+			<td>Rain</td>
+		</tr>
+		<tr>
+			<td>Tue</td>
+			<td>Cloud</td>
+		</tr>
+		<tr>
+			<td>Wed</td>
+			<td>Cloud</td>
+		</tr>
+		<tr>
+			<td>Thu</td>
+			<td>Sun</td>
+		</tr>
+		<tr>
+			<td>Fri</td>
+			<td>Sun</td>
+		</tr>
+		<tr>
+			<td>Sat</td>
+			<td>Cloud</td>
+		</tr>
+		<tr>
+			<td>Sun</td>
+			<td>Cloud</td>
+		</tr>
+	</tbody>
+</table>
+```
+
+</detail>
