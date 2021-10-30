@@ -403,7 +403,7 @@ The content of `BindableTable $tableData` can be:
 
 The different types of data structure `BindableTable` can represent, and more information on usage, see the [[binding tables]] section.
 
-<detail>
+<details>
 <summary>Example</summary>
 
 Source HTML:
@@ -475,4 +475,4 @@ Output HTML:
 </table>
 ```
 
-</detail>
+</details>
