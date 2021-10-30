@@ -2,15 +2,12 @@
 
 + [Bind data to HTML elements with `data-bind` attributes](binding)
 + [Inject data into HTML with `{{curly braces}}`](injection)
-+ [Bind lists of data with `data-template` attributes](lists)
-+ [Bind tabular data into HTML tables](tables)
-+ [Using objects to represent bindable data](objects)
++ [Bind lists of data with `data-template` attributes](binding-lists)
++ [Bind tabular data into HTML tables](binding-tables)
++ [Using objects to represent bindable data](binding-objects)
 + [Template pages using Partial HTML](partials)
 
-# Advanced usage
+# More information
 
 + [[Constructing DomTemplate objects]]
 + [[Difference between innerText and innerHTML]]
-+ [[Binding objects]]
-+ [[Binding tables]]
-+ [[Binding lists]]
