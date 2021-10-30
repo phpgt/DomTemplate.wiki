@@ -150,7 +150,7 @@ Rather than setting each key and value with individual calls to the `bindKeyValu
 
 ### Bind functions
 
-On any instance of the `DocumentBinder`, the following bind functions are available to you: `bindValue($value, [$context])`, `bindKeyValue($key, $value, [$context])`, `bindData($kvp, [$context])`, `bindTable($tableData, [$context])`, `bindList($list, [$context])` and `bindListCallback($list, $callback, [$context])`.
+On any instance of the `DocumentBinder`, the following bind functions are available to you: `bindValue($value, [$context])`, `bindKeyValue($key, $value, [$context])`, `bindData($kvp, [$context])`, `bindList($list, [$context])`, `bindListCallback($list, $callback, [$context])`, and `bindTable($tableData, [$context])`.
 
 All functions take appropriate arguments for binding the type of data they deal with, along with an optional `$context` argument, which allows you to pass an `HTMLElement` to restrict the scope of the binding within the document.
 
@@ -276,10 +276,6 @@ Output HTML:
 ```
 </details>
 
-#### bindTable
-
-`DocumentBinder::bindTable(BindableTable $tableData, ?HTMLElement $context = null):void`
-
 <details>
 <summary>Example</summary>
 </details>
@@ -392,3 +388,7 @@ Output HTML:
 </ul>
 ```
 </details>
+
+#### bindTable
+
+`DocumentBinder::bindTable(BindableTable $tableData, ?HTMLElement $context = null):void`
