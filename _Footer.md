@@ -1,0 +1,1 @@
+DomTemplate is a separately maintained component of [PHP.Gt WebEngine](https://www.php.gt/webengine).
