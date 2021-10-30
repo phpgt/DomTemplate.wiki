@@ -44,7 +44,7 @@ Source HTML:
 
 		<p>Points: <span data-bind:text="points">0</span>
 		<div>
-			<img src="/flag/{countryCode}.png" alt="Flag of {countryName}" />
+			<img src="/flag/{{countryCode}}.png" alt="Flag of {{countryName}}" />
 			<p data-bind:text="countryName">Country</p>
 		</div>
 	</li>
