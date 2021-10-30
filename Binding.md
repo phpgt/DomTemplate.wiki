@@ -281,7 +281,46 @@ Output HTML:
 
 `DocumentBinder::bindList(BindableList $listData, ?HTMLElement $context = null):int`
 
-// TODO.
+An HTML Element can be repeated for every iterable `BindKVP` within the `BindableList`.
+
+##### Example
+
+Source HTML:
+
+```html
+<h1>Shopping list</h1>
+
+<ul>
+	<li data-template data-bind:text>Item name</li>
+</ul>
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder):void {
+	$listData = [
+		"Eggs",
+		"Potatoes",
+		"Butter",
+		"Plain flour",
+	];
+	$binder->bindList($listData);
+}
+```
+
+Output HTML:
+
+```html
+<h1>Shopping list</h1>
+
+<ul>
+	<li>Eggs</li>
+	<li>Potatoes</li>
+	<li>Butter</li>
+	<li>Plain flour</li>
+</ul>
+```
 
 #### bindListCallback
 
