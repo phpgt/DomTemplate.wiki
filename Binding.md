@@ -281,7 +281,7 @@ Output HTML:
 
 `DocumentBinder::bindList(BindableList $listData, ?HTMLElement $context = null):int`
 
-An HTML Element can be repeated for every iterable `BindKVP` within the `BindableList`.
+An HTML Element can be marked as a _template element_ so that it's repeated for every item in the `BindableList`. This is done by adding the `data-template` attribute to the element you wish to repeat. By doing this, the original element will be removed from the Document but its original position will be retained. That way, when a `BindableList` is bound, the element will be cloned for every item in the list, data from each `BindableKVP` will be bound on the cloned element, and finally each cloned element will be placed back into the Document in the original position of the template element. 
 
 ##### Example
 
