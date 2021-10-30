@@ -332,8 +332,47 @@ The functionality of `bindListCallback` is identical to `bindList`, apart from y
 
 The callback will be called with the following parameters: 
 
-+ `HTMLElement $element` the newly-inserted element representing the current iteration
-+ `BindableKVP $listItem` the value of the current iteration
-+ `int|string $listKey` the key of the current iteration
++ `HTMLElement $element` the newly-inserted element for the current iteration
++ `BindableKVP $listItem` the current iterable value
++ `int|string $listKey` the current iterable key
 
 The callback allows you to manipulate the inserted element for each iteration. This is useful for when data is being provided from a source that is difficult/inefficient to manipulate beforehand.
+
+##### Example
+
+Source HTML:
+
+```html
+<h1>Shopping list</h1>
+
+<ul>
+	<li data-template data-bind:text>Item</li>
+</ul>
+```
+
+PHP: 
+
+```php
+function example(DocumentBinder $binder):void {
+	$listData = [
+		"Eggs",
+		"Potatoes",
+		"Butter",
+		"Plain flour",
+	];
+	$binder->bindListCallback($listData, function(HTMLElement $element, $listItem, $listKey) {
+		$element->innerText .= " (item $listKey)";
+	});
+}
+```
+
+Output HTML:
+
+```html
+<ul>
+	<li>Eggs (item 0)</li>
+	<li>Potatoes (item 1)</li>
+	<li>Butter (item 2)</li>
+	<li>Plain flour (item 3)</li>
+</ul>
+```
