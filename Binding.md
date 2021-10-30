@@ -392,3 +392,5 @@ Output HTML:
 #### bindTable
 
 `DocumentBinder::bindTable(BindableTable $tableData, ?HTMLElement $context = null):void`
+
+Outputting a data structure to an HTML Table could easily be achieved by adding the `data-template` attribute to a `<tr>` element, then using `bindList` an described in the previous example. However, HTML tables come with more structure that can be provided to the DocumentBinder, such as what existing headers exist in the `thead` element, or the order of pre-existing fields in the database.
