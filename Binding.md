@@ -341,11 +341,15 @@ The functionality of `bindListCallback` is identical to `bindList`, apart from y
 
 The callback will be called with the following parameters: 
 
-+ `HTMLElement $element` the newly-inserted element for the current iteration
++ `HTMLElement $element` the newly-inserted element for the current iteration - data will not have been bound yet
 + `BindableKVP $listItem` the current iterable value
 + `int|string $listKey` the current iterable key
 
-The callback allows you to manipulate the inserted element for each iteration. This is useful for when data is being provided from a source that is difficult/inefficient to manipulate beforehand.
+The callback must return the value of `$listItem`, allowing you to manipulate it in the callback.
+
+Within the callback, you may wish to modify the template element. The provided `$element` is a clone of the original template element. It has not had its data bound yet, but it has been attached to the document at the correct location.
+
+Being able to modify the template element and manipulate the value of `$listItem` is useful for when data is being provided from a source that is difficult/inefficient to manipulate beforehand.
 
 <details>
 <summary>Example</summary>
