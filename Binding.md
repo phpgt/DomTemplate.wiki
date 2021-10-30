@@ -281,9 +281,9 @@ Output HTML:
 
 `DocumentBinder::bindList(BindableList $listData, ?HTMLElement $context = null):int`
 
-An HTML Element can be marked as a _template element_ so that it's repeated for every item in the `BindableList`. This is done by adding the `data-template` attribute to the element you wish to repeat. By doing this, the original element will be removed from the Document but its original position will be retained. That way, when a `BindableList` is bound, the element will be cloned for every item in the list, data from each `BindableKVP` will be bound on each new cloned element, and finally each cloned element will be placed back into the Document in the position of the original template element. 
+An HTML Element can be marked as a _template element_ so that it's repeated for every item in the `BindableList`. This is done by adding the `data-template` attribute to the element you wish to repeat. By doing this, the original element will be removed from the Document but its original position will be remembered. That way, when a `BindableList` is bound, the element will be cloned for every item in the list, data from each `BindableKVP` will be bound on each new cloned element, and finally each cloned element will be placed back into the Document in the position of the original template element. 
 
-When only one list is represented in a given context, there is no need to add a value to the `data-template` attribute, but it's possible to bind multiple lists, or even nested lists, using named template elements or providing a context element. See [[binding lists]] for more information.
+When only one list is represented in a given context, there is no need to add a value to the `data-template` attribute, but it is possible to bind multiple lists, or even nested lists, using named template elements or providing a context. See [[binding lists]] for more information.
 
 ##### Example
 
@@ -328,4 +328,12 @@ Output HTML:
 
 `DocumentBinder::bindListCallback(BindableList $listData, callable $callback, ?HTMLElement $context = null):int`
 
-// TODO.
+The functionality of `bindListCallback` is identical to `bindList`, apart from you can supply a `callable` as the second parameter, which will be called for every iteration of the `BindableList`.
+
+The callback will be called with the following parameters: 
+
++ `HTMLElement $element` the newly-inserted element representing the current iteration
++ `BindableKVP $listItem` the value of the current iteration
++ `int|string $listKey` the key of the current iteration
+
+The callback allows you to manipulate the inserted element for each iteration. This is useful for when data is being provided from a source that is difficult/inefficient to manipulate beforehand.
