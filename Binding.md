@@ -371,7 +371,8 @@ function example(DocumentBinder $binder):void {
 		"Plain flour",
 	];
 	$binder->bindListCallback($listData, function(HTMLElement $element, $listItem, $listKey) {
-		$element->innerText .= " (item $listKey)";
+		$element->classList->add("item-$listKey");
+		return "$listItem (item $listKey)";
 	});
 }
 ```
@@ -380,10 +381,10 @@ Output HTML:
 
 ```html
 <ul>
-	<li>Eggs (item 0)</li>
-	<li>Potatoes (item 1)</li>
-	<li>Butter (item 2)</li>
-	<li>Plain flour (item 3)</li>
+	<li class="item-0">Eggs (item 0)</li>
+	<li class="item-1">Potatoes (item 1)</li>
+	<li class="item-2">Butter (item 2)</li>
+	<li class="item-3">Plain flour (item 3)</li>
 </ul>
 ```
 </details>
