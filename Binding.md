@@ -171,8 +171,8 @@ Note: in all examples in this section, we assume a call to `DocumentBinder::clea
 
 Calling `bindValue` will set the string representation of `$value` anywhere within the `$context` that there is a `data-bind` attribute that has no bind key (no value to the `data-bind` attribute).
 
-##### Example
-
+<details>
+<summary>Example</summary>
 Source HTML:
 
 ```html
@@ -192,6 +192,7 @@ Output HTML:
 ```html
 <p>This is an updated example</p>
 ```
+</details>
 
 #### bindKeyValue
 
@@ -199,7 +200,8 @@ Output HTML:
 
 Calling `bindKeyValue` will set the string representation of `$value` anywhere within the `$context` that there is a `data-bind` attribute that has a bind key matching `$key`.
 
-##### Example
+<details>
+<summary>Example</summary>
 
 Source HTML:
 
@@ -220,6 +222,7 @@ Output HTML:
 ```html
 <h1>Hello, <span>Cody</span>!</h1>
 ```
+</details>
 
 #### bindData
 
@@ -229,7 +232,8 @@ When you have a data stricture that contains multiple key-value-pairs, you can c
 
 The `$data` parameter can be an associative `array, `ArrayAccess`, `object` with public parameters, or an `object` with one or more `Bind`-Attributed functions. Values of the array, object properties or return types of the object's methods must be `BindableValue`. See [[binding objects]] for more information on how to use instances of your application's classes to bind to the Document.
 
-##### Example
+<details>
+<summary>Example</summary>
 
 Source HTML:
 
@@ -270,12 +274,15 @@ Output HTML:
 	<p>Bio: <span>Christian - Dad - 4x Grandad - Co-Founder of @CakePHP - Developer - Open Source Advocate</span></p>
 </div>
 ```
+</details>
 
 #### bindTable
 
 `DocumentBinder::bindTable(BindableTable $tableData, ?HTMLElement $context = null):void`
 
-// TODO.
+<details>
+<summary>Example</summary>
+</details>
 
 #### bindList
 
@@ -285,7 +292,8 @@ An HTML Element can be marked as a _template element_ so that it's repeated for 
 
 When only one list is represented in a given context, there is no need to add a value to the `data-template` attribute, but it is possible to bind multiple lists, or even nested lists, using named template elements or providing a context. See [[binding lists]] for more information.
 
-##### Example
+<details>
+<summary>Example</summary>
 
 Source HTML:
 
@@ -323,6 +331,7 @@ Output HTML:
 	<li>Plain flour</li>
 </ul>
 ```
+</details>
 
 #### bindListCallback
 
