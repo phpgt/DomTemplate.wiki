@@ -1,3 +1,40 @@
-Repeating content is a common requirement when developing any web applications. It might be to output items of a to-do list, to list users of the system, or to output search results - all of these examples repeat HTML elements to represent a list of items.
+Repeating content is a common requirement when developing any web application: where an HTML element repeats for every item in a list. It might be to output items of a to-do list, list users of the system, or show search results - all of these examples repeat HTML elements to represent a list of items.
 
-In your source HTML, to indicate that an element should be repeated for each item of a list, add the `data-template` attribute. This allows you to call the `bindList` or `bindListCallback` function, passing in a list of data such as an `array` or `iterable`.
+In your source HTML, to indicate that an element should be repeated for each item of a list, add the `data-template` attribute. Any element that has this attribute will be removed from the document, but the original position in the document will be remembered. Now you can call the `bindList` or `bindListCallback` function, passing in a list of data such as an `array` or `iterable`, and for each item in the list the original _template element_ will be cloned and added back into the document. The inserted element will be bound with whatever data is contained within the current iteration.
+
+## Simple example
+
+Source HTML:
+
+```html
+<h1>Days of the week</h1>
+
+<ul>
+	<li data-template data-bind:text>Day</li>
+</ul>
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder):void {
+	$days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+	$binder->bindList($days);
+}
+```
+
+Output HTML:
+
+```html
+<h1>Days of the week</h1>
+
+<ul>
+	<li>Monday</li>
+	<li>Tuesday</li>
+	<li>Wednesday</li>
+	<li>Thursday</li>
+	<li>Friday</li>
+	<li>Saturday</li>
+	<li>Sunday</li>
+</ul>
+```
