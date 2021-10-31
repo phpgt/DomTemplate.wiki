@@ -1,6 +1,6 @@
 When using the `DocumentBinder`, it's preferred to use `data-bind` attributes to bind element properties, as explained in the [[binding]] section. This is so the HTML source can be used to represent the default, unbound state.
 
-However, sometimes it's useful to only bind a subset of an element's property. This can be done using curly brace injection.
+However, sometimes it's useful to only bind a subset of an element's property. This can be done using curly brace injection: two opening curly braces, followed by the name of the bind key, followed by two closing curly braces, `{{like_this}}`.
 
 As an example, a link's `href` attribute might only need a part of it injecting: `<a href="/profile/user/{{username}}">View {{username}}'s profile</a>`. Now, binding the document as usual will inject the `username` bind key wherever `{{username}}` appears in the bind context.
 
