@@ -42,3 +42,81 @@ Output HTML:
 	<li>Sunday</li>
 </ul>
 ```
+
+## Non-trivial example
+
+Source HTML:
+
+```html
+<h1>Top selling items</h1>
+
+<ul>
+	<li data-template>
+		<a href="/shop/product/{{id}}">
+			<img src="/product-image/{{id}}.jpg" alt="{{name}} product image" />
+			<span class="name" data-bind:text="name">Product title</span>
+			<p><span data-bind:text="currency">$</span><span data-bind:text="price">0.00</span></p>
+		</a>
+	</li>
+</ul>
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder):void {
+	$productList = [
+		[
+			"id" => 67,
+			"name" => "Pot Plant",
+			"currency" => "£",
+			"price" => 8.95
+		],
+		[
+			"id" => 20,
+			"name" => "Umbrella",
+			"currency" => "£",
+			"price" => 11.99
+		],
+		[
+			"id" => 74,
+			"name" => "Wellington Boots",
+			"currency" => "£",
+			"price" => 15.00
+		],
+	];
+
+	$binder->bindList($productList);
+}
+```
+
+Output HTML:
+
+```html
+
+<h1>Top selling items</h1>
+
+<ul>
+	<li>
+		<a href="/shop/product/67">
+			<img src="/product-image/67.jpg" alt="Pot Plant product image" />
+			<span class="name">Pot Plant</span>
+			<p><span>£</span><span>8.95</span></p>
+		</a>
+	</li>
+	<li>
+		<a href="/shop/product/20">
+			<img src="/product-image/20.jpg" alt="Umbrella product image" />
+			<span class="name">Umbrella</span>
+			<p><span>£</span><span>11.99</span></p>
+		</a>
+	</li>
+	<li>
+		<a href="/shop/product/74">
+			<img src="/product-image/74.jpg" alt="Wellington Boots product image" />
+			<span class="name">Wellington Boots</span>
+			<p><span>£</span><span>15.00</span></p>
+		</a>
+	</li>
+</ul>
+```
