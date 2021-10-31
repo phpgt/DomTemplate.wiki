@@ -2,6 +2,8 @@ Repeating content is a common requirement when developing any web application: w
 
 In your source HTML, to indicate that an element should be repeated for each item of a list, add the `data-template` attribute. Any element that has this attribute will be removed from the document, but the original position in the document will be remembered. Now you can call the `bindList` or `bindListCallback` function, passing in a list of data such as an `array` or `iterable`, and for each item in the list the original _template element_ will be cloned and added back into the document. The inserted element will be bound with whatever data is contained within the current iteration.
 
+Note: in all examples in this section, we assume a call to `DocumentBinder::cleanDatasets()` is made before the Document is rendered. This removes all `data-bind` and `data-template` attributes. We also assume an `HTMLDocument` object is construced and passed to the `DocumentBinder` constructor. Learn more about [[constructing DomTemplate objects]].
+
 ## Simple example
 
 This trivial example shows the basic concept by taking an array of strings that represent the days of the week and binding them to the `<ul>` element. Note that the `<li>` has the `data-template` attribute, along with `data-bind:text` to indicate that its textContent should be set to the value of each respective array item.
