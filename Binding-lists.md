@@ -1,0 +1,3 @@
+Repeating content is a common requirement when developing any web applications. It might be to output items of a to-do list, to list users of the system, or to output search results - all of these examples repeat HTML elements to represent a list of items.
+
+In your source HTML, to indicate that an element should be repeated for each item of a list, add the `data-template` attribute. This allows you to call the `bindList` or `bindListCallback` function, passing in a list of data such as an `array` or `iterable`.
