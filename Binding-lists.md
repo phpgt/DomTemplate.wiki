@@ -4,6 +4,8 @@ In your source HTML, to indicate that an element should be repeated for each ite
 
 ## Simple example
 
+This trivial example shows the basic concept by taking an array of strings that represent the days of the week and binding them to the `<ul>` element. Note that the `<li>` has the `data-template` attribute, along with `data-bind:text` to indicate that its textContent should be set to the value of each respective array item.
+
 Source HTML:
 
 ```html
