@@ -2,6 +2,8 @@ One of the most common usages of DomTemplate is to bind data to the document. Do
 
 All examples in this section assume an `HTMLDocument` object is construced and passed to the `DocumentBinder` constructor. Learn more about [[constructing DomTemplate objects]].
 
+Run all examples in this section locally: https://github.com/PhpGt/DomTemplate/tree/master/examples/bind
+
 ## Simple example
 
 ### Simplest possible usage
