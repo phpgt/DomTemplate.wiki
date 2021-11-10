@@ -5,6 +5,7 @@ Directly manipulating the DOM in your code can lead to tightly coupling the logi
 ## Main functionality
 
 + [Bind data to HTML elements with `data-bind` attributes](binding)
++ [Bind key modifiers](modifiers)
 + [Inject data into HTML with `{{curly braces}}`](injection)
 + [Bind lists of data with `data-template` attributes](binding-lists)
 + [Bind tabular data into HTML tables](binding-tables)
