@@ -114,7 +114,7 @@ Output HTML:
 </ul>
 ```
 
-See more [advanced examples](#advanced-examples) at the end of this section.
+See more [advanced examples](#bind-functions) at the end of this section.
 
 </details>
 
