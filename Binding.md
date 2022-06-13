@@ -159,7 +159,7 @@ Rather than setting each key and value with individual calls to the `bindKeyValu
 
 On any instance of the `DocumentBinder`, the following bind functions are available to you: `bindValue($value, [$context])`, `bindKeyValue($key, $value, [$context])`, `bindData($kvp, [$context])`, `bindList($list, [$context])`, `bindListCallback($list, $callback, [$context])`, and `bindTable($tableData, [$context])`.
 
-All functions take appropriate arguments for binding the type of data they deal with, along with an optional `$context` argument, which allows you to pass an `HTMLElement` to restrict the scope of the binding within the document.
+All functions take appropriate arguments for binding the type of data they deal with, along with an optional `$context` argument, which allows you to pass an `Element` to restrict the scope of the binding within the document.
 
 To keep this documentation easy to read, type aliases (or _typedef_s) `BindableValue`, `BindableKVP`, `BindableTable` and `BindableList` are used:
 
@@ -168,13 +168,13 @@ To keep this documentation easy to read, type aliases (or _typedef_s) `BindableV
 + `BindableTable` can be an `iterator<int, array<int, BindableValue>>`, `iterator<int, array<int|string, BindableValue>>` or `iterator<array<int, BindableValue>>>`. See [[binding tables]] for more information.
 + `BindableList` can be an `iterator<BindableKVP>`. See [[binding lists]] for more information.
 
-With all bind functions, the last parameter is an optional `HTMLElement` called $context`, which defines the scope of where the binding will occur. Passing an `HTMLElement` object will only bind elements within the tree of that Element. Leave the parameter unset to have the scope set to the whole Document.
+With all bind functions, the last parameter is an optional `Element` called $context`, which defines the scope of where the binding will occur. Passing an `Element` object will only bind elements within the tree of that Element. Leave the parameter unset to have the scope set to the whole Document.
 
 Note: in all examples in this section, we assume a call to `DocumentBinder::cleanDatasets()` is made before the Document is rendered. This removes all `data-bind` attributes.
 
 #### bindValue
 
-`DocumentBinder::bindValue(BindableValue $value, ?HTMLElement $context = null):void`
+`DocumentBinder::bindValue(BindableValue $value, ?Element $context = null):void`
 
 Calling `bindValue` will set the string representation of `$value` anywhere within the `$context` that there is a `data-bind` attribute that has no bind key (no value to the `data-bind` attribute).
 
@@ -203,7 +203,7 @@ Output HTML:
 
 #### bindKeyValue
 
-`DocumentBinder::bindKeyValue(string $key, BindableValue $value, ?HTMLElement $context = null):void`
+`DocumentBinder::bindKeyValue(string $key, BindableValue $value, ?Element $context = null):void`
 
 Calling `bindKeyValue` will set the string representation of `$value` anywhere within the `$context` that there is a `data-bind` attribute that has a bind key matching `$key`.
 
@@ -233,7 +233,7 @@ Output HTML:
 
 #### bindData
 
-`DocumentBinder::bindData(BindableKVP $data, ?HTMLElement $context = null):void`
+`DocumentBinder::bindData(BindableKVP $data, ?Element $context = null):void`
 
 When you have a data stricture that contains multiple key-value-pairs, you can call the `bindData` function to set each key-value-pair in one operation.
 
@@ -289,7 +289,7 @@ Output HTML:
 
 #### bindList
 
-`DocumentBinder::bindList(BindableList $listData, ?HTMLElement $context = null):int`
+`DocumentBinder::bindList(BindableList $listData, ?Element $context = null):int`
 
 An HTML Element can be marked as a _template element_ so that it's repeated for every item in the `BindableList`. This is done by adding the `data-template` attribute to the element you wish to repeat. By doing this, the original element will be removed from the Document but its original position will be remembered. That way, when a `BindableList` is bound, the element will be cloned for every item in the list, data from each `BindableKVP` will be bound on each new cloned element, and finally each cloned element will be placed back into the Document in the position of the original template element. 
 
@@ -338,13 +338,13 @@ Output HTML:
 
 #### bindListCallback
 
-`DocumentBinder::bindListCallback(BindableList $listData, callable $callback, ?HTMLElement $context = null):int`
+`DocumentBinder::bindListCallback(BindableList $listData, callable $callback, ?Element $context = null):int`
 
 The functionality of `bindListCallback` is identical to `bindList`, apart from you can supply a `callable` as the second parameter, which will be called for every iteration of the `BindableList`.
 
 The callback will be called with the following parameters: 
 
-+ `HTMLElement $element` the newly-inserted element for the current iteration - data will not have been bound yet
++ `Element $element` the newly-inserted element for the current iteration - data will not have been bound yet
 + `BindableKVP $listItem` the current iterable value
 + `int|string $listKey` the current iterable key
 
@@ -377,7 +377,7 @@ function example(DocumentBinder $binder):void {
 		"Butter",
 		"Plain flour",
 	];
-	$binder->bindListCallback($listData, function(HTMLElement $element, $listItem, $listKey) {
+	$binder->bindListCallback($listData, function(Element $element, $listItem, $listKey) {
 		$element->classList->add("item-$listKey");
 		return "$listItem (item $listKey)";
 	});
@@ -398,7 +398,7 @@ Output HTML:
 
 #### bindTable
 
-`DocumentBinder::bindTable(BindableTable $tableData, ?HTMLElement $context = null):void`
+`DocumentBinder::bindTable(BindableTable $tableData, ?Element $context = null):void`
 
 Outputting a data structure to an HTML Table could easily be achieved by adding the `data-template` attribute to a `<tr>` element, then using `bindList` an described in the previous example. However, because HTML tables can define their data structure by defining a `<thead>`, the `bindTable` function allows mapping different data structures to a pre-defined output.
 
