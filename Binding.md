@@ -133,10 +133,10 @@ Here is a list of the bind properties that have special behaviour:
 
 + `text`, `innertext`, `inner-text`, `text-content` and `text-content` are synonyms that will set the `textContent` of the element
 + `html`, `inner-html` and `innerhtml` are synonyms that will set the `innerHTML` of the element (what's the [[difference between innerText and innerHTML]]?)
-+ `class` will either **add** a value to the `classList` of the element, or using _[modifier characters](modifiers)_ can toggle the presence of a class in the list
++ `class` will either **add** a value to the `classList` of the element, or using _[[modifier characters]]_ can toggle the presence of a class in the list
 + `table` will bind data to rows and cells, maintaining integrity with any headers specified on the table. [[Binding tables]] is explained in more depth in its own section.
 
-Additionally to the above list, any bind property can be used to set the corresponding element attribute to the bound value with optional usage of _[modifier characters](modifiers)_.
+Additionally to the above list, any bind property can be used to set the corresponding element attribute to the bound value with optional usage of _[[modifier characters]]_.
 
 ### Quick examples
 
