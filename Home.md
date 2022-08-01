@@ -1,4 +1,4 @@
-Built on top of [PHP.Gt/Dom][dom], this project provides dynamic data binding to DOM Documents, document templating and reusable HTML components.
+Built on top of [PHP.Gt/Dom][dom], [PHP.Gt/DomTemplate][domtemplate] provides dynamic data binding to DOM Documents, document templating and reusable HTML components.
 
 Directly manipulating the DOM in your code can lead to tightly coupling the logic and view. Binding data using custom elements and data attributes leads to highly readable, maintainable view files that are loosely coupled to the application logic.
 
@@ -13,3 +13,4 @@ Directly manipulating the DOM in your code can lead to tightly coupling the logi
 + [Template pages using Partial HTML](partials)
 
 [dom]: https://www.php.gt/dom
+[domtemplate]: https://www.php.gt/domtemplate
