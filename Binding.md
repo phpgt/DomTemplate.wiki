@@ -298,7 +298,7 @@ An HTML Element can be marked as a _template element_ so that it's repeated for 
 When only one list is represented in a given context, there is no need to add a value to the `data-template` attribute, but it is possible to bind multiple lists, or even nested lists, using named template elements or providing a context. See [[binding lists]] for more information.
 
 <details>
-<summary>Example</summary>
+<summary>`bindList` Example</summary>
 
 Source HTML:
 
