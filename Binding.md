@@ -181,7 +181,7 @@ Note: in all examples in this section, we assume a call to `DocumentBinder::clea
 Calling `bindValue` will set the string representation of `$value` anywhere within the `$context` that there is a `data-bind` attribute that has no bind key (no value to the `data-bind` attribute).
 
 <details>
-<summary>Example</summary>
+<summary>Example for bindValue</summary>
 Source HTML:
 
 ```html
@@ -210,7 +210,7 @@ Output HTML:
 Calling `bindKeyValue` will set the string representation of `$value` anywhere within the `$context` that there is a `data-bind` attribute that has a bind key matching `$key`.
 
 <details>
-<summary>Example</summary>
+<summary>Example for bindKeyValue</summary>
 
 Source HTML:
 
@@ -242,7 +242,7 @@ When you have a data stricture that contains multiple key-value-pairs, you can c
 The `$data` parameter can be an associative `array, `ArrayAccess`, `object` with public parameters, or an `object` with one or more `Bind`-Attributed functions. Values of the array, object properties or return types of the object's methods must be `BindableValue`. See [[binding objects]] for more information on how to use instances of your application's classes to bind to the Document.
 
 <details>
-<summary>Example</summary>
+<summary>Example for bindData</summary>
 
 Source HTML:
 
@@ -285,10 +285,6 @@ Output HTML:
 ```
 </details>
 
-<details>
-<summary>Example</summary>
-</details>
-
 #### bindList
 
 `DocumentBinder::bindList(BindableList $listData, ?Element $context = null):int`
@@ -298,7 +294,7 @@ An HTML Element can be marked as a _template element_ so that it's repeated for 
 When only one list is represented in a given context, there is no need to add a value to the `data-template` attribute, but it is possible to bind multiple lists, or even nested lists, using named template elements or providing a context. See [[binding lists]] for more information.
 
 <details>
-<summary>`bindList` Example</summary>
+<summary>Example for bindList</summary>
 
 Source HTML:
 
@@ -357,7 +353,7 @@ Within the callback, you may wish to modify the template element. The provided `
 Being able to modify the template element and manipulate the value of `$listItem` is useful for when data is being provided from a source that is difficult/inefficient to manipulate beforehand.
 
 <details>
-<summary>Example</summary>
+<summary>Example 1 for bindListCallback</summary>
 
 Source HTML:
 
@@ -398,6 +394,93 @@ Output HTML:
 ```
 </details>
 
+<details>
+<summary>Example 2 for bindListCallback - two nested lists</summary>
+
+Source HTML:
+
+```html
+<h1>Menu</h1>
+<ul>
+	<li data-template>
+		<h2 data-bind:text="title">Menu item title</h2>
+		<p>Ingredients:</p>
+		<ul>
+			<li data-template data-bind:text>Ingredient goes here</li>
+		</ul>	
+	</li>
+</ul>
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder):void {
+	$listData = [
+		[
+			"title" => "Roast king oyster mushroom",
+			"ingredients" => ["hazelnut", "summer truffle", "black garlic"],
+		],
+		[
+			"title" => "Cornish skate wing",
+			"ingredients" => ["borlotti cassoulet", "lilliput caper", "baby gem", "orange oil"],
+		],
+		[
+			"title" => "Aged Derbyshire beef",
+			"ingredients" => ["turnip", "pickled mustard", "bone marrow mash", "rainbow chard"],
+		],
+	];
+	$binder->bindListCallback($listData, function(Element $element, $listItem, $listKey) use($binder) {
+		$binder->bindKeyValue("title", $listItem["title"]);
+		$binder->bindList($listItem["ingredients"], $element);
+	});
+}
+```
+
+Output HTML:
+
+```html
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Menu</h1>
+    <ul id="template-parent-62fe445401332">
+        <li>
+            <h2>Roast king oyster mushroom</h2>
+            <p>Ingredients:</p>
+            <ul id="template-parent-62fe44540144e">
+                <li>hazelnut</li>
+                <li>summer truffle</li>
+                <li>black garlic</li>
+            </ul>
+        </li>
+        <li>
+            <h2>Cornish skate wing</h2>
+            <p>Ingredients:</p>
+            <ul id="template-parent-62fe44540144e">
+                <li>borlotti cassoulet</li>
+                <li>lilliput caper</li>
+                <li>baby gem</li>
+                <li>orange oil</li>
+            </ul>
+        </li>
+        <li>
+            <h2>Aged Derbyshire beef</h2>
+            <p>Ingredients:</p>
+            <ul id="template-parent-62fe44540144e">
+                <li>turnip</li>
+                <li>pickled mustard</li>
+                <li>bone marrow mash</li>
+                <li>rainbow chard</li>
+            </ul>
+        </li>
+    </ul>
+</body>
+</html>
+```
+
+</details>
+
 #### bindTable
 
 `DocumentBinder::bindTable(BindableTable $tableData, ?Element $context = null):void`
@@ -413,7 +496,7 @@ The content of `BindableTable $tableData` can be:
 The different types of data structure `BindableTable` can represent, and more information on usage, see the [[binding tables]] section.
 
 <details>
-<summary>Example</summary>
+<summary>Example for bindTable</summary>
 
 Source HTML:
 
