@@ -343,7 +343,7 @@ The functionality of `bindListCallback` is identical to `bindList`, apart from y
 The callback will be called with the following parameters: 
 
 + `Element $element` the newly-inserted element for the current iteration - data will not have been bound yet
-+ `BindableKVP $listItem` the current iterable value
++ `array $listItem` the current iterable value, converted to an associative array
 + `int|string $listKey` the current iterable key
 
 The callback must return the value of `$listItem`, allowing you to manipulate it in the callback.
