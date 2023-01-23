@@ -586,4 +586,4 @@ Output HTML:
 
 *****
 
-Next up, learn how to use [[bind key modifiers]].
+Next up, learn how to use bind key [[modifier characters]].
