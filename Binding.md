@@ -135,13 +135,13 @@ Some examples:
 
 + `<span data-bind:text="name">Your name</span>` - the `text` bind property will be bound with the value of the `name` bind key.
 + `<img src="/default.svg" alt="Profile image" data-bind:src="profileImageUrl" data-bind:alt="fullName" />` - the `src` bind property will be bound with the value of the `profileImageUrl` bind key, and the `alt` bind property will be bound with the value of the `fullName` bind key.
-+ `<button name="do" value="delete" data-bind:disabled="?!isActive">Delete</button>` - the `disabled` bind property will be **activated** if the value of the `isActive` bind key is `false`.
++ `<button name="do" value="delete" data-bind:class="selected">Delete</button>` - the `class` bind property will **add** `selected` to the class attribute if the value of the `selected` bind key is `true`.
 
 ### Bind properties
 
 Here is a list of the bind properties that have special behaviour:
 
-+ `text`, `innertext`, `inner-text`, `text-content` and `text-content` are synonyms that will set the `textContent` of the element
++ `text`, `inner-text`, `innertext`, `text-content` and `textcontent` are synonyms that will set the `textContent` of the element
 + `html`, `inner-html` and `innerhtml` are synonyms that will set the `innerHTML` of the element (what's the [[difference between innerText and innerHTML]]?)
 + `class` will either **add** a value to the `classList` of the element, or using _[[modifier characters]]_ can toggle the presence of a class in the list
 + `table` will bind data to rows and cells, maintaining integrity with any headers specified on the table. [[Binding tables]] is explained in more depth in its own section.
