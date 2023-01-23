@@ -1,5 +1,3 @@
-// TODO: Document `data-rebind` attribute.
-
 One of the most common usages of DomTemplate is to bind data to the document. DomTemplate uses `data-bind` and `data-template` attributes on HTML elements to indicate what, where and how to bind data.
 
 All examples in this section assume an `HTMLDocument` object is construced and passed to the `DocumentBinder` constructor. Learn more about [[constructing DomTemplate objects]].
@@ -148,11 +146,11 @@ Here is a list of the bind properties that have special behaviour:
 + `text`, `inner-text`, `innertext`, `text-content` and `textcontent` are synonyms that will set the `textContent` of the element
 + `html`, `inner-html` and `innerhtml` are synonyms that will set the `innerHTML` of the element (what's the [[difference between innerText and innerHTML]]?)
 + `class` will either **add** a value to the `classList` of the element, or using _[[modifier characters]]_ can toggle the presence of a class in the list
-+ `table` will bind data to rows and cells, maintaining integrity with any headers specified on the table. [[Binding tables]] is explained in more depth in its own section.
++ `table` will bind data to rows and cells, maintaining integrity with any headers specified on the table. [[Binding tables]] is explained in more depth in its own section
 
 Additionally to the above list, any bind property can be used to set the corresponding element attribute to the bound value with optional usage of _[[modifier characters]]_.
 
-### Quick examples
+#### Quick examples
 
 + `<h1 data-bind:text>Name</h1>` - the _bind property_ is `text`, and there is no _bind key_ specified. A value can be passed to the `bindValue` function, which will set the `h1`'s innerText. The value passed must be a `string` or `Stringable` object, or a `callable` that returns a `string`/`Stringable`.
 + `<input name="user" data-bind:value="username" required />` - the _bind property_ is `value`, and the _bind key_ is specified as `username`.
