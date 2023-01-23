@@ -159,13 +159,13 @@ Additionally to the above list, any bind property can be used to set the corresp
 
 ### Bind keys
 
-Bind keys are the optional value of the data-bind attribute on an element. For example, `<a data-bind:href="url">Click me</a>` has a bind key of `url`.
+Bind keys are the optional value of the data-bind attribute on an element. For example, `<a data-bind:href="url">Click me</a>` has a bind key of `url`, and `<h1 data-bind:text>Product Name</h1>` has no bind key.
 
-Adding a bind key to a data-bind attribute is optional. When `$binder->bindValue($value)` is called, it will bind the provided value to all elements in the Document that have a data-bind attribute without a bind key. It's possible to pass a context element as the second parameter like this: `$binder->bindValue($value, $element)`, which can be used to reduce the scope of what elements are bound, but there are many other possibilities available by adding a bind key.
+Adding a bind key to a data-bind attribute is optional. When `$binder->bindValue($value)` is called, it will bind the provided value to all elements in the Document that have a data-bind attribute without a bind key. It's possible to pass a context element as the second parameter like this: `$binder->bindValue($value, $element)`, which can be used to reduce the scope of what elements are bound.
 
-When elements have a bind key, they can be bound by calling `$binder->bindKeyValue($key, $value);`, where `$key` is the name of the bind key to set. This technique allows a single element to set multiple bind properties, but also enables us to use more advanced DOM Template functionality.
+When elements do have a bind key, they can be bound by calling `$binder->bindKeyValue($key, $value);`, where `$key` is the name of the bind key to use. This technique allows a single element to set multiple bind properties, but also enables us to use more advanced DOM Template functionality.
 
-Rather than setting each key and value with individual calls to the `bindKeyValue` function, it's possible to pass a key-value-pair data structure to the [`bindData` function](#bind-functions), and it's possible to mark any object's method as a _bind getter_ for a particular bind key. This allows you to pass any model of your application directly into the document binder without having to process the data first. Learn more about [[binding objects]].
+Rather than setting each key and value with individual calls to the `bindKeyValue` function, it's possible to pass a key-value-pair data structure to the [`bindData` function](#bind-functions), such as an associative array, or an object with public properties or functions that represent bind keys. This allows you to pass any model of your application directly into the document binder without having to process the data first. Learn more about [[binding objects]].
 
 ### Bind functions
 
