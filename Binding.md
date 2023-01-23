@@ -131,6 +131,12 @@ On any element that you wish to bind data to, a _bind attribute_ can be set that
 + followed by the _bind property_ - what property to bind to
 + optionally, a _bind key_ can be supplied as the attribute's value
 
+Some examples:
+
++ `<span data-bind:text="name">Your name</span>` - the `text` bind property will be bound with the value of the `name` bind key.
++ `<img src="/default.svg" alt="Profile image" data-bind:src="profileImageUrl" data-bind:alt="fullName" />` - the `src` bind property will be bound with the value of the `profileImageUrl` bind key, and the `alt` bind property will be bound with the value of the `fullName` bind key.
++ `<button name="do" value="delete" data-bind:disabled="?!isActive">Delete</button>` - the `disabled` bind property will be **activated** if the value of the `isActive` bind key is `false`.
+
 ### Bind properties
 
 Here is a list of the bind properties that have special behaviour:
