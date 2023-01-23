@@ -169,20 +169,25 @@ Rather than setting each key and value with individual calls to the `bindKeyValu
 
 ### Bind functions
 
-On any instance of the `DocumentBinder`, the following bind functions are available to you: `bindValue($value, [$context])`, `bindKeyValue($key, $value, [$context])`, `bindData($kvp, [$context])`, `bindList($list, [$context])`, `bindListCallback($list, $callback, [$context])`, and `bindTable($tableData, [$context])`.
+On any instance of the `DocumentBinder`, the following bind functions are available to you: 
+
++ `bindValue($value, [$context])` 
++ `bindKeyValue($key, $value, [$context])`
++ `bindData($kvp, [$context])`
++ `bindList($list, [$context])`
++ `bindListCallback($list, $callback, [$context])`
++ `bindTable($tableData, [$context])`
 
 All functions take appropriate arguments for binding the type of data they deal with, along with an optional `$context` argument, which allows you to pass an `Element` to restrict the scope of the binding within the document.
 
-To keep this documentation easy to read, type aliases (or _typedef_s) `BindableValue`, `BindableKVP`, `BindableTable` and `BindableList` are used:
+To keep this documentation easy to read, the following type aliases are used:
 
-+ `BindableValue` can be a `string`, `Stringable` or `callable():string|Stringable` - the actual value that will be bound to the Document. You may pass a scalar value such as an `int` and PHP will cast the value to a string prior to binding. If a callable is passed, it will be called once at the time of binding, and the `string` value of what is returned will be used for binding.
++ `BindableValue` can be any value that can be cast to a `string` - the actual value that will be bound to the Document. You may pass a scalar value such as an `int`, or any `Stringable` object, and PHP will cast the value to a string prior to binding. If a callable is passed, it will be called once at the time of binding, and the `string` value of what is returned will be used for binding.
 + `BindableKVP` can be an associative `array`, `ArrayAccess`, `object` with public parameters, or an `object` with one or more `Bind`-Attributed functions. Values of the array, object properties or return types of the object's methods must be `BindableValue`. See [[binding objects]] for more information on how to use instances of your application's classes to bind to the Document.
 + `BindableTable` can be an `iterator<int, array<int, BindableValue>>`, `iterator<int, array<int|string, BindableValue>>` or `iterator<array<int, BindableValue>>>`. See [[binding tables]] for more information.
 + `BindableList` can be an `iterator<BindableKVP>`. See [[binding lists]] for more information.
 
-With all bind functions, the last parameter is an optional `Element` called $context`, which defines the scope of where the binding will occur. Passing an `Element` object will only bind elements within the tree of that Element. Leave the parameter unset to have the scope set to the whole Document.
-
-Note: in all examples in this section, we assume a call to `DocumentBinder::cleanDatasets()` is made before the Document is rendered. This removes all `data-bind` attributes.
+With all bind functions, the last parameter is an optional `Element` called `$context`, which defines the scope of where the binding will occur. Passing an `Element` object will only bind elements within the tree of that Element. Leave the parameter unset to have the scope set to the whole Document.
 
 #### bindValue
 
@@ -249,7 +254,7 @@ Output HTML:
 
 When you have a data stricture that contains multiple key-value-pairs, you can call the `bindData` function to set each key-value-pair in one operation.
 
-The `$data` parameter can be an associative `array, `ArrayAccess`, `object` with public parameters, or an `object` with one or more `Bind`-Attributed functions. Values of the array, object properties or return types of the object's methods must be `BindableValue`. See [[binding objects]] for more information on how to use instances of your application's classes to bind to the Document.
+The `$data` parameter can be an associative `array`, `ArrayAccess`, `object` with public parameters, or an `object` with one or more `Bind`-Attributed functions. Values of the array, object properties or return types of the object's methods must be `BindableValue`. See [[binding objects]] for more information on how to use instances of your application's classes to bind to the Document.
 
 <details>
 <summary>Example for bindData</summary>
