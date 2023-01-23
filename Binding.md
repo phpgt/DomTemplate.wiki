@@ -30,7 +30,9 @@ Output HTML:
 <h1>Cody</h1>
 ```
 
-What's happening in this example is the `<h1>` element is having its `textContent` set to `Cody`. You may choose to only bind the value under certain circumstances, like if the user has clicked a button for example. If the `bindValue()` function isn't called, the `textContent` of the element remains as `Name`. This allows default values to be set in the HTML source.
+What's happening in this example is the `<h1>` element is having its `textContent` set to `Cody`. You may choose to only bind the value under certain circumstances, like if the user has clicked a button for example. If the `bindValue()` function isn't called, the `textContent` of the element remains as its default value (in this case, "Name"). This allows default values to be set in the HTML source, requiring no PHP execution.
+
+> Note: An element will only bind once, unless it has the `data-rebind` attribute.
 
 <details>
 <summary>More examples</summary>
