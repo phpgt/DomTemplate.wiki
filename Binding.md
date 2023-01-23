@@ -137,7 +137,7 @@ Some examples:
 
 ### Bind properties
 
-In a `data-bind` attribute, the "bind property" is what appears **after the colon** in the element's attribute name. So in the example `data-bind:href="exampleUrl"`, the bind property is "href".
+In a data-bind attribute, the "bind property" is what appears **after the colon** in the element's attribute name. So in the example `data-bind:href="exampleUrl"`, the bind property is "href".
 
 The bind property is used to indicate what element attribute should have dynamic data bound to it. Any attribute can be used, such as `href`, `src`, `alt`, `title`, etc. and even other data attributes (`data-bind:data-id="id"`). There are also some bind properties that have special behaviour, like when you want to toggle the `class` attribute.
 
@@ -159,9 +159,9 @@ Additionally to the above list, any bind property can be used to set the corresp
 
 ### Bind keys
 
-Bind keys are the optional value of the `data-bind` attribute on an element. For example, `<a data-bind:href="url">Click me</a>` here you can see a bind key of `url`.
+Bind keys are the optional value of the data-bind attribute on an element. For example, `<a data-bind:href="url">Click me</a>` has a bind key of `url`.
 
-Adding a bind key to a bind attribute is optional. When `$binder->bindValue($value)` is called, it will bind the value to all elements in the Document that have a bind attribute without a bind key. It's possible to pass a context element as the second parameter like this: `$binder->bindValue($value, $element)`, which can be used to reduce the scope of what elements are bound, but there are many other possibilities available by adding a bind key.
+Adding a bind key to a data-bind attribute is optional. When `$binder->bindValue($value)` is called, it will bind the provided value to all elements in the Document that have a data-bind attribute without a bind key. It's possible to pass a context element as the second parameter like this: `$binder->bindValue($value, $element)`, which can be used to reduce the scope of what elements are bound, but there are many other possibilities available by adding a bind key.
 
 When elements have a bind key, they can be bound by calling `$binder->bindKeyValue($key, $value);`, where `$key` is the name of the bind key to set. This technique allows a single element to set multiple bind properties, but also enables us to use more advanced DOM Template functionality.
 
