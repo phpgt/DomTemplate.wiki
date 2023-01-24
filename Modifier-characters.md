@@ -39,7 +39,7 @@ The name of the class you wish to toggle can be added to the HTML, using a space
 HTML:
 
 ```html
-<img src="/cat.jpg" alt="My cat" data-bind:class=":deletedAt deleted" />
+<img class="sidebar" src="/cat.jpg" alt="My cat" data-bind:class=":deletedAt deleted" />
 ```
 
 This image element will add the `deleted` token to the `class` attribute if the `deletedAt` bind key is not falsey.
@@ -50,6 +50,16 @@ PHP:
 function example(DocumentBinder $binder, DateTime|null $dateOfDeletion):void {
 	$binder->bindKeyValue("deletedAt", $dateOfDeletion);
 }
+```
+
+Output HTML:
+
+```html
+<img class="sidebar deleted" src="/cat.jpg" alt="My cat" />
+
+or if the $dateOfDeletion variable is null:
+
+<img class="sidebar" src="/cat.jpg" alt="My cat" />
 ```
 
 ## Attribute modifier `@`
