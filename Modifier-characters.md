@@ -64,7 +64,27 @@ or if the $dateOfDeletion variable is null:
 
 ## Attribute modifier `@`
 
-// TODO.
+The at character can be added as the first character of the bind key to indicate that the bind key should reference another attribute's value. This feature exists to remove repetition in the HTML - if an element has a `name` attribute with the value of `country`, and the bind key should also be `country`, the name attribute can be referenced using the attribute modifier. This means that if the name attribute's value ever changes, so will the bind key.
+
+HTML:
+
+```html
+<input name="country" data-bind:value="@name" />
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder):void {
+	$binder->bindKeyValue("country", "TW");
+}
+```
+
+Output HTML:
+
+```html
+<input name="country" value="TW" />
+```
 
 ## Boolean modifier `?`
 
