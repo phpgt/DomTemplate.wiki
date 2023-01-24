@@ -124,4 +124,8 @@ The boolean modifier checks for a truthy value, but this can be inverted to chec
 
 > This modifier character is currently in development, and will be released with the next version. It's intended to make it easier to add the `checked` attribute to a set of radio buttons.
 
+*****
+
+Next, learn how to [inject data into HTML with `{{curly braces}}`](injection).
+
 [mdn-domtokenlist]: https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList
