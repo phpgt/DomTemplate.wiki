@@ -120,3 +120,7 @@ Output HTML:
 	</li>
 </ul>
 ```
+
+*****
+
+Next, learn how to [bind tabular data into HTML tables](binding-tables).
