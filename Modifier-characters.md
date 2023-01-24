@@ -4,7 +4,9 @@ An example of what this may look like is `<button name="do" value="delete" data-
 
 ## Token modifier `:`
 
-Adding a colon to the bind key will have the effect of toggling a token's presence, such as in the element's `classList`.
+Adding a colon as the first character of the bind key will have the effect of toggling a token's presence, such as in the element's `classList`. 
+
+> The "token" in this case is represented by a `DOMTokenList` object in the underlying DOM implementation, and represents a set of space-separated tokens. Such a set is returned by [Element.classList](https://developer.mozilla.org/en-US/docs/Web/API/Element/classList) or [HTMLLinkElement.relList](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLinkElement/relList), and many others. See [DOMTokenList on MDN][mdn-domtokenlist] for more information.
 
 It's very common in web user interfaces to want to add or remove a string token to the `class` attribute. Using the DOM, this can be achieved by doing `$element->classList->add("selected");`, for example. 
 
@@ -49,3 +51,5 @@ The output HTML will look like this:
 ### Boolean value modifier `=`
 
 // TODO.
+
+[mdn-domtokenlist]: https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList
