@@ -65,4 +65,4 @@ Output HTML:
 
 *****
 
-Next, learn how to [bind lists of data with `data-template` attributes](binding-lists)
+Next, learn how to [bind lists of data with `data-template` attributes](binding-lists).
