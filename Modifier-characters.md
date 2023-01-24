@@ -34,7 +34,23 @@ Output HTML:
 
 ### Space-separated token modifier
 
-// TODO.
+The name of the class you wish to toggle can be added to the HTML, using a space to separate it from the bind key.
+
+HTML:
+
+```html
+<img src="/cat.jpg" alt="My cat" data-bind:class=":deletedAt deleted" />
+```
+
+This image element will add the `deleted` token to the `class` attribute if the `deletedAt` bind key is not falsey.
+
+PHP:
+
+```php
+function example(DocumentBinder $binder, DateTime|null $dateOfDeletion):void {
+	$binder->bindKeyValue("deletedAt", $dateOfDeletion);
+}
+```
 
 ## Attribute modifier `@`
 
