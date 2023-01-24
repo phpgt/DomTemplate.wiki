@@ -62,3 +62,7 @@ Output HTML:
 	</li>
 </ul>
 ```
+
+*****
+
+Next, learn how to [bind lists of data with `data-template` attributes](binding-lists)
