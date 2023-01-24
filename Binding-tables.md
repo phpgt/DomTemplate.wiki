@@ -4,9 +4,19 @@ HTML tables are the best way to display tabular data in rows, cells and headings
 + You may choose to bind a data structure to an existing HTML table. This will use the existing HTML structure to define the order and presence of each column.
 + You may choose to prescribe exactly where data is bound within your HTML to allow for tables to contain hard-coded rows, column data, or other 
 
+There are two types of data structure that we can use to bind table data:
+
+1. A two dimensional iterable, e.g. `iterable<iterable<string>>`, where the outer iterable represents the rows, and the inner iterable represents the columns, and the first index of the outer iterable contains the headings.
+2. An two dimensional iterable of type `iterable<string, iterable<string>>`, where the string key of the iterable represents each heading, and the inner iterable represents the cell values for each row.
+
 ## Binding to an empty table
 
-// TODO.
+Assuming the following HTML:
+
+```html
+<h1>Weather forecast</h1>
+<table data-bind:table></table>
+```
 
 ## Binding to a table with existing headings
 
