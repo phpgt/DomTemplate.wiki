@@ -10,7 +10,7 @@ Adding a colon as the first character of the bind key will have the effect of to
 
 It's very common in web user interfaces to want to add or remove a string token to the `class` attribute. Using the DOM, this can be achieved by doing `$element->classList->add("selected");`, for example. 
 
-With the following example HTML:
+HTML:
 
 ```html
 <img src="/cat.jpg" alt="My cat" data-bind:class=":imageCategory" />
@@ -18,7 +18,7 @@ With the following example HTML:
 
 This image element will add a token to the `class` attribute according to the value of `imageCategory`.
 
-With the following PHP:
+PHP:
 
 ```php
 function example(DocumentBinder $binder):void {
@@ -26,7 +26,7 @@ function example(DocumentBinder $binder):void {
 }
 ```
 
-The output HTML will look like this:
+Output HTML:
 
 ```html
 <img src="/cat.jpg" alt="My cat" class="cat-photo" />
