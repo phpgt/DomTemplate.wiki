@@ -88,14 +88,40 @@ Output HTML:
 
 ## Boolean modifier `?`
 
-// TODO.
+Adding a question mark as the first character of the bind key can be used to toggle the presence of any attribute, depending on whether the bound value is truthy.
+
+For example, `data-bind:disabled="?deletedAt` can be used to toggle the `disabled` attribute on the element when the `deletedAt` value is anything that loosely equals `true`.
+
+HTML:
+
+```html
+<button name="do" value="delete" data-bind:disabled="?deletedAt">Delete me</button>
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder, DateTime|null $deletedAt):void {
+	$binder->bindKeyValue("deletedAt", $deletedAt);
+}
+```
+
+Output HTML:
+
+```html
+<button name="do" value="delete" disabled>Delete me</button>
+
+or if the $deletedAt variable is null:
+
+<button name="do" value="delete">Delete me</button>
+```
 
 ### Inverse boolean modifier `?!`
 
-// TODO.
+The boolean modifier checks for a truthy value, but this can be inverted to check for a falsey value by adding an exclamation mark after the question mark. This is useful for when you only want to add an attribute when a value is falsey, for example `data-bind:disabled="?!active"` will add the `disabled` attribute when the `active` bind key is falsey.
 
 ### Boolean value modifier `=`
 
-// TODO.
+> This modifier character is currently in development, and will be released with the next version. It's intended to make it easier to add the `checked` attribute to a set of radio buttons.
 
 [mdn-domtokenlist]: https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList
