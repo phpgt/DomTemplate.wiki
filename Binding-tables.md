@@ -7,7 +7,28 @@ HTML tables are the best way to display tabular data in rows, cells and headings
 There are two types of data structure that we can use to bind table data:
 
 1. A two dimensional iterable, e.g. `iterable<iterable<string>>`, where the outer iterable represents the rows, and the inner iterable represents the columns, and the first index of the outer iterable contains the headings.
+
+```php
+$data = [
+	["Day", "Weather"],
+	["Monday", "Rain"],
+	["Tuesday", "Cloud"],
+	["Wednesday", "Cloud"],
+	["Thursday", "Sun"],
+	["Friday", "Sun"],
+	["Saturday", "Cloud"],
+	["Sunday", "Cloud"],
+];
+```
+
 2. An two dimensional iterable of type `iterable<string, iterable<string>>`, where the string key of the iterable represents each heading, and the inner iterable represents the cell values for each row.
+
+```php
+$data = [
+	"Day" => ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+	"Weather" => ["Rain", "Cloud", "Cloud", "Sun", "Sun", "Cloud", "Cloud"],
+];
+```
 
 ## Binding to an empty table
 
