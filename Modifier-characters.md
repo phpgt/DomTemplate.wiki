@@ -4,7 +4,7 @@ An example of what this may look like is `<button name="do" value="delete" data-
 
 ## Token modifier `:`
 
-Adding a colon to the bind key will have the effect of toggling a token, such as in the element's `classList`.
+Adding a colon to the bind key will have the effect of toggling a token's presence, such as in the element's `classList`.
 
 It's very common in web user interfaces to want to add or remove a string token to the `class` attribute. Using the DOM, this can be achieved by doing `$element->classList->add("selected");`, for example. 
 
