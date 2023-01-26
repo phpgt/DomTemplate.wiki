@@ -30,15 +30,69 @@ $data = [
 ];
 ```
 
-The data in both examples above represents the same data and will bind the same table data.
+The data in both examples above represents the same data and will bind the same table data. Associative arrays are the simplest data structure in PHP, but any `iterable` can be used to represent multiple `objects`, as long as they are [`Stringable`](https://www.php.net/manual/en/class.stringable.php)
 
 ## Binding to an empty table
 
-Assuming the following HTML:
+Binding to a table without any pre-existing HTML Structure is useful for when your data is completely dynamic. 
+
+HTML:
 
 ```html
 <h1>Weather forecast</h1>
 <table data-bind:table></table>
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder, $data):void {
+	$binder->bindTable($data);
+}
+```
+
+Output HTML:
+
+```html
+<h1>Weather forecast</h1>
+<table>
+	<thead>
+		<tr>
+			<th>Day</th>
+			<th>Weather</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>Mon</td>
+			<td>Rain</td>
+		</tr>
+		<tr>
+			<td>Tue</td>
+			<td>Cloud</td>
+		</tr>
+		<tr>
+			<td>Wed</td>
+			<td>Cloud</td>
+		</tr>
+		<tr>
+			<td>Thu</td>
+			<td>Sun</td>
+		</tr>
+		<tr>
+			<td>Fri</td>
+			<td>Sun</td>
+		</tr>
+		<tr>
+			<td>Sat</td>
+			<td>Cloud</td>
+		</tr>
+		<tr>
+			<td>Sun</td>
+			<td>Cloud</td>
+		</tr>
+	</tbody>
+</table>
 ```
 
 ## Binding to a table with existing headings
