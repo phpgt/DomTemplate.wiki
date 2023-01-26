@@ -191,6 +191,17 @@ Output HTML:
 </html>
 ```
 
+### When heading text content differs from data keys
+
+You may notice in the above example that the contents of the existing `<th>` elements perfectly matches the keys of the data. This isn't always possible, especially if your data source is from a database.
+
+You can specify the data key to match by adding a `data-table-key` attribute to the `<th>` element. For example, if the data keys for the above example were actually `name` and `dist`, you can specify these in the HTML like this:
+
+```html
+<th data-table-key="name">Name</th>
+<th data-table-key="dist">Distance from Sun</th>
+```
+
 ## // TODO.
 *****
 
