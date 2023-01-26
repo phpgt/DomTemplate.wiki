@@ -30,7 +30,7 @@ $data = [
 ];
 ```
 
-The data in both examples represents the same data and will bind the same table data.
+The data in both examples above represents the same data and will bind the same table data.
 
 ## Binding to an empty table
 
