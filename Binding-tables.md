@@ -46,6 +46,7 @@ HTML:
 PHP:
 
 ```php
+// Assume that $data is passed in containing the example weather data above.
 function example(DocumentBinder $binder, $data):void {
 	$binder->bindTable($data);
 }
