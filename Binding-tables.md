@@ -46,8 +46,12 @@ HTML:
 PHP:
 
 ```php
-// Assume that $data is passed in containing the example weather data above.
-function example(DocumentBinder $binder, $data):void {
+function example(DocumentBinder $binder):void {
+	$data = [
+		"Day" => ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+		"Weather" => ["Rain", "Cloud", "Cloud", "Sun", "Sun", "Cloud", "Cloud"],
+	];
+
 	$binder->bindTable($data);
 }
 ```
@@ -98,7 +102,42 @@ Output HTML:
 
 ## Binding to a table with existing headings
 
-// TODO.
+In some applications, the available datasets might be more complex than how you would like to output them. There may be many more fields to the dataset than what you want to display.
+
+If the HTML table you bind to already contains a `<thead>` element, the `<th>` heading elements will be used to define the order and presence of the fields when binding.
+
+HTML:
+
+```html
+<h1>The planets</h1>
+<table data-bind:table>
+	<thead>
+		<tr>
+			<th>Name</th>
+			<th>Distance from Sun</th>
+		</tr>
+	</thead>
+</table>
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder):void {
+	$data = [
+		"Name" => ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]
+		"Symbol" => ["", "", "", "", "", "", "", ""],
+		"Diameter" => [, , , , , , , ],
+		"Distance from Sun" => [, , , , , , , ],
+	];
+	$binder->bindTable($data);
+}
+```
+
+Output HTML:
+
+```html
+```
 
 ## // TODO.
 *****
