@@ -202,7 +202,46 @@ You can specify the data key to match by adding a `data-table-key` attribute to 
 <th data-table-key="dist">Distance from Sun</th>
 ```
 
-## // TODO.
+## Binding to a table with existing rows and cells
+
+For when complex tables are necessary, it's possible to lay out the table's structure in our source HTML before binding, then using data bind attributes and data template attributes to specify exactly how and where data should be bound to the table.
+
+If a table has a `data-template` attribute within one of the existing children, that child will be used as a template element and cloned for every row of data bound.
+
+```html
+<!doctype html>
+<table>
+<thead>
+	<tr>
+		<th>Delete</th>
+		<th data-table-key="id">ID</th>
+		<th data-table-key="name">Name</th>
+		<th data-table-key="code">Code</th>
+		<th>Flag</th>
+	</tr>
+</thead>
+<tbody>
+	<tr data-template>
+		<td data-bind:class=":deleted">
+			<form method="post">
+				<input type="hidden" name="id" data-bind:value="@name" />
+				<button name="do" value="delete">Delete</button>
+			</form>
+		</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>
+			<form method="post">
+				<input type="hidden" name="id" data-bind:value="@name" />
+				<button name="do" value="flag">Flag</button>
+			</form>
+		</td>
+	</tr>
+</tbody>
+</table>
+```
+
 *****
 
 Next, learn how to [use objects to represent bindable data](binding-objects).
