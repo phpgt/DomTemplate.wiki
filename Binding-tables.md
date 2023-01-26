@@ -10,7 +10,7 @@ There are two types of data structure that we can use to bind table data:
 
 ```php
 $data = [
-	["Day", "Weather"],
+	["Day", "Weather"], // This is the heading row
 	["Monday", "Rain"],
 	["Tuesday", "Cloud"],
 	["Wednesday", "Cloud"],
