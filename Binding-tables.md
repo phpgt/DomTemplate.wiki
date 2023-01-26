@@ -208,6 +208,10 @@ For when complex tables are necessary, it's possible to lay out the table's stru
 
 If a table has a `data-template` attribute within one of the existing children, that child will be used as a template element and cloned for every row of data bound.
 
+In the following example, three columns will be bound to existing cells, and within the existing markup there are other elements that will bind other properties of the data.
+
+Take a look at the first and last column in this example. The headers are labelled "Delete" and "Flag", but contain existing HTML markup to achieve some special functionality. In this example we can see that forms are embedded into the cells that can be used to delete the row, or add a flag message. This functionality is made possible by binding data at particular points throughout the existing markup.
+
 ```html
 <!doctype html>
 <table>
@@ -221,8 +225,8 @@ If a table has a `data-template` attribute within one of the existing children, 
 	</tr>
 </thead>
 <tbody>
-	<tr data-template>
-		<td data-bind:class=":deleted">
+	<tr data-template data-bind:class=":deleted">
+		<td>
 			<form method="post">
 				<input type="hidden" name="id" data-bind:value="@name" />
 				<button name="do" value="delete">Delete</button>
@@ -234,6 +238,7 @@ If a table has a `data-template` attribute within one of the existing children, 
 		<td>
 			<form method="post">
 				<input type="hidden" name="id" data-bind:value="@name" />
+				<input name="message" />
 				<button name="do" value="flag">Flag</button>
 			</form>
 		</td>
@@ -241,6 +246,31 @@ If a table has a `data-template` attribute within one of the existing children, 
 </tbody>
 </table>
 ```
+
+<details>
+<summary>PHP and output HTML</summary>
+
+PHP:
+
+```php
+function example(DocumentBinder $binder):void {
+	$data = [
+		"id" => ["9d3407ac", "0f503f80", "032685b1", "eb08fc32"],
+		"code" => ["A44", "B9", "TX420", "TL29"],
+		"name" => ["Respiration device N", "Mini filters", "UNG Sponge", "Support Vents"],
+		"deleted" => [null, "2022-01-26 17:11:00", null, null],
+		"flagged" => [null, null, null, "out of stock"],
+	];
+	$binder->bindTable($data);
+}
+```
+
+Output HTML:
+
+```html
+```
+
+</details>
 
 *****
 
