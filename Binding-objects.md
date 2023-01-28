@@ -18,4 +18,4 @@
 
 *****
 
-Next, learn how to [template pages using Partial HTML](partials).
+Next, learn about [HTML components](html-components).
