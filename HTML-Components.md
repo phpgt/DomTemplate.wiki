@@ -35,6 +35,26 @@ The `calendar-control` component can be stored in a separate file called `calend
 </form>
 ```
 
+## Naming convention
+
+// Hypens are required due to W3C.
+
+## Storing components in subdirectories
+
+// Default location is the component directory (_component)
+
+// Can load a component from a subdirectory using src attribute.
+
+// Possible to have components with the same name from different directories.
+
+## Recursive components
+
+// It's possible to have a component within another component.
+
+## Planned new functionality
+
+// Components will be able to have their own PHP execution. Tracked in https://github.com/PhpGt/DomTemplate/issues/331
+
 *****
 
 Next, learn how to [template pages using Partial HTML](partials).
