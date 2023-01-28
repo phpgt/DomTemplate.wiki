@@ -30,16 +30,6 @@ Output HTML:
 
 What's happening in this example is the `<h1>` element is having its `textContent` set to `Cody`. You may choose to only bind the value under certain circumstances, like if the user has clicked a button for example. If the `bindValue()` function isn't called, the `textContent` of the element remains as its default value (in this case, "Name"). This allows default values to be set in the HTML source, requiring no PHP execution.
 
-### Null values and empty strings
-
-Binding a `null` has different behaviour to binding an empty string `""`. Binding an empty string will set the bind property to an empty string, but binding `null` will leave the HTML unaffected. With this knowledge, you can provide default values within the HTML and further reduce the logic required in PHP to manipulate the data to the desired shape.
-
-### Rebinding with `data-rebind`
-
-Once an element's property has been bound once, its value will not change again with subsequent binds unless the element has a `data-rebind` attribute. This feature allows for a style of programming where specific areas of the document can be bound first, before applying a document-wide bind. For example, on a "Your orders" page of an e-commerce site, a list of orders can be bound to a specific element. Each `Order` might have common bind keys such as `id`, `name`, etc. After binding this list, the `User` can be bound to the entire document and any unbound `id`, `name` keys will take that of the User.
-
-// TODO: I think the above paragraph is worded confusingly. I need to re-word it to be easier to follow.
-
 <details>
 <summary>More examples</summary>
 
@@ -127,6 +117,17 @@ Output HTML:
 See more [advanced examples](#bind-functions) at the end of this section.
 
 </details>
+
+
+### Null values and empty strings
+
+Binding a `null` has different behaviour to binding an empty string `""`. Binding an empty string will set the bind property to an empty string, but binding `null` will leave the HTML unaffected. With this knowledge, you can provide default values within the HTML and further reduce the logic required in PHP to manipulate the data to the desired shape.
+
+### Rebinding with `data-rebind`
+
+Once an element's property has been bound once, its value will not change again with subsequent binds unless the element has a `data-rebind` attribute. This feature allows for a style of programming where specific areas of the document can be bound first, before applying a document-wide bind. For example, on a "Your orders" page of an e-commerce site, a list of orders can be bound to a specific element. Each `Order` might have common bind keys such as `id`, `name`, etc. After binding this list, the `User` can be bound to the entire document and any unbound `id`, `name` keys will take that of the User.
+
+// TODO: I think the above paragraph is worded confusingly. I need to re-word it to be easier to follow.
 
 ## The `data-bind` attribute
 
