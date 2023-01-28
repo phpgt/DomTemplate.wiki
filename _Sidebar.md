@@ -6,7 +6,7 @@
 + [Bind lists of data with `data-template` attributes](binding-lists)
 + [Bind tabular data into HTML tables](binding-tables)
 + [Using objects to represent bindable data](binding-objects)
-+ [Custom HTML elements](custom-elements)
++ [HTML components](html-components)
 + [Template pages using Partial HTML](partials)
 
 # More information
