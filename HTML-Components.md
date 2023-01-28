@@ -37,24 +37,42 @@ The `calendar-control` component can be stored in a separate file called `calend
 
 ## Naming convention
 
-// Hypens are required due to W3C.
+A component can be named anything, a long as it contains a hyphen. This is a rule set by the [HTML Living Standard][whatwg-components] to avoid custom element names clashing with new functionality introduced in future HTML versions - official HTML elements will never contain hyphens.
+
+It's common to use a namespace-like naming convention with custom elements. For example, in an application that has heavy calendar functionality, all calendar components might have names that begin with `cal-`, which will aid the understanding of where each component lives within the application.
 
 ## Storing components in subdirectories
 
-// Default location is the component directory (_component)
+A directory path is provided to `PartialContent` objects when they are constructed, indicating where component HTML files are stored. In WebEngine applications, this path defaults to `page/_component`.
 
-// Can load a component from a subdirectory using src attribute.
+When there are many components within an application it may be easier to manage if components were stored in subdirectories of the component directory. For example, assuming the component directory is `page/_component`, a component can be stored in `page/_component/calendar/date-picker.html` and referenced in HTML like this:
 
-// Possible to have components with the same name from different directories.
+```html
+<date-picker src="calendar" />
+```
+
+The `src` attribute is used to load from any subdirectory of the base component directory. It can be nested as much as necessary.
+
+With components being able to be stored in separate directories, it's possible to have components with the same name but loaded from different directories.
+
+```html
+<!-- expand from calendar/date-picker.html -->
+<date-picker src="calendar" />
+
+<!-- expand from christmas/date-picker.html -->
+<date-picker src="christmas" />
+```
 
 ## Recursive components
 
-// It's possible to have a component within another component.
+It's possible to put components within any HTML file, including within other components' HTML. There is no limit to the number of layers components will expand through.
 
 ## Planned new functionality
 
-// Components will be able to have their own PHP execution. Tracked in https://github.com/PhpGt/DomTemplate/issues/331
+Currently, components are just HTML files but there's future functionality planned to add isolated PHP functionality to components. This functionality is tracked in https://github.com/PhpGt/DomTemplate/issues/331
 
 *****
 
 Next, learn how to [template pages using Partial HTML](partials).
+
+[whatwg-components]: https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements
