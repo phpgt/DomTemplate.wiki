@@ -5,12 +5,26 @@ Directly manipulating the DOM in your code can lead to tightly coupling the logi
 An example of what this looks like in your HTML views:
 
 ```html
+<!-- 
+extends=base-page
+
+[vars]
+title=Your order 
+-->
+
+<!-- the page is a "partial" view, extending the template provided by base-page.html -->
+
 <h1>Your order</h1>
+
+<!-- here is a custom element maintained in its own checkout-list.html -->
+<checkout-list />
 
 <p>The order total is <span data-bind:text="priceFormatted">£0.00</span></p>
 <p>Items in your order:</p>
 <ul>
+<!-- the li is marked as a template, and repeats for every row of a data source -->
 	<li data-template>
+<!-- the content of the li is clearly marked to show what data to bind -->
 		<span data-bind:text="name">Item Name</span>
 		<span data-bind:text="priceFormatted">£0.00</span>
 	</li>
