@@ -16,7 +16,7 @@ extends=base-page
 <p>I made this website all myself!</p>
 ```
 
-In the comment, the partial view `base-page` is chosen. This loads the HTML from `page/_partial/base-page.html` and injects the current page's HTML into a specified element.
+In the comment, the partial view `base-page` is chosen. This loads the HTML from `page/_partial/base-page.html` and injects the current page's HTML into a an element specified with the `data-partial` attribute.
 
 `page/_partial/base-page.html`:
 
@@ -41,5 +41,9 @@ In the comment, the partial view `base-page` is chosen. This loads the HTML from
 </body>
 </html>
 ```
+
+In the above example, the `<main>` element is used to contain the HTML content of the `page/index.html` file.
+
+If there are more than one elements with the `data-partial` attribute, an exception will be thrown. (???)
 
 [webengine-headers-footers]: https://www.php.gt/docs/webengine/headers-and-footers
