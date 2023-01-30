@@ -46,4 +46,49 @@ In the above example, the `<main>` element is used to contain the HTML content o
 
 If there are more than one elements with the `data-partial` attribute, an exception of type `PartialInjectionMultiplePointException` will be thrown.
 
+## Pre-binding using template variables
+
+Using INI syntax in the top comment of a partial view, variables can be added to a section named `[vars]`. Any variables set here will be bound to the extended partial page automatically. This is useful for setting things like the `<title>` element of a base template from within the different pages that extend it.
+
+The base template, `main-template.html`:
+
+```html
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<title data-bind:text="site-title">My website</title>
+</head>
+<body>
+	<h1>My website!</h1>
+	<main data-partial>
+	</main>
+
+	<footer>
+		<p>Thanks for visiting</p>
+	</footer>
+</body>
+</html>
+```
+
+An extending page, `about.html`:
+
+```html
+<!--
+extends=main-template
+
+[vars]
+site-title=About me
+-->
+
+<h2>About me</h2>
+<p>This is my about me page on my amazing website!</p>
+```
+
+Once extended, the `site-title` bind key will be set, which is present as a bind attribute on the `<title>` element of the base template.
+
+*****
+
+Further reading: 
+
 [webengine-headers-footers]: https://www.php.gt/docs/webengine/headers-and-footers
