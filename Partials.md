@@ -44,6 +44,6 @@ In the comment, the partial view `base-page` is chosen. This loads the HTML from
 
 In the above example, the `<main>` element is used to contain the HTML content of the `page/index.html` file.
 
-If there are more than one elements with the `data-partial` attribute, an exception will be thrown. (???)
+If there are more than one elements with the `data-partial` attribute, an exception of type `PartialInjectionMultiplePointException` will be thrown.
 
 [webengine-headers-footers]: https://www.php.gt/docs/webengine/headers-and-footers
