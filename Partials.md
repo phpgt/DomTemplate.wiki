@@ -52,15 +52,17 @@ Using INI syntax in the top comment of a partial view, variables can be added to
 
 The base template, `main-template.html`:
 
+> Note the `<title>` and `<h1>` elements are referencing the `site-heading` bind key.
+
 ```html
 <!doctype html>
 <html>
 <head>
 	<meta charset="utf-8" />
-	<title data-bind:text="site-title">My website</title>
+	<title>My website :: {{site-heading ?? Home}}</title>
 </head>
 <body>
-	<h1>My website!</h1>
+	<h1 data-bind:text="site-heading">My website!</h1>
 	<main data-partial>
 	</main>
 
@@ -85,7 +87,32 @@ site-title=About me
 <p>This is my about me page on my amazing website!</p>
 ```
 
-Once extended, the `site-title` bind key will be set, which is present as a bind attribute on the `<title>` element of the base template.
+Once extended, the `site-title` bind key will be set, which is present as a bind placeholder in the `<title>` element, and as a bind attribute on the `<h1>` element of the base template.
+
+Output HTML:
+
+```html
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>My website :: About me</title>
+</head>
+<body>
+	<h1>About me</h1>
+	<main>
+		<h2>About me</h2>
+		<p>This is my about me page on my amazing website!</p>
+	</main>
+
+	<footer>
+		<p>Thanks for visiting</p>
+	</footer>
+</body>
+</html>
+```
+
+Take note of the injected `<title>` value and the updated `<h1>` text.
 
 *****
 
