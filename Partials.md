@@ -89,6 +89,8 @@ Once extended, the `site-title` bind key will be set, which is present as a bind
 
 *****
 
-Further reading: 
+This is the last page of the main documentation section.
+
+Further reading: [[Constructing DomTemplate objects]]
 
 [webengine-headers-footers]: https://www.php.gt/docs/webengine/headers-and-footers
