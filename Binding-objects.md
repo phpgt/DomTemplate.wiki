@@ -86,7 +86,7 @@ Any public function can be exposed to the `DocumentBinder` by adding the `Bind` 
 
 ## Assumed bind keys with the `#[BindGetter]` attribute
 
-As a convenience helper to the `Bind` attribute, using the `BindGetter` attribute means you do not need to specify the bind key, as it is assumed from the name of the function. It works on any function with a name that begins with `get`, and converts the function name to a bind key by trimming the word "get" from the front of the function and converting to camel case.
+As a convenience helper to the `Bind` attribute, using the `BindGetter` attribute instead means you do not need to specify the bind key, as it is assumed from the name of the function. It works on any function with a name that begins with `get`, and converts the function name to a bind key by trimming the word "get" from the front of the function and converting to camel case.
 
 For example, we can adjust our `Customer` class's `calculateYearsSinceCreation` function to be named `getYearsSinceCreation`, and give it the `BindGetter` attribute, to automatically infer the bind key of `yearsSinceCreation`.
 
