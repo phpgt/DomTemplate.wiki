@@ -1,20 +1,117 @@
-// Most basic data structure: associative array. Key value pairs.
+So far, we have only used associative arrays as a method for storing data. In PHP, associative arrays are the simplest way to store key-value pairs, but using objects instead of associative arrays unlocks more functionality.
 
-// Objects can be used instead of associative arrays, but plain objects don't bring any benefits.
+In any object-oriented programming language like PHP, objects no not only store data, but also define functions that can be used to manipulate their data or state. In PHP, we can also take advantage of objects' type systems to build dynamic documents that are easy to program and debug.
 
-// What's useful is to use instances of your project's classes. With the right application design, many steps can be avoided between the data coming from a database to being bound to the page.
+## Plain object usage
 
-## Objects with public properties
+Imagine a `Customer` object that represents a user of an e-commerce website, probably loaded directly from a database:
 
-// StdClass is an object with public properties.
+```php
+readonly class Customer {
+	public function __construct(
+		public string $id,
+		public string $name,
+		public DateTime $createdAt,
+	) {}
+}
+```
 
-// Binding an instance of a `User` with public readonly properties.
+It's possible to bind instances of this class to the document without having to make any changes to the object, because by default all public stringable properties can be used as bind keys. The HTML page could look like this:
 
-## Using object functions to bind to the document.
+```html
+<h1>Welcome back, <span data-bind:text="name">your name</span>!</h1>
+<p>You have been a customer since <time data-bind:text="createdAt">00-00-0000 00:00:00</time>.</p>
+```
 
-// #[Bind("bindProperty")] attribute
+Here's some example PHP that constructs a new Customer object and binds it to the document:
 
-// #[BindGetter] attribute for automatic
+```php
+function example(DocumentBinder $binder):void {
+// The $customer variable could come from a database in a real-world project.
+	$customer = new Customer(
+		id: "abc123",
+		name: "Cody",
+		dateOfBirth: new DateTime("2016-07-06 15:04:00"),
+	);
+	$binder->bindData($customer);
+}
+```
+
+Executing the above example function will render the following HTML:
+
+```html
+<h1>Welcome back, <span>Cody</span>!</h1>
+<p>You have been a customer since <time>2016-07-06 15:04:00</time>.</p>
+```
+
+## Binding functions using the `#[Bind(bindKey)]` attribute
+
+In the above example, the functionality is no different than using a plain associative array, apart from that there are now strong types being enforced - but imagine if we wanted to add some functionality to display how many years a customer has been active for, rather than outputting the date directly. We can do that by adding a function to the `Customer` class that calculates the number of years passed, and then marking that function as being "bindable" by adding the `Bind` attribute and providing the bind key `years-active`.
+
+
+The modified HTML page:
+
+```html
+<h1>Welcome back, <span data-bind:text="name">your name</span>!</h1>
+<p>You have been a customer for <time data-bind:text="years-active">0</time> years.</p>
+```
+
+The modified `Customer` class:
+
+```php
+readonly class Customer {
+	public function __construct(
+		public string $id,
+		public string $name,
+		public DateTime $createdAt,
+	) {}
+
+	#[Bind("years-active")]
+	public function calculateYearsSinceCreation():int {
+		$now = new DateTime();
+		$diff = $now->diff($this->createdAt);
+		return $diff->y;
+	}
+}
+```
+
+The output HTML:
+
+```html
+<html><head></head><body><h1>Welcome back, <span>Cody</span>!</h1>
+<p>You have been a customer for <time>6</time> years.</p></body></html>
+```
+
+Any public function can be exposed to the `DocumentBinder` by adding the `Bind` attribute and stating what bind key it represents.
+
+## Assumed bind keys with the `#[BindGetter]` attribute
+
+As a convenience helper to the `Bind` attribute, using the `BindGetter` attribute means you do not need to specify the bind key, as it is assumed from the name of the function. It works on any function with a name that begins with `get`, and converts the function name to a bind key by trimming the word "get" from the front of the function and converting to camel case.
+
+For example, we can adjust our `Customer` class's `calculateYearsSinceCreation` function to be named `getYearsSinceCreation`, and give it the `BindGetter` attribute, to automatically infer the bind key of `yearsSinceCreation`.
+
+```php
+readonly class Customer {
+	public function __construct(
+		public string $id,
+		public string $name,
+		public DateTime $createdAt,
+	) {}
+
+	#[BindGetter]
+	public function getYearsSinceCreation():int {
+		$now = new DateTime();
+		$diff = $now->diff($this->createdAt);
+		return $diff->y;
+	}
+}
+```
+
+Some examples of what a BindGetter function name will convert to in an HTML data bind attribute:
+
++ `getName()` -> `<span data-bind:text="name">`
++ `getTotalNum()` -> `<span data-bind:text="totalNum">`
++ `getFormattedDate()` -> `<span data-bind:text="formattedDate">`
 
 *****
 
