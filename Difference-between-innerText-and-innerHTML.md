@@ -8,8 +8,6 @@ When binding data to the document, there are various attributes used to bind ele
 + `data-bind:html`
 + `data-bind:innerhtml`
 + `data-bind:inner-html`
-+ `data-bind:htmlcontent`
-+ `data-bind:html-content`
 
 What's the difference?
 
