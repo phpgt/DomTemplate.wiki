@@ -27,10 +27,10 @@ The HTML to display this could look like this:
 </ul>
 ```
 
-Here's an example PHP data structure:
+Here's a PHP data structure containing an example music collection:
 
 ```php
-$music = [
+$musicCollection = [
 	"A Band From Your Childhood" => [
 		"This Album is Good" => [
 			"The Best Song You‘ve Ever Heard",
@@ -80,11 +80,114 @@ $music = [
 ];
 ```
 
+To bind this data to the example HTML above, we can use `bindList()` and pass the array directly.
+
 ```php
 function example(DocumentBinder $binder, array $musicData):void {
 	$binder->bindList($musicData);
 }
 ```
+
+Because the nesting of the data matches with the number of `data-template` elements, the lists will be bound to the appropriate HTML elements for each nested list.
+
+<details>
+<summary>Show the full HTML output.</summary>
+
+```html
+<!doctype html>
+<h1>Music library</h1>
+
+<ul>
+	<li>
+		<h2>A Band From Your Childhood</h2>
+
+		<ul>
+			<li>
+				<h3>This Album is Good</h3>
+
+				<ol>
+					<li>The Best Song You‘ve Ever Heard</li>
+					<li>Another Cracking Tune</li>
+					<li>Top Notch Music Here</li>
+					<li>The Best Is Left ‘Til Last</li>
+				</ol>
+			</li>
+			<li>
+				<h3>Adequate Collection</h3>
+
+				<ol>
+					<li>Meh</li>
+					<li>‘sok</li>
+					<li>Sounds Like Every Other Song</li>
+				</ol>
+			</li>
+		</ul>
+	</li>
+	<li>
+		<h2>Bongo and The Bronks</h2>
+
+		<ul>
+			<li>
+				<h3>Salad</h3>
+
+				<ol>
+					<li>Tomatoes</li>
+					<li>Song About Cucumber</li>
+					<li>Onions Make Me Cry (but I love them)</li>
+				</ol>
+			</li>
+			<li>
+				<h3>Meat</h3>
+
+				<ol>
+					<li>Steak</li>
+					<li>Is Chicken Really a Meat?</li>
+					<li>Don‘t Look in the Sausage Factory</li>
+					<li>Stop Horsing Around</li>
+				</ol>
+			</li>
+			<li>
+				<h3>SnaxX</h3>
+
+				<ol>
+					<li>Crispy Potatoes With Salt</li>
+					<li>Pretzel Song</li>
+					<li>Pork Scratchings Are Skin</li>
+					<li>The Peanut Is Not Actually A Nut</li>
+				</ol>
+			</li>
+		</ul>
+	</li>
+	<li>
+		<h2>Crayons</h2>
+
+		<ul>
+			<li>
+				<h3>Pastel Colours</h3>
+
+				<ol>
+					<li>Egg Shell</li>
+					<li>Cotton</li>
+					<li>Frost</li>
+					<li>Periwinkle</li>
+				</ol>
+			</li>
+			<li>
+				<h3>Different Shades of Blue</h3>
+
+				<ol>
+					<li>Cobalt</li>
+					<li>Slate</li>
+					<li>Indigo</li>
+					<li>Teal</li>
+				</ol>
+			</li>
+		</ul>
+	</li>
+</ul>
+```
+
+</details>
 
 *****
 
