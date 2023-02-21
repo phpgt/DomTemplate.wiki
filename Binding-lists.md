@@ -123,4 +123,4 @@ Output HTML:
 
 *****
 
-Next, learn how to [bind tabular data into HTML tables](binding-tables).
+Next, learn how to [bind nested lists](binding-nested-lists).
