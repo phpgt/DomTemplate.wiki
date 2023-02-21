@@ -189,6 +189,10 @@ Because the nesting of the data matches with the number of `data-template` eleme
 
 </details>
 
+## Using the `data-bind:list` attribute
+
+// TODO
+
 *****
 
 Next, learn how to [bind tabular data into HTML tables](binding-tables).
