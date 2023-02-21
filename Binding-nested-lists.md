@@ -1,6 +1,6 @@
 In the [previous section](binding-lists), we saw how to add `data-template` attributes to HTML elements to use them in `bindList` operations, but we only ever saw examples using one dimensional data.
 
-Depending on your development style, or how your database supplies the data, you may want to provide the DocumentBinder with data structures that contain the entire dataset, including lists that may contain nested lists.
+Depending on your development style, or how your database supplies the data, you may want to provide the DocumentBinder with data structures that contain the entire dataset, including lists that contain other nested lists.
 
 As an example of one possible data structure, let's use an example of a user's music collection. The dataset consists of a list of Artists. Each Artist has a list of Albums. Each Album has a list of tracks. The data structure is three nested arrays:
 
