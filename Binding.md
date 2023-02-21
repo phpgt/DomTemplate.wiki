@@ -107,7 +107,7 @@ Output HTML:
 
 		<p>Points: <span>214</span>
 		<div>
-			<img src="/flag/NED.png" alt="Netherlands flag" />
+			<img src="/flag/NED.png" alt="Flag of Netherlands" />
 			<p>Netherlands</p>
 		</div>
 	</li>
