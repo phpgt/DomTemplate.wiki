@@ -2,9 +2,22 @@ In the [previous section](binding-lists), we saw how to add `data-template` attr
 
 Depending on your development style, or how your database supplies the data, you may want to provide the DocumentBinder with data structures that contain the entire dataset, including lists that may contain nested lists.
 
-As an example, let's use the example of a user's music collection. The dataset consists of a list of Artists. Each Artist has a list of Albums. Each Album has a list of tracks.
+As an example of one possible data structure, let's use an example of a user's music collection. The dataset consists of a list of Artists. Each Artist has a list of Albums. Each Album has a list of tracks. The data structure is three nested arrays:
 
-The HTML to display this could look like this:
+```php
+/** @var array<string, array<string, array<string>>> $musicData */
+$musicData = [
+	"Artist1" => ["Album1" => ["Track1", "Track2", "Track3"], "Album2" => ["Track4", "Track5"]],
+	"Artist2" => ["Album3" => ["Track1", "Track2", "Track3"]],
+	// ... and so on ...
+];
+```
+
+In this example, we see each artist name as the key of the outer array, which contains an array of album tracks. The inner array's key represents the album name, and the value contains the list of tracks as strings.
+
+Because we are using either the array key or a plain string to represent the data, the HTML's bind attributes do not need to specify any bind keys.
+
+HTML:
 
 ```html
 <!doctype html>
