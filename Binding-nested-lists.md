@@ -72,7 +72,7 @@ $musicData = [
 
 </details>
 
-In this example, we see each artist name as the key of the outer array, which contains an array of album tracks. The inner array's key represents the album name, and the value contains the list of tracks as strings.
+In this example, we see each artist name as the key of the outer array, which contains an array of album tracks. The inner array's key represents the album name, and the value contains the list of tracks as an array of strings.
 
 Because we are using either the array key or a plain string to represent the data, the HTML's bind attributes do not need to specify any bind keys.
 
