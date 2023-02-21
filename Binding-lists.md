@@ -45,6 +45,10 @@ Output HTML:
 
 ## Non-trivial example
 
+In the trivial example, we bound an array of strings, but the more likely data structure you will be working with is lists of data, like rows from a database.
+
+We'll still use associative arrays in this example to show some simple example data, as if it's come from a database, but it's important to know that the items within a list can be any type of object - either a simple data transfer object (an object with public properties), or an object with functions that are marked as bindable using [Bind or BindGetter PHP Attributes](binding-objects#binding-functions-using-the-bindbindkey-attribute).
+
 Source HTML:
 
 ```html
