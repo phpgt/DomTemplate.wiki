@@ -8,7 +8,7 @@ As an example of one possible data structure, let's use the idea of a user's mus
 /** @var array<string, array<string, array<string>>> $musicData */
 $musicData = [
 	"Artist1" => ["Album1" => ["Track1", "Track2", "Track3"], "Album2" => ["Track4", "Track5"]],
-	"Artist2" => ["Album3" => ["Track1", "Track2", "Track3"]],
+	"Artist2" => ["Album3" => ["Track6", "Track7", "Track8", "Track9"]],
 	// ... and so on ...
 ];
 ```
