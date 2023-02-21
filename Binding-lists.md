@@ -121,6 +121,8 @@ Output HTML:
 </ul>
 ```
 
+Some more complex applications will have lists of data shown within other lists. Imagine a customer order list: the outer list will display customers, and each customer can have a list of orders, and each order can have a list of products. The way you approach this is up to you - you may want to bind the different lists separately, using separate data structures for each list, but it is possible to bind nested lists in one operation, by marking where the sub-lists appear using the `data-bind:list` attribute. We will go into more detail on this in the next section.
+
 *****
 
 Next, learn how to [bind nested lists](binding-nested-lists).
