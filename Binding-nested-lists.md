@@ -13,37 +13,14 @@ $musicData = [
 ];
 ```
 
-In this example, we see each artist name as the key of the outer array, which contains an array of album tracks. The inner array's key represents the album name, and the value contains the list of tracks as strings.
+<details>
+<summary>View a full example dataset with lots of real data</summary>
 
-Because we are using either the array key or a plain string to represent the data, the HTML's bind attributes do not need to specify any bind keys.
-
-HTML:
-
-```html
-<!doctype html>
-<h1>Music library</h1>
-
-<ul>
-	<li data-template>
-		<h2 data-bind:text>Artist name</h2>
-		
-		<ul>
-			<li data-template>
-				<h3 data-bind:text>Album name</h3>
-				
-				<ol>
-					<li data-template data-bind:text>Track name</li>
-				</ol>
-			</li>
-		</ul>
-	</li>
-</ul>
-```
-
-Here's a PHP data structure containing an example music collection:
+PHP:
 
 ```php
-$musicCollection = [
+/** @var array<string, array<string, array<string>>> $musicData */
+$musicData = [
 	"A Band From Your Childhood" => [
 		"This Album is Good" => [
 			"The Best Song You‘ve Ever Heard",
@@ -91,6 +68,35 @@ $musicCollection = [
 		],
 	]
 ];
+```
+
+</details>
+
+In this example, we see each artist name as the key of the outer array, which contains an array of album tracks. The inner array's key represents the album name, and the value contains the list of tracks as strings.
+
+Because we are using either the array key or a plain string to represent the data, the HTML's bind attributes do not need to specify any bind keys.
+
+HTML:
+
+```html
+<!doctype html>
+<h1>Music library</h1>
+
+<ul>
+	<li data-template>
+		<h2 data-bind:text>Artist name</h2>
+		
+		<ul>
+			<li data-template>
+				<h3 data-bind:text>Album name</h3>
+				
+				<ol>
+					<li data-template data-bind:text>Track name</li>
+				</ol>
+			</li>
+		</ul>
+	</li>
+</ul>
 ```
 
 To bind this data to the example HTML above, we can use `bindList()` and pass the array directly.
