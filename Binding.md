@@ -4,7 +4,9 @@ All examples in this section assume an `HTMLDocument` object is construced and p
 
 Run all examples in this section locally: https://github.com/PhpGt/DomTemplate/tree/master/examples/binding
 
-## Simple example
+## Binding single values
+
+An HTML element can have its content or one of its attributes bound from PHP by introducing a `data-bind:*` attribute. The word after the colon is called the _bind property_, and indicates what property of the `HTMLElement` to edit. [See below for all possibile bind properties](#bind-properties)
 
 ### Simplest possible usage
 
