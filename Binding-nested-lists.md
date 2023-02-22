@@ -216,6 +216,71 @@ The `data-bind:list` attribute can be used to bind all of the sub-lists within a
 
 Whenever an object has a sub-list identified by a key on the object, such as `$customer->orderList`, we can mark an element in the HTML as that list's container using `data-bind:list="orderList"`. When the `orderList` bind key is bound, the DocumentBinder will look for a child element with the `data-template` attribute and use that as the template element for the list.
 
+As a useful helper, if a custom HTML element is used as the container of a sub-list, its tag name can be used as the name of the list by omitting the bind key. In the example below the `<order-list>` tag is used to demonstrate this.
+
+Here's an example page that shows a summary of the most active customers of an online store:
+
+```html
+<!doctype html>
+<h1>Customer overview</h1>
+
+<customer-list>
+	<ul>
+		<li data-template>
+			<customer-details>
+				<dl>
+					<dt>ID</dt>
+					<dd data-bind:text="id">000</dd>
+					
+					<dt>Name</dt>
+					<dd data-bind:text="name">Customer Name!</dd>
+					
+					<dt>Address</dt>
+					<dd>
+						<span data-bind:text="address.street">Address Line 1</span>
+						<span data-bind:text="address.line2">Address Line 2</span>
+						<span data-bind:text="address.cityState">Address City</span>
+						<span data-bind:text="address.postcodeZip">Address Postcode</span>
+						<span data-bind:text="address.country.name">Address Country</span>
+					</dd>
+					
+					<dt>Latest orders</dt>
+					
+<!-- the use of a custom element allows data-bind:list to be left blank, so the
+list name will be the same as the element name (camel-cased to orderList) -->
+					<order-list data-bind:list>
+						<ul>
+							<li data-template>
+								<dl>
+									<dt>City / State</dt>
+									<dd data-bind:text="shippingAddress.cityState"></dd>
+									
+									<dt>Subtotal</dt>
+									<dd data-bind:text="subtotal">£0.--</dd>
+									
+									<dt>Shipping</dt>
+									<dd data-bind:text="shippingCost">£0.--</dd>
+									
+									<dt>Total</dt>
+									<dd data-bind:text="totalCost">£0.--</dd>
+								</dl>
+								<h3>Items in order</h3>
+								<ul data-bind:list="itemList">
+									<li data-template>
+										<h4><a href="/item/{{id}}" data-bind:text="title">Item name</a></h4>
+										<p data-bind:text="cost">£0.--</p>
+									</li>								
+								</ul>
+							</li>						
+						</ul>					
+					</order-list>
+				</dl>
+			</customer-details>		
+		</li>
+	</ul>
+</customer-list>
+```
+
 *****
 
 Next, learn how to [bind tabular data into HTML tables](binding-tables).
