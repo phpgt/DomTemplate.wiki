@@ -2,7 +2,8 @@ So far, we have only used associative arrays as a method for storing data. In PH
 
 In any object-oriented programming language like PHP, objects no not only store data, but also define functions that can be used to manipulate their data or state. In PHP, we can also take advantage of objects' type systems to build dynamic documents that are easy to program and debug.
 
-## Plain object usage
+Plain object usage
+------------------
 
 Imagine a `Customer` object that represents a user of an e-commerce website, probably loaded directly from a database:
 
@@ -112,6 +113,11 @@ Some examples of what a BindGetter function name will convert to in an HTML data
 + `getName()` -> `<span data-bind:text="name">`
 + `getTotalNum()` -> `<span data-bind:text="totalNum">`
 + `getFormattedDate()` -> `<span data-bind:text="formattedDate">`
+
+Nested bind keys
+----------------
+
+// TODO.
 
 *****
 
