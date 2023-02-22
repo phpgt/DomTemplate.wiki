@@ -35,6 +35,8 @@ What's happening in this example is the `<h1>` element is having its `textConten
 
 ### Non-trivial usage
 
+In this example, we see a page output information about [Formula 1](https://en.wikipedia.org/wiki/Formula_One) racing drivers.
+
 In this example, our example function is being passed a `DriverRepository` object that represents our application's data source. We don't need to know anything about the data source's implementation, only that its `getDrivers` function can be called to retrieve an array of `Driver` objects. The implementation of a `Driver` object will provide the bindable values where appropriate.
 
 Source HTML:
