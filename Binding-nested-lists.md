@@ -210,7 +210,7 @@ Because the nesting of the data matches with the number of `data-template` eleme
 
 ## Using the `data-bind:list` attribute
 
-Not all data will be a single nesting of lists. Model objects from real data sources will often have their own key-value data, along with multiple sub lists. Imaging an e-commerce website: a `Customer` will have details such as `id`, `name`, `email`, `address`, but may have sub lists like `orderList` (an array of `Order` objects) and `savedCardList` (an array of `PaymentCard` objects). Each `Order` object can have its own `id`, `billingAddress`, etc. along with another sub-list called `itemList` (an array of `ShopItem` objects).
+Not all data will be a single nesting of lists. Model objects from real data sources will often have their own key-value data, along with multiple sub lists. Imagine an e-commerce website: a `Customer` will have details such as `id`, `name`, `email`, `address`, but may have sub lists like `orderList` (an array of `Order` objects) and `savedCardList` (an array of `PaymentCard` objects). Each `Order` object can have its own `id`, `billingAddress`, etc. along with another sub-list called `itemList` (an array of `ShopItem` objects).
 
 Whenever an object has a sub-list identified by a key on the object, such as `$customer->orderList`, we can mark an element in the HTML as that list's container using `data-bind:list="orderList"`. When the `orderList` bind key is bound, the DocumentBinder will look for a child element with the `data-template` attribute and use that as the template element for the list.
 
