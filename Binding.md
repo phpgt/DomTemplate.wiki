@@ -6,7 +6,9 @@ Run all examples in this section locally: https://github.com/PhpGt/DomTemplate/t
 
 ## Binding single values
 
-An HTML element can have its content or one of its attributes bound from PHP by introducing a `data-bind:*` attribute. The word after the colon is called the _bind property_, and indicates what property of the `HTMLElement` to edit. [See below for all possibile bind properties](#bind-properties)
+An HTML element can have its content or one of its attributes bound from PHP by introducing a `data-bind:*` attribute. The word after the colon is called the _bind property_, and indicates what property of the `HTMLElement` to edit. [See below for all possibile bind properties](#bind-properties).
+
+When binding a single value, there is no need to specify a matching _bind key_.
 
 ### Simplest possible usage
 
@@ -33,7 +35,7 @@ Output HTML:
 What's happening in this example is the `<h1>` element is having its `textContent` set to `Cody`. You may choose to only bind the value under certain circumstances, like if the user has clicked a button for example. If the `bindValue()` function isn't called, the `textContent` of the element remains as its default value (in this case, "Name"). This allows default values to be set in the HTML source, requiring no PHP execution.
 
 <details>
-<summary>More examples</summary>
+<summary>Jump straight into a more complex example.</summary>
 
 ### Non-trivial usage
 
