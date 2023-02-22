@@ -127,9 +127,9 @@ Binding a `null` has different behaviour to binding an empty string `""`. Bindin
 
 ### Rebinding with `data-rebind`
 
-Once an element's property has been bound once, its value will not change again with subsequent binds unless the element has a `data-rebind` attribute. This feature allows for a style of programming where specific areas of the document can be bound first, before applying a document-wide bind. For example, on a "Your orders" page of an e-commerce site, a list of orders can be bound to a specific element. Each `Order` might have common bind keys such as `id`, `name`, etc. After binding this list, the `User` can be bound to the entire document and any unbound `id`, `name` keys will take that of the User.
+Once an element's property has been bound once, its value will not change again with subsequent binds unless the element has a `data-rebind` attribute. This feature allows for a style of programming where specific areas of the document can be bound first, before applying a document-wide bind. 
 
-// TODO: I think the above paragraph is worded confusingly. I need to re-word it to be easier to follow.
+For example, on an "Order summary" page of an e-commerce site, a list of orders can be bound to a specific element of the page. Each `Order` might have common bind keys such as `id`, `name`, etc. After binding this list to a specific element, a `User` object can be bound to the entire document, and any unbound `id`, `name` keys on the page will take that of the User. This is just an example of one style of programming that can help save a lot of time implementing common page layouts.
 
 ## The `data-bind` attribute
 
@@ -137,28 +137,28 @@ On any element that you wish to bind data to, a _bind attribute_ can be set that
 
 + the attribute name starting with `data-bind`
 + followed by a colon
-+ followed by the _bind property_ - what property to bind to
-+ optionally, a _bind key_ can be supplied as the attribute's value
++ followed by the _bind property_ - what `HTMLElement` property to bind to
++ optionally, a _bind key_ can be supplied after an equals sign (`=`)
 
-Some examples:
+Some examples, to help visualise the different parts of a data bind attribute:
 
 + `<span data-bind:text="name">Your name</span>` - the `text` bind property will be bound with the value of the `name` bind key.
 + `<img src="/default.svg" alt="Profile image" data-bind:src="profileImageUrl" data-bind:alt="fullName" />` - the `src` bind property will be bound with the value of the `profileImageUrl` bind key, and the `alt` bind property will be bound with the value of the `fullName` bind key.
-+ `<button name="do" value="delete" data-bind:class="selected">Delete</button>` - the `class` bind property will **add** `selected` to the element's `class` attribute if the value of the `selected` bind key is `true` or truthy.
++ `<button name="do" value="delete" data-bind:class="selected">Delete</button>` - the `class` bind property will **add** `selected` to the element's `class` attribute if the value of the `selected` bind key is `true` or truthy. The `class` bind property has special
 
 ### Bind properties
 
-In a data-bind attribute, the "bind property" is what appears **after the colon** in the element's attribute name. So in the example `data-bind:href="exampleUrl"`, the bind property is "href".
+In a `data-bind` attribute, the "bind property" is what appears **after the colon** in the element's attribute name. So in the example `data-bind:href="exampleUrl"`, the bind property is `href`.
 
-The bind property is used to indicate what property of the `HTMLElement` should have dynamic data bound to it. Any property can be used, such as `href`, `src`, `alt`, `title`, etc. and even other data attributes (`data-bind:data-id="id"`). There are also some bind properties that have special behaviour, like when you want to toggle the `class` attribute.
+The bind property is used to indicate what property of the `HTMLElement` should have dynamic data bound to it. Any property can be used, such as `href`, `src`, `alt`, `title`, etc. and even other data attributes (`data-bind:data-id="id"` will set the `data-id` attribute). There are also some bind properties that have special behaviour, like when you want to toggle the `class` attribute.
 
 Here is a list of the bind properties that have special behaviour:
 
 + `text`, `inner-text`, `innertext`, `text-content` and `textcontent` are synonyms that will set the `textContent` property of the `HTMLElement`
 + `html`, `inner-html` and `innerhtml` are synonyms that will set the `innerHTML` property of the `HTMLElement` (what's the [[difference between innerText and innerHTML]]?)
-+ `class` will either **add** a value to the `classList` of the element, or using _[[modifier characters]]_ can toggle the presence of a class in the list
-+ `table` will bind data to rows and cells, maintaining integrity with any headers specified on the table. [[Binding tables]] is explained in more depth in its own section
-+ `list` will bind a matching `iterable` to a contained template element - for more information, read about [[binding nested lists]].
++ `class` will either **add** a value to the [`classList`][mdn-classlist] of the element, or using _[[modifier characters]]_ can toggle the presence of a class in the list
++ `table` will bind data to rows and cells of an HTML `<table>` element, maintaining integrity with any headers specified on the table. [[Binding tables]] is explained in more depth in its own section
++ `list` will bind a matching `iterable` to a contained template element. [[Binding lists]] is explained in more depth in its own section
 
 Additionally to the above list, any bind property can be used to set the corresponding element attribute to the bound value with optional usage of _[[modifier characters]]_.
 
@@ -599,3 +599,5 @@ Output HTML:
 *****
 
 Next up, learn how to use bind key [[modifier characters]].
+
+[mdn-classlist]: https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
