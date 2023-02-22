@@ -146,7 +146,7 @@ Some examples:
 
 + `<span data-bind:text="name">Your name</span>` - the `text` bind property will be bound with the value of the `name` bind key.
 + `<img src="/default.svg" alt="Profile image" data-bind:src="profileImageUrl" data-bind:alt="fullName" />` - the `src` bind property will be bound with the value of the `profileImageUrl` bind key, and the `alt` bind property will be bound with the value of the `fullName` bind key.
-+ `<button name="do" value="delete" data-bind:class="selected">Delete</button>` - the `class` bind property will **add** `selected` to the element's `class` attribute if the value of the `selected` bind key is `true`.
++ `<button name="do" value="delete" data-bind:class="selected">Delete</button>` - the `class` bind property will **add** `selected` to the element's `class` attribute if the value of the `selected` bind key is `true`, because of the [colon modifier](modifier-characters).
 
 ### Bind properties
 
