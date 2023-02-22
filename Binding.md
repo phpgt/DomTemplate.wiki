@@ -160,7 +160,7 @@ Here is a list of the bind properties that have special behaviour:
 + `html`, `inner-html` and `innerhtml` are synonyms that will set the `innerHTML` property of the `HTMLElement` (what's the [[difference between innerText and innerHTML]]?)
 + `class` will either **add** a value to the `classList` of the element, or using _[[modifier characters]]_ can toggle the presence of a class in the list
 + `table` will bind data to rows and cells, maintaining integrity with any headers specified on the table. [[Binding tables]] is explained in more depth in its own section
-+ `list` will bind a matching `iterable` to a contained template element - for more information, [[read about binding nested lists]].
++ `list` will bind a matching `iterable` to a contained template element - for more information, read about [[binding nested lists]].
 
 Additionally to the above list, any bind property can be used to set the corresponding element attribute to the bound value with optional usage of _[[modifier characters]]_.
 
