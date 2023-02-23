@@ -281,6 +281,7 @@ list name will be the same as the element name (camel-cased to orderList) -->
 </customer-list>
 ```
 
+```
 // Why are the custom elements used?
 // It could be useful to extract the custom elements into their own [HTML Component files], to keep the page's HTML simple to read.
 
@@ -288,6 +289,7 @@ list name will be the same as the element name (camel-cased to orderList) -->
 // 1) customer-list has a data-template for each customer.
 // 2) order-list has a data-template for each customer order.
 // 3) within the order-list, a named list called "itemList" is bound for each item in the order.
+```
 
 *****
 
