@@ -1,8 +1,15 @@
 The Document Object Model (DOM) is an object oriented interface for interacting with HTML webpages and other XML documents. It's been made extremely popular by its use in JavaScript within the browser.
 
-Built on top of [PHP.Gt/Dom][dom], [PHP.Gt/DomTemplate][domtemplate] provides dynamic data binding to DOM Documents, document templating and reusable HTML components.
+This project is built on top of [PHP.Gt/Dom][dom], and provides dynamic data binding to DOM Documents, document templating and reusable HTML components.
 
-Directly manipulating the DOM in your code can lead to tightly coupling the logic and view. Binding data using custom elements and data attributes leads to highly readable, maintainable view files that are loosely coupled to the application logic.
+Why not just use DOM to manipulate the page?
+============================================
+
+The different layers of your application will ideally have a strong separation of concerns, so the HTML can be changed without having any side effects in the PHP.
+
+Directly manipulating the DOM in your PHP code can lead to tightly coupling the PHP and HTML, meaning that a slight change to the HTML source will potentially break existing PHP code and require updating the PHP every time the page is edited.
+
+Binding data using custom elements and data attributes leads to highly readable, maintainable view files that are loosely coupled to the application logic, meaning that the HTML structure could completely change in layout, and the PHP logic would not need to be changed at all.
 
 An example of what this looks like in your HTML views:
 
