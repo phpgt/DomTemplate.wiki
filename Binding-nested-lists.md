@@ -218,7 +218,7 @@ Whenever an object has a sub-list identified by a key on the object, such as `$c
 
 As a useful helper, if a custom HTML element is used as the container of a sub-list, its tag name can be used as the name of the list by omitting the bind key. In the example below the `<order-list>` tag is used to demonstrate this.
 
-Here's an example page that shows a summary of the most active customers of an online store:
+Here's a complex HTML structure that shows a summary of the most active customers of an online store:
 
 ```html
 <!doctype html>
@@ -281,6 +281,16 @@ list name will be the same as the element name (camel-cased to orderList) -->
 </customer-list>
 ```
 
+// Why are the custom elements used?
+// It could be useful to extract the custom elements into their own [HTML Component files], to keep the page's HTML simple to read.
+
+// Reiterate how many nested lists there are: 
+// 1) customer-list has a data-template for each customer.
+// 2) order-list has a data-template for each customer order.
+// 3) within the order-list, a named list called "itemList" is bound for each item in the order.
+
 *****
 
 Next, learn how to [bind tabular data into HTML tables](binding-tables).
+
+[HTML Component files]: https://github.com/PhpGt/DomTemplate/wiki/html-components
