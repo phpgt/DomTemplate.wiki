@@ -162,6 +162,8 @@ Here is a list of the bind properties that have special behaviour:
 
 Additionally to the above list, any bind property can be used to set the corresponding element attribute to the bound value with optional usage of _[[modifier characters]]_.
 
+Common properties include `href`, `src`, `title`, `value`, etc.
+
 #### Quick examples
 
 + `<h1 data-bind:text>Name</h1>` - the _bind property_ is `text`, and there is no _bind key_ specified. A value can be passed to the `bindValue` function, which will set the `h1`'s innerText. The value passed must be a `string` or `Stringable` object, or a `callable` that returns a `string`/`Stringable`.
