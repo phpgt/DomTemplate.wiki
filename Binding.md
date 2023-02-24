@@ -181,6 +181,8 @@ When elements do have a bind key, they can be bound by calling `$binder->bindKey
 
 Rather than setting each key and value with individual calls to the `bindKeyValue` function, it's possible to pass a key-value-pair data structure to the [`bindData` function](#bind-functions), such as an associative array, or an object with public properties or functions that represent bind keys. This allows you to pass any model of your application directly into the document binder without having to process the data first. Learn more about [[binding objects]].
 
+// TODO: Add section about nested bind keys.
+
 ### Bind functions
 
 On any instance of the `DocumentBinder`, the following bind functions are available to you: 
