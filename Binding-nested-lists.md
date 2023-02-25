@@ -281,15 +281,9 @@ list name will be the same as the element name (camel-cased to orderList) -->
 </customer-list>
 ```
 
-```
-// Why are the custom elements used?
-// It could be useful to extract the custom elements into their own [HTML Component files], to keep the page's HTML simple to read.
+In the above example, custom HTML elements like `<customer-details>` and `<order-list>` are used only for stylistic reasons - using custom elements allows easy access to the element using CSS selectors, and easy future extraction into their own [[HTML components]] when needed.
 
-// Reiterate how many nested lists there are: 
-// 1) customer-list has a data-template for each customer.
-// 2) order-list has a data-template for each customer order.
-// 3) within the order-list, a named list called "itemList" is bound for each item in the order.
-```
+There are three nested lists bound in the above example. The `<customer-list>` element has a `data-template` for each Customer; the `<order-list>` element has a `data-template` for each `Order`, and within the `<order-list>` element, a named list called `itemList` is bound for each item in the Order.
 
 *****
 
