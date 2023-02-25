@@ -248,6 +248,10 @@ Here's an example usage of how HTML bind attributes can be used to access these 
 <p data-bind:text="address.country.name">Country name</p>
 ```
 
+The important detail to notice here is the use of nesting using the dot character. In the same bind operation, properties of nested objects can be addressed by separating the objects by their property names. Look at `address.country.name` - when binding, the `DocumentBinder` will look at the `Customer`'s `address` property, then the `Address`'s `country` property, and then use the `Country`'s `name` property - but the `Country` class doesn't have a `name` property, and instead it will use the `BindGetter` because it matches the name of the function.
+
+With this style of binding, complex data structures can be bound to the page with a single operation, saving lots of repetition and potential debugging time during development.
+
 ### Bind functions
 
 On any instance of the `DocumentBinder`, the following bind functions are available to you: 
