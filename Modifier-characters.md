@@ -122,7 +122,7 @@ The boolean modifier checks for a truthy value, but this can be inverted to chec
 
 ### Boolean value modifier `=`
 
-> This modifier character is currently in development, and will be released with the next version. It's intended to make it easier to add the `checked` attribute to a set of radio buttons.
+> This modifier character is [currently in development](https://github.com/PhpGt/DomTemplate/issues/310), and will be released with the next version. It's intended to make it easier to add the `checked` attribute to a set of radio buttons.
 
 *****
 
