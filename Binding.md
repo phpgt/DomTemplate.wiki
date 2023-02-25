@@ -240,10 +240,12 @@ An example usage of this data structure in HTML would look like this:
 <h1>Customer details (ID <span data-bind:text="id">000</span>)</h1>
 <h2 data-bind:text="name">Customer name</h2>
 
-<p>Address line 1: <span data-bind:text="address.line1">-</span></p>
-<p>Address line 1: <span data-bind:text="address.line1">-</span></p>
-<p>Address line 1: <span data-bind:text="address.line1">-</span></p>
-<p>Address line 1: <span data-bind:text="address.line1">-</span></p>
+<h3>Address</h3>
+<p data-bind:text="address.street">Street address</p>
+<p data-bind:text="address.line2">Line 2</p>
+<p data-bind:text="address.city">City</p>
+<p data-bind:text="address.postcode">Postcode</p>
+<p data-bind:text="address.country.name">Country name</p>
 ```
 
 ### Bind functions
