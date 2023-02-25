@@ -117,7 +117,74 @@ Some examples of what a BindGetter function name will convert to in an HTML data
 Nested bind keys
 ----------------
 
-// TODO.
+When binding the document using objects to represent the data, it's possible that objects will have nested properties of other objects. These nested properties can be addressed in the bind key by using the dot character (`.`) as a separator.
+
+For example, an object representing a Customer may have `int` or `string` properties for `id`, `name` and `email`, but other properties like `address` may be their own object. Take a look at these three example classes:
+
+```php
+class Customer {
+	public function __construct(
+		public readonly int $id,
+		public readonly string $name,
+		public readonly string $email,
+		public readonly Address $address,
+	) {}
+}
+
+class Address {
+	public function __construct(
+		public readonly string $street,
+		public readonly string $line2,
+		public readonly string $city,
+		public readonly string $postcode,
+		public readonly Country $country,
+	) {}
+}
+
+class Country {
+	public function __construct(
+		public readonly string $code,
+	) {}
+
+	#[BindGetter]
+	public function getName():string {
+		return match($this->code) {
+			"US" => "United States",
+			"CN" => "China",
+			"JP" => "Japan",
+			"DE" => "Germany",
+			"GB" => "United Kingdom",
+			"FR" => "France",
+			"IN" => "India",
+			"CA" => "Canada",
+			"IT" => "Italy",
+			"AU" => "Australia",
+			"KR" => "South Korea",
+			default => "Unknown",
+		};
+	}
+}
+```
+
+With the above classes in your application, an instance of `Customer` will reference an instance of `Address` as a public property, and the `Address` will have an instance of `Country`. The `Country` class only has a `code` as a public property, but a getter function called `getName()`, tagged with the `BindGetter` Attribute.
+
+Here's an example usage of how HTML bind attributes can be used to access these nested properties, assuming the `Customer` object is being bound:
+
+```html
+<h1>Customer details (ID <span data-bind:text="id">000</span>)</h1>
+<h2 data-bind:text="name">Customer name</h2>
+
+<h3>Address</h3>
+<p data-bind:text="address.street">Street address</p>
+<p data-bind:text="address.line2">Line 2</p>
+<p data-bind:text="address.city">City</p>
+<p data-bind:text="address.postcode">Postcode</p>
+<p data-bind:text="address.country.name">Country name</p>
+```
+
+The important detail to notice here is the use of nesting using the dot character. In the same bind operation, properties of nested objects can be addressed by separating the objects by their property names. Look at `address.country.name` - when binding, the `DocumentBinder` will look at the `Customer`'s `address` property, then the `Address`'s `country` property, and then use the `Country`'s `name` property - but the `Country` class doesn't have a `name` property, and instead it will use the `BindGetter` because it matches the name of the function.
+
+With this style of binding, complex data structures can be bound to the page with a single operation, saving lots of repetition and potential debugging time during development.
 
 *****
 
