@@ -173,15 +173,78 @@ Common properties include `href`, `src`, `title`, `value`, etc.
 
 ### Bind keys
 
-Bind keys are the optional value of the data-bind attribute on an element. For example, `<a data-bind:href="url">Click me</a>` has a bind key of `url`, and `<h1 data-bind:text>Product Name</h1>` has no bind key.
+Bind keys are the optional value of the data-bind attribute on an element that corresponds to the _key_ of a key-value-pair data structure. As an example, `<a data-bind:href="url">Click me</a>` has a bind key of `url`, and `<h1 data-bind:text>Product Name</h1>` has no bind key.
 
 Adding a bind key to a data-bind attribute is optional. When `$binder->bindValue($value)` is called, it will bind the provided value to all elements in the Document that have a data-bind attribute without a bind key. It's possible to pass a context element as the second parameter like this: `$binder->bindValue($value, $element)`, which can be used to reduce the scope of what elements are bound.
 
-When elements do have a bind key, they can be bound by calling `$binder->bindKeyValue($key, $value);`, where `$key` is the name of the bind key to use. This technique allows a single element to set multiple bind properties, but also enables us to use more advanced DOM Template functionality.
+When elements do have a bind key, they can be bound by calling `$binder->bindKeyValue($key, $value);`, where `$key` is the name of the bind key to use. This technique allows a single HTMLElement to set multiple bind properties, but also enables us to use more advanced DOM Template functionality.
 
 Rather than setting each key and value with individual calls to the `bindKeyValue` function, it's possible to pass a key-value-pair data structure to the [`bindData` function](#bind-functions), such as an associative array, or an object with public properties or functions that represent bind keys. This allows you to pass any model of your application directly into the document binder without having to process the data first. Learn more about [[binding objects]].
 
-// TODO: Add section about nested bind keys.
+#### Nested keys
+
+When binding the document using objects to represent the data, it's possible that objects will have nested properties of other objects. These nested properties can be addressed in the bind key by using the dot character (`.`) as a separator.
+
+For example, an object representing a Customer may have `int` or `string` properties for `id`, `name` and `email`, but other properties like `address` may be their own object. Take a look at these three example classes:
+
+```php
+class Customer {
+	public function __construct(
+		public readonly int $id,
+		public readonly string $name,
+		public readonly string $email,
+		public readonly Address $address,
+	) {}
+}
+
+class Address {
+	public function __construct(
+		public readonly string $street,
+		public readonly string $line2,
+		public readonly string $city,
+		public readonly string $postcode,
+		public readonly Country $country,
+	) {}
+}
+
+class Country {
+	public function __construct(
+		public readonly string $code,
+	) {}
+
+	#[BindGetter]
+	public function getName():string {
+		return match($this->code) {
+			"US" => "United States",
+			"CN" => "China",
+			"JP" => "Japan",
+			"DE" => "Germany",
+			"GB" => "United Kingdom",
+			"FR" => "France",
+			"IN" => "India",
+			"CA" => "Canada",
+			"IT" => "Italy",
+			"AU" => "Australia",
+			"KR" => "South Korea",
+			default => "Unknown",
+		};
+	}
+}
+```
+
+With the above classes in your application, an instance of `Customer` will reference an instance of `Address` as a public property, and the `Address` will have an instance of `Country`. The `Country` class only has a `code` as a public property, but a getter function called `getName()`, tagged with the `BindGetter` Attribute.
+
+An example usage of this data structure in HTML would look like this:
+
+```html
+<h1>Customer details (ID <span data-bind:text="id">000</span>)</h1>
+<h2 data-bind:text="name">Customer name</h2>
+
+<p>Address line 1: <span data-bind:text="address.line1">-</span></p>
+<p>Address line 1: <span data-bind:text="address.line1">-</span></p>
+<p>Address line 1: <span data-bind:text="address.line1">-</span></p>
+<p>Address line 1: <span data-bind:text="address.line1">-</span></p>
+```
 
 ### Bind functions
 
