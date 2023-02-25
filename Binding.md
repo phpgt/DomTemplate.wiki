@@ -234,7 +234,7 @@ class Country {
 
 With the above classes in your application, an instance of `Customer` will reference an instance of `Address` as a public property, and the `Address` will have an instance of `Country`. The `Country` class only has a `code` as a public property, but a getter function called `getName()`, tagged with the `BindGetter` Attribute.
 
-An example usage of this data structure in HTML would look like this:
+Here's an example usage of how HTML bind attributes can be used to access these nested properties, assuming the `Customer` object is being bound:
 
 ```html
 <h1>Customer details (ID <span data-bind:text="id">000</span>)</h1>
