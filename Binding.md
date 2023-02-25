@@ -28,7 +28,7 @@ Output HTML:
 <h1>Cody</h1>
 ```
 
-What's happening in this example is the `<h1>` element is having its `textContent` set to the string `"Cody"`. If the `bindValue()` function isn't called, the `textContent` of the element remains as its default value (in this case, `"Name"`). This allows default values to be set in the HTML source, requiring no PHP execution, and makes it easy to add dynamic behaviour to things like button clicks, for example. 
+What's happening in this example is the `<h1>` element is having its `textContent` set to the string `"Cody"`. If the `bindValue()` function isn't called, the `textContent` of the element remains as its default value (in this case, `"Name"`). This allows default values to be set in the HTML source, requiring no PHP execution, and makes it easy to add dynamic behaviour that only executes when a button is clicked, for example. 
 
 <details>
 <summary>Jump straight into a more complex example.</summary>
