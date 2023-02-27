@@ -1,12 +1,12 @@
 Repeating content is a common requirement when developing any web application: where an HTML element and its sub-tree repeats for every item in a list. It might be to output items of a to-do list, list users of the system, or show search results - all of these examples repeat HTML sub-trees to represent a list of items.
 
-In your source HTML, to indicate that an element should be repeated for each item of a list, add the `data-template` attribute. Any element that has this attribute will be removed from the document, but the original position in the document will be remembered. Now you can call the `bindList` or `bindListCallback` function, passing in a list of data such as an `array` or other `iterable`, and for each item in the list the original _template element_ will be cloned and added back into the document. The inserted element will be bound with whatever data is contained within the current iteration.
+In your source HTML, to indicate that an element should be repeated for each item of a list, add the `data-list` attribute. Any element that has this attribute will be removed from the document, but the original position in the document will be remembered. Now you can call the `bindList` or `bindListCallback` function, passing in a list of data such as an `array` or other `iterable`, and for each item in the list the original _list element_ will be cloned and added back into the document. The inserted element will be bound with whatever data is contained within the current iteration.
 
 Note: in all examples in this section, we assume an `HTMLDocument` object is construced and passed to the `DocumentBinder` constructor. Learn more about [[constructing DomTemplate objects]].
 
 ## Simple example
 
-This trivial example shows the basic concept by taking an array of strings that represent the days of the week and binding them to the `<ul>` element. Note that the `<li>` has the `data-template` attribute, along with `data-bind:text` to indicate that its textContent should be set to the value of each respective array item.
+This trivial example shows the basic concept by taking an array of strings that represent the days of the week and binding them to the `<ul>` element. Note that the `<li>` has the `data-list` attribute, along with `data-bind:text` to indicate that its textContent should be set to the value of each respective array item.
 
 Source HTML:
 
@@ -14,7 +14,7 @@ Source HTML:
 <h1>Days of the week</h1>
 
 <ul>
-	<li data-template data-bind:text>Day</li>
+	<li data-list data-bind:text>Day</li>
 </ul>
 ```
 
@@ -55,7 +55,7 @@ Source HTML:
 <h1>Top selling items</h1>
 
 <ul>
-	<li data-template>
+	<li data-list>
 		<a href="/shop/product/{{id}}">
 			<img src="/product-image/{{id}}.jpg" alt="{{name}} product image" />
 			<span class="name" data-bind:text="name">Product title</span>
