@@ -204,9 +204,9 @@ You can specify the data key to match by adding a `data-table-key` attribute to 
 
 ## Binding to a table with existing rows and cells
 
-For when complex tables are necessary, it's possible to lay out the table's structure in our source HTML before binding, then using data bind attributes and data template attributes to specify exactly how and where data should be bound to the table.
+For when complex tables are necessary, it's possible to lay out the table's structure in our source HTML before binding, then using data-bind attributes and data-list attributes to specify exactly how and where data should be bound to the table.
 
-If a table has a `data-template` attribute within one of the existing children, that child will be used as a template element and cloned for every row of data bound.
+If a table has a `data-list` attribute within one of the existing children, that child will be used as a list element and cloned for every row of data bound.
 
 In the following example, three columns will be bound to existing cells, and within the existing markup there are other elements that will bind other properties of the data.
 
@@ -225,7 +225,7 @@ Take a look at the first and last column in this example. The headers are labell
 	</tr>
 </thead>
 <tbody>
-	<tr data-template data-bind:class=":deleted">
+	<tr data-list data-bind:class=":deleted">
 		<td>
 			<form method="post">
 				<input type="hidden" name="id" data-bind:value="@name" />
@@ -283,7 +283,7 @@ Output HTML:
 		<th>Flag</th>
 	</tr>
 </thead>
-<tbody id="template-parent-63d2c38f3c39b">
+<tbody id="list-parent-63d2c38f3c39b">
 	<tr>
 		<td>
 			<form method="post">
