@@ -72,7 +72,7 @@ echo $document;
 
 *****
 
-To get started, learn how to [Bind data to HTML elements with `data-bind` attributes](binding). 
+To get started, read the [[overview]].
 
 [dom]: https://www.php.gt/dom
 [domtemplate]: https://www.php.gt/domtemplate
