@@ -27,7 +27,7 @@ The bind property is used to indicate what property of the `HTMLElement` should 
 
 Here is a list of the bind properties that have special behaviour:
 
-+ `text`, `inner-text`, `innertext`, `text-content` and `textcontent` are synonyms that will set the `textContent` property of the `HTMLElement` - because it is so common to set the textContent, the shorter `text` property is preferred
++ `text`, `inner-text`, `innertext`, `text-content` and `textcontent` are synonyms that will set the `textContent` property of the `HTMLElement` - because it is so common to set the text content, the shorter `text` property is preferred
 + `html`, `inner-html` and `innerhtml` are synonyms that will set the `innerHTML` property of the `HTMLElement` (important: what's the [[difference between innerText and innerHTML]]?)
 + `class` will either **add** a value to the [`classList`][mdn-classlist] of the element, or using _[[modifier characters]]_ can **toggle** the presence of a class in the list
 + `table` will bind data to rows and cells of an HTML `<table>` element, maintaining integrity with any headers specified on the table. [[Binding tables]] is explained in more depth in its own section
