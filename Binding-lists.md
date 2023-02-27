@@ -49,6 +49,8 @@ In the trivial example, we bound an array of strings, but the more likely data s
 
 We'll still use associative arrays in this example to show some simple example data, as if it's come from a database, but it's important to know that the items within a list can be any type of object - either a simple data transfer object (an object with public properties), or an object with functions that are marked as bindable using [Bind or BindGetter PHP Attributes](binding-objects#binding-functions-using-the-bindbindkey-attribute).
 
+Note that there is use of curly braces in this example. To learn how they work, see the section on [[injection]].
+
 Source HTML:
 
 ```html
