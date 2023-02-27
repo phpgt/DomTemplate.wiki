@@ -42,7 +42,7 @@ Common properties include `href`, `src`, `title`, `value`, etc.
 + `<h1 data-bind:text>Name</h1>` - the _bind property_ is `text`, and there is no _bind key_ specified. A value can be passed to the `bindValue` function, which will set the `h1`'s innerText. The value passed must be a `string` or `Stringable` object, or a `callable` that returns a `string`/`Stringable`.
 + `<input name="user" data-bind:value="username" required />` - the _bind property_ is `value`, and the _bind key_ is specified as `username`.
 + `<img src="/blank.png" alt="Profile image" data-bind:src="profileImage" />` - the _bind property_ is `src`, and the _bind key_ is specified as `profileImage`. Note that if we do not bind anything to this element, the default src is already set in the HTML.
-+ `<li class="menu-option" data-bind:class=":selected"><a href="/contact">Contact us</a></li>` - the _bind property_ is `class` and the _bind key_ is `selected`, with a boolean _bind modifier_. More about bind modifiers later in this section.
++ `<li class="menu-option" data-bind:class=":selected"><a href="/contact">Contact us</a></li>` - the _bind property_ is `class` and the _bind key_ is `selected`, with a boolean _bind modifier_. Read more about [[modifier characters]].
 
 ### Bind keys
 
