@@ -69,6 +69,8 @@ PHP:
 
 ```php
 function example(DocumentBinder $binder):void {
+// The $productList data structure is hard coded here, but 
+// it could be provided from a database.
 	$productList = [
 		[
 			"id" => 67,
