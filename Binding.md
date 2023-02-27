@@ -37,7 +37,7 @@ Additionally to the above list, any bind property can be used to set the corresp
 
 Common properties include `href`, `src`, `title`, `value`, etc.
 
-#### Quick examples
+#### Examples to help clarify terminologies (property vs. key vs. value)
 
 + `<h1 data-bind:text>Name</h1>` - the _bind property_ is `text`, and there is no _bind key_ specified. A value can be passed to the `bindValue` function, which will set the `h1`'s innerText. The value passed must be a `string` or `Stringable` object, or a `callable` that returns a `string`/`Stringable`.
 + `<input name="user" data-bind:value="username" required />` - the _bind property_ is `value`, and the _bind key_ is specified as `username`.
