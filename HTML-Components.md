@@ -18,14 +18,14 @@ The `calendar-control` component can be stored in a separate file called `calend
 ```html
 <form method="post">
 	<select name="calendar-year" data-bind:value="selectedYear">
-		<option data-template data-bind:text="year">0000</option>
+		<option data-list data-bind:text="year">0000</option>
 	</select>
 	<select name="calendar-month" data-bind:value="selectedMonth">
-		<option data-template data-bind:text="monthName" data-bind:value="month">Month</option>
+		<option data-list data-bind:text="monthName" data-bind:value="month">Month</option>
 	</select>
 
 	<ol>
-		<li data-template>
+		<li data-list>
 			<label>
 				<input type="radio" name="selectedDay" data-bind:value="day" />
 				<span data-bind:text="day">0</span>
