@@ -20,7 +20,7 @@ The objects available to optionally pass in to the `DocumentBinder` constructor 
 + `PlaceholderBinder`
 + `TableBinder`
 + `ListBinder`
-+ `TemplateCollection`
++ `ListElementCollection`
 + `BindableCache`
 
 Object instances in the constructors of the classes used in this repository are always optional, allowing for a default object to be instantiated if not supplied, but if you are constructing any more than one type of object yourself, be sure to pass the _same_ instance of the dependent classes into the constructors you are using.
@@ -51,7 +51,7 @@ The `PlaceholderBinder` has no dependencies to other classes. It's one job is to
 
 ### TableBinder
 
-The `TableBinder` class is used to bind data structures to `HTMLTableElement` Elements within the document. It is dependent on `TemplateCollection`, `ElementBinder`, `HTMLAttributeBinder`, `HTMLAttributeCollection`, and `PlaceholderBinder`.
+The `TableBinder` class is used to bind data structures to `HTMLTableElement` Elements within the document. It is dependent on `ListElementCollection`, `ElementBinder`, `HTMLAttributeBinder`, `HTMLAttributeCollection`, and `PlaceholderBinder`.
 
 The function `detectTableDataStructureType` takes an array of data, either in list or associative form, and detects which type of compatible data structure is contained within the array, throwing an `IncorrectTableDataFormat` exception if the data is not compatible.
 
@@ -59,15 +59,15 @@ The main function of the class is `bindTableData`, which takes the data structur
 
 ### ListBinder
 
-The `ListBinder` class is responsible for managing elements that have the `data-template` attribute, and cloning them where needed to bind lists of data to the document. It is dependent on `TemplateCollection` and `BindableCache`.
+The `ListBinder` class is responsible for managing elements that have the `data-list` attribute, and cloning them where needed to bind lists of data to the document. It is dependent on `ListElementCollection` and `BindableCache`.
 
 The only public function is `bindListData`, which takes any iterable data, and provides list binding functionality described in the [[binding lists]] section.
 
-### TemplateCollection
+### ListElementCollection
 
-Used by other classes in the repository, `TemplateCollection` is constructed with a `Document` object (specifically, the `HTMLDocument` instance of the current page), and extracts all template elements from the document within its constructor.
+Used by other classes in the repository, `ListElementCollection` is constructed with a `Document` object (specifically, the `HTMLDocument` instance of the current page), and extracts all list elements from the document within its constructor.
 
-The only public function on the class is `get`, which provides a `TemplateElement` representing the original element in the document that has been templated. Template elements are used to bind lists or table rows.
+The only public function on the class is `get`, which provides a `ListElement` representing the original element in the document that has been extracted. List elements are used to bind lists or table rows.
 
 ### BindableCache
 
