@@ -34,8 +34,8 @@ You can quickly see that this page extends the template provided by base-page.ht
 <p>The order total is <span data-bind:text="priceFormatted">£0.00</span></p>
 <p>Items in your order:</p>
 <ul>
-<!-- the li is marked as a template, and repeats for every row of a data source -->
-	<li data-template>
+<!-- the li is marked with data-list so it repeats for every row of a data source -->
+	<li data-list>
 <!-- the content of the li is clearly marked to show what data to bind -->
 		<span data-bind:text="name">Item Name</span>
 		<span data-bind:text="priceFormatted">£0.00</span>
@@ -43,7 +43,7 @@ You can quickly see that this page extends the template provided by base-page.ht
 </ul>
 ```
 
-In the above example, the HTML can be maintained completely separately to the PHP, promoting a strong separation of concerns. The entire HTML structure can change, without having to communicate this to PHP, as long as the `data-bind:*` and `data-template` attributes are applied to the appropriate elements. This is what's referred to as _loosely coupled_ code - the page logic is loosely coupled to the page view, leading to highly maintainable systems.
+In the above example, the HTML can be maintained completely separately to the PHP, promoting a strong separation of concerns. The entire HTML structure can change, without having to communicate this to PHP, as long as the `data-bind:*` and `data-list` attributes are applied to the appropriate elements. This is what's referred to as _loosely coupled_ code - the page logic is loosely coupled to the page view, leading to highly maintainable systems.
 
 *****
 
