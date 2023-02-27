@@ -1,3 +1,5 @@
++ [DomTemplate overview](overview)
+
 # Main functionality
 
 + [Bind data to HTML elements with `data-bind` attributes](binding)
