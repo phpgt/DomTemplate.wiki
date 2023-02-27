@@ -1,4 +1,4 @@
-In the [previous section](binding-lists), we saw how to add `data-template` attributes to HTML elements to use them in `bindList` operations, but we only ever saw examples using one dimensional data.
+In the [previous section](binding-lists), we saw how to add `data-list` attributes to HTML elements to use them in `bindList` operations, but we only ever saw examples using one dimensional data.
 
 Depending on your development style, or how your database supplies the data, you may want to provide the DocumentBinder with data structures that contain the entire dataset, including lists that contain other nested lists.
 
@@ -83,15 +83,15 @@ HTML:
 <h1>Music library</h1>
 
 <ul>
-	<li data-template>
+	<li data-list>
 		<h2 data-bind:text>Artist name</h2>
 		
 		<ul>
-			<li data-template>
+			<li data-list>
 				<h3 data-bind:text>Album name</h3>
 				
 				<ol>
-					<li data-template data-bind:text>Track name</li>
+					<li data-list data-bind:text>Track name</li>
 				</ol>
 			</li>
 		</ul>
@@ -107,7 +107,7 @@ function example(DocumentBinder $binder, array $musicData):void {
 }
 ```
 
-Because the nesting of the data matches with the number of `data-template` elements, the lists will be bound to the appropriate HTML elements for each nested list.
+Because the nesting of the data matches with the number of `data-list` elements, the lists will be bound to the appropriate HTML elements for each nested list.
 
 <details>
 <summary>Show the full HTML output.</summary>
@@ -214,7 +214,7 @@ Not all data will be a single nesting of lists. Model objects from real data sou
 
 The `data-bind:list` attribute can be used to bind all of the sub-lists within a data structure in a single bind operation.
 
-Whenever an object has a sub-list identified by a key on the object, such as `$customer->orderList`, we can mark an element in the HTML as that list's container using `data-bind:list="orderList"`. When the `orderList` bind key is bound, the DocumentBinder will look for a child element with the `data-template` attribute and use that as the template element for the list.
+Whenever an object has a sub-list identified by a key on the object, such as `$customer->orderList`, we can mark an element in the HTML as that list's container using `data-bind:list="orderList"`. When the `orderList` bind key is bound, the DocumentBinder will look for a child element with the `data-list` attribute and use that as the list element for the list.
 
 As a useful helper, if a custom HTML element is used as the container of a sub-list, its tag name can be used as the name of the list by omitting the bind key. In the example below the `<order-list>` tag is used to demonstrate this.
 
@@ -226,7 +226,7 @@ Here's a complex HTML structure that shows a summary of the most active customer
 
 <customer-list>
 	<ul>
-		<li data-template>
+		<li data-list>
 			<customer-details>
 				<dl>
 					<dt>ID</dt>
@@ -250,7 +250,7 @@ Here's a complex HTML structure that shows a summary of the most active customer
 list name will be the same as the element name (camel-cased to orderList) -->
 					<order-list data-bind:list>
 						<ul>
-							<li data-template>
+							<li data-list>
 								<dl>
 									<dt>City / State</dt>
 									<dd data-bind:text="shippingAddress.cityState"></dd>
@@ -266,7 +266,7 @@ list name will be the same as the element name (camel-cased to orderList) -->
 								</dl>
 								<h3>Items in order</h3>
 								<ul data-bind:list="itemList">
-									<li data-template>
+									<li data-list>
 										<h4><a href="/item/{{id}}" data-bind:text="title">Item name</a></h4>
 										<p data-bind:text="cost">£0.--</p>
 									</li>								
@@ -283,7 +283,7 @@ list name will be the same as the element name (camel-cased to orderList) -->
 
 In the above example, custom HTML elements like `<customer-details>` and `<order-list>` are used only for stylistic reasons - using custom elements allows easy access to the element using CSS selectors, and easy future extraction into their own [[HTML components]] when needed.
 
-There are three nested lists bound in the above example. The `<customer-list>` element has a `data-template` for each Customer; the `<order-list>` element has a `data-template` for each `Order`, and within the `<order-list>` element, a named list called `itemList` is bound for each item in the Order.
+There are three nested lists bound in the above example. The `<customer-list>` element has a `data-list` for each Customer; the `<order-list>` element has a `data-list` for each `Order`, and within the `<order-list>` element, a named list called `itemList` is bound for each item in the Order.
 
 *****
 
