@@ -3,7 +3,7 @@
 + [Bind data to HTML elements with `data-bind` attributes](binding)
 + [Bind key modifiers](modifier-characters)
 + [Inject data into HTML with `{{curly braces}}`](injection)
-+ [Bind lists of data with `data-template` attributes](binding-lists)
++ [Bind lists of data with `data-list` attributes](binding-lists)
 + [Bind nested lists with `data-bind:list`](binding-nested-lists)
 + [Bind tabular data into HTML tables](binding-tables)
 + [Using objects to represent bindable data](binding-objects)
