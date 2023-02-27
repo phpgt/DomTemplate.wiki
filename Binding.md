@@ -23,7 +23,7 @@ Some examples, to help visualise the different parts of a data bind attribute:
 
 In a `data-bind` attribute, the "bind property" is what appears **after the colon** in the element's attribute name. So in the example `data-bind:href="exampleUrl"`, the bind property is `href`.
 
-The bind property is used to indicate what property of the `HTMLElement` should have dynamic data bound to it. Any property can be used, such as `href`, `src`, `alt`, `title`, etc. and even other data attributes (`data-bind:data-id="id"` will set the `data-id` attribute). There are also some bind properties that have special behaviour, like when you want to toggle the `class` attribute.
+The bind property is used to indicate what property of the `HTMLElement` should have dynamic data bound to it. Any property can be used, such as `href`, `src`, `alt`, `title`, etc. and even other data attributes (`data-bind:data-id="id"` will set the `data-id` attribute). There are also some bind properties that have special behaviour, like when you want to toggle a value within the `class` attribute.
 
 Here is a list of the bind properties that have special behaviour:
 
