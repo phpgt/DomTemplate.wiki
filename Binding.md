@@ -475,6 +475,19 @@ Output HTML:
 
 </details>
 
+Special cases
+-------------
+
+### Null values and empty strings
+
+Binding a `null` has different behaviour to binding an empty string `""`. Binding an empty string will set the bind property to an empty string, but binding `null` will leave the HTML unaffected. With this knowledge, you can provide default values within the HTML and further reduce the logic required in PHP to manipulate the data to the desired shape.
+
+### Rebinding with `data-rebind`
+
+Once an element's property has been bound once, its value will not change again with subsequent binds unless the element has a `data-rebind` attribute. This feature allows for a style of programming where specific areas of the document can be bound first, before applying a document-wide bind. 
+
+For example, on an "Order summary" page of an e-commerce site, a list of orders can be bound to a specific element of the page. Each `Order` might have common bind keys such as `id`, `name`, etc. After binding this list to a specific element, a `User` object can be bound to the entire document, and any unbound `id`, `name` keys on the page will take that of the User. This is just an example of one style of programming that can help save a lot of time implementing common page layouts.
+
 *****
 
 Next up, learn how to use bind key [[modifier characters]].
