@@ -1,6 +1,6 @@
 + [DomTemplate overview](overview)
 
-## Main functionality
+# Binding data
 
 + [Bind data to HTML elements with `data-bind` attributes](binding)
 + [Bind key modifiers](modifier-characters)
@@ -9,10 +9,13 @@
 + [Bind nested lists with `data-bind:list`](binding-nested-lists)
 + [Bind tabular data into HTML tables](binding-tables)
 + [Using objects to represent bindable data](binding-objects)
+
+# HTML functionality
+
 + [HTML components](html-components)
 + [Template pages using Partial HTML](partials)
 
-### More information
+# More information
 
 + [[Constructing DomTemplate objects]]
 + [[Difference between innerText and innerHTML]]
