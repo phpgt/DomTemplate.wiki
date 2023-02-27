@@ -3,7 +3,7 @@ The Document Object Model (DOM) is an object oriented interface for interacting 
 This project is built on top of [PHP.Gt/Dom][dom], and provides dynamic data binding to DOM Documents, document templating and reusable HTML components.
 
 Why not just use DOM to manipulate the page?
-============================================
+--------------------------------------------
 
 The different layers of your application will ideally have a strong separation of concerns. This is typically broken down into three layers: the Model, View, and Controller layers - often referred to as [MVC architecture][wiki-mvc]. When referring to MVC, the _Model_ can be described as the data within the application. The _View_ is the HTML user interface. The _Controller_ is the PHP application logic, and the Controller's job is to bind the data from the Model to the View.
 
@@ -44,6 +44,31 @@ You can quickly see that this page extends the template provided by base-page.ht
 ```
 
 In the above example, the HTML can be maintained completely separately to the PHP, promoting a strong separation of concerns. The entire HTML structure can change, without having to communicate this to PHP, as long as the `data-bind:*` and `data-list` attributes are applied to the appropriate elements. This is what's referred to as _loosely coupled_ code - the page logic is loosely coupled to the page view, leading to highly maintainable systems.
+
+Code examples in this guide
+---------------------------
+
+Throughout this guide, example code is provided as HTML and PHP snippets. All PHP code is enclosed within an `example()` function, and any objects that are used in the example are passed as a parameter to the function. If you're in the context of a WebEngine application, the example functions can be seen as your code's `go()` or `do()` functions.
+
+To run the code examples locally, there is a need for some boilerplate code. Take a look at the examples directory for some pre-written scripts, or use the following as your boilerplate when running these examples:
+
+```php
+function example(DocumentBinder $binder):void {
+	// Your code here!
+}
+
+$html = <<<HTML
+<!-- Put your page's HTML here -->
+HTML;
+
+$document = new HTMLDocument($html);
+$binder = new DocumentBinder($document);
+
+// Call the example function...
+example($binder);
+// ...then output the manipulated document.
+echo $document;
+```
 
 *****
 
