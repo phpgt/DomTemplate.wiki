@@ -1,4 +1,4 @@
-One of the most common usages of DomTemplate is to bind data to the document - to inject information into elements to make pages dynamic. DomTemplate uses `data-bind` and `data-template` attributes on HTML elements to indicate what, where and how to bind data.
+One of the most common usages of DomTemplate is to bind data to the document - to inject information into elements to make pages dynamic. DomTemplate uses `data-bind` and `data-list` attributes on HTML elements to indicate what, where and how to bind data.
 
 All examples in this section assume an `HTMLDocument` object is construced and passed to the `DocumentBinder` constructor. Learn more about [[constructing DomTemplate objects]].
 
@@ -45,7 +45,7 @@ Source HTML:
 <h1>Top three drivers of <span data-bind:text="year">0000</span></h1>
 
 <ul>
-	<li data-template>
+	<li data-list>
 		<h2 data-bind:text="name">Name of driver</h2>
 		<h3 data-bind:text="team">Team Name</h3>
 
@@ -158,7 +158,7 @@ Here is a list of the bind properties that have special behaviour:
 + `html`, `inner-html` and `innerhtml` are synonyms that will set the `innerHTML` property of the `HTMLElement` (what's the [[difference between innerText and innerHTML]]?)
 + `class` will either **add** a value to the [`classList`][mdn-classlist] of the element, or using _[[modifier characters]]_ can toggle the presence of a class in the list
 + `table` will bind data to rows and cells of an HTML `<table>` element, maintaining integrity with any headers specified on the table. [[Binding tables]] is explained in more depth in its own section
-+ `list` will bind a matching `iterable` to a contained template element. [[Binding lists]] is explained in more depth in its own section
++ `list` will bind a matching `iterable` to a contained list element. [[Binding lists]] is explained in more depth in its own section
 
 Additionally to the above list, any bind property can be used to set the corresponding element attribute to the bound value with optional usage of _[[modifier characters]]_.
 
@@ -322,9 +322,9 @@ Output HTML:
 
 `DocumentBinder::bindList(BindableList $listData, ?Element $context = null):int`
 
-An HTML Element can be marked as a _template element_ so that it's repeated for every item in the `BindableList`. This is done by adding the `data-template` attribute to the element you wish to repeat. By doing this, the original element will be removed from the Document but its original position will be remembered. That way, when a `BindableList` is bound, the original template element will be cloned for every item in the list, data from each `BindableKVP` will be bound on each new cloned element, and finally each cloned element will be placed back into the Document in the position of the original template element. 
+An HTML Element can be marked as a _list element_ so that it's repeated for every item in the `BindableList`. This is done by adding the `data-list` attribute to the element you wish to repeat. By doing this, the original element will be removed from the Document but its original position will be remembered. That way, when a `BindableList` is bound, the original list element will be cloned for every item in the list, data from each `BindableKVP` will be bound on each new cloned element, and finally each cloned element will be placed back into the Document in the position of the original list element. 
 
-When only one list is represented in a given context, there is no need to add a value to the `data-template` attribute, but it is possible to bind multiple lists, or even nested lists, using named template elements or providing a context. See [[binding lists]] for more information.
+When only one list is represented in a given context, there is no need to add a value to the `data-list` attribute, but it is possible to bind multiple lists, or even nested lists, using named list elements or providing a context. See [[binding lists]] for more information.
 
 <details>
 <summary>Example for bindList</summary>
@@ -335,7 +335,7 @@ Source HTML:
 <h1>Shopping list</h1>
 
 <ul>
-	<li data-template data-bind:text>Item name</li>
+	<li data-list data-bind:text>Item name</li>
 </ul>
 ```
 
@@ -381,9 +381,9 @@ The callback will be called with the following parameters:
 
 The callback must return the value of `$listItem`, allowing you to manipulate it in the callback.
 
-Within the callback, you may wish to modify the template element. The provided `$element` is a clone of the original template element. It has not had its data bound yet, but it has been attached to the document at the correct location.
+Within the callback, you may wish to modify the list element. The provided `$element` is a clone of the original list element. It has not had its data bound yet, but it has been attached to the document at the correct location.
 
-Being able to modify the template element and manipulate the value of `$listItem` is useful for when data is being provided from a source that is difficult/inefficient to manipulate beforehand.
+Being able to modify the list element and manipulate the value of `$listItem` is useful for when data is being provided from a source that is difficult/inefficient to manipulate beforehand.
 
 <details>
 <summary>Example 1 for bindListCallback</summary>
@@ -394,7 +394,7 @@ Source HTML:
 <h1>Shopping list</h1>
 
 <ul>
-	<li data-template data-bind:text>Item</li>
+	<li data-list data-bind:text>Item</li>
 </ul>
 ```
 
@@ -435,11 +435,11 @@ Source HTML:
 ```html
 <h1>Menu</h1>
 <ul>
-	<li data-template>
+	<li data-list>
 		<h2 data-bind:text="title">Menu item title</h2>
 		<p>Ingredients:</p>
 		<ul>
-			<li data-template data-bind:text>Ingredient goes here</li>
+			<li data-list data-bind:text>Ingredient goes here</li>
 		</ul>	
 	</li>
 </ul>
@@ -477,11 +477,11 @@ Output HTML:
 <html>
 <body>
     <h1>Menu</h1>
-    <ul id="template-parent-62fe445401332">
+    <ul id="list-parent-62fe445401332">
         <li>
             <h2>Roast king oyster mushroom</h2>
             <p>Ingredients:</p>
-            <ul id="template-parent-62fe44540144e">
+            <ul id="list-parent-62fe44540144e">
                 <li>hazelnut</li>
                 <li>summer truffle</li>
                 <li>black garlic</li>
@@ -490,7 +490,7 @@ Output HTML:
         <li>
             <h2>Cornish skate wing</h2>
             <p>Ingredients:</p>
-            <ul id="template-parent-62fe44540144e">
+            <ul id="list-parent-62fe44540144e">
                 <li>borlotti cassoulet</li>
                 <li>lilliput caper</li>
                 <li>baby gem</li>
@@ -500,7 +500,7 @@ Output HTML:
         <li>
             <h2>Aged Derbyshire beef</h2>
             <p>Ingredients:</p>
-            <ul id="template-parent-62fe44540144e">
+            <ul id="list-parent-62fe44540144e">
                 <li>turnip</li>
                 <li>pickled mustard</li>
                 <li>bone marrow mash</li>
@@ -518,7 +518,7 @@ Output HTML:
 
 `DocumentBinder::bindTable(BindableTable $tableData, ?Element $context = null):void`
 
-Outputting a data structure to an HTML Table could easily be achieved by adding the `data-template` attribute to a `<tr>` element, then using `bindList` an described in the previous example. However, because HTML tables can define their data structure by defining a `<thead>`, the `bindTable` function allows mapping different data structures to a pre-defined output.
+Outputting a data structure to an HTML Table could easily be achieved by adding the `data-list` attribute to a `<tr>` element, then using `bindList` an described in the previous example. However, because HTML tables can define their data structure by defining a `<thead>`, the `bindTable` function allows mapping different data structures to a pre-defined output.
 
 The content of `BindableTable $tableData` can be:
 
