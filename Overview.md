@@ -1,12 +1,57 @@
-The functionality of DomTemplate is split into ??? categories:
+The functionality of DomTemplate is split into four categories. Use this quick list to briefly get an idea of what each function looks like in your code:
 
 1. Bind data to HTML using `data-bind` attributes
 
+Inject data from a source such as your database directly into the HTML in various ways.
+
+HTML:
+
+```html
+<p>Your basket contains <span data-bind:text="count">0</span> items totalling <span data-bind:text="total">£0.00</span></p>
+```
+
+```php
+function example(DocumentBinder $binder, ShoppingBasket $basket):void {
+	$binder->bindKeyValue("count", count($basket->getItems());
+	$binder->bindKeyValue("total", $basket->getTotal()->format());
+}
+```
+
 2. Bind lists of data to HTML using `data-list` attributes
+
+```html
+<h1>Shopping list</h1>
+<ul>
+	<li data-list data-bind:text>Shopping list item</li>
+</ul>
+```
+
+```php
+function example(DocumentBinder $binder):void {
+	$shoppingList = ["Eggs", "Tomatoes", "Bread", "Milk"];
+	$binder->bindList($shoppingList);
+}
+```
 
 3. Use custom HTML elements to import fragments of HTML
 
+```html
+<h3>Account details</h3>
+<profile-selector />
+```
+
 4. Template pages 
+
+```html
+<!--
+extends=base-template
+[vars]
+title=Your account
+-->
+
+<h3>Account details</h3>
+<profile-selector />
+```
 
 Code examples in this guide
 ---------------------------
