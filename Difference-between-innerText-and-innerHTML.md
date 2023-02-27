@@ -34,7 +34,7 @@ Given this HTML:
 ```html
 <h1>User list</h1>
 <ul>
-	<li data-template data-bind:html="displayName">User name</li>
+	<li data-list data-bind:html="displayName">User name</li>
 </ul>
 ```
 
