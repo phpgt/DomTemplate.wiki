@@ -1,6 +1,6 @@
 The functionality of DomTemplate is split into four categories. Use this quick list to briefly get an idea of what each function looks like in your code:
 
-## 1. Bind data to HTML using `data-bind` attributes
+### 1. Bind data to HTML using `data-bind` attributes
 
 Inject data from a source such as your database directly into the HTML in various ways.
 
@@ -17,7 +17,7 @@ function example(DocumentBinder $binder, ShoppingBasket $basket):void {
 }
 ```
 
-## 2. Bind lists of data to HTML using `data-list` attributes
+### 2. Bind lists of data to HTML using `data-list` attributes
 
 ```html
 <h1>Shopping list</h1>
@@ -33,14 +33,14 @@ function example(DocumentBinder $binder):void {
 }
 ```
 
-## 3. Use custom HTML elements to import fragments of HTML
+### 3. Use custom HTML elements to import fragments of HTML
 
 ```html
 <h3>Account details</h3>
 <profile-selector />
 ```
 
-## 4. Template pages 
+### 4. Template pages 
 
 ```html
 <!--
