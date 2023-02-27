@@ -10,7 +10,7 @@ On any element that you wish to bind data to, a _bind attribute_ can be set that
 
 + the attribute name starting with `data-bind`
 + followed by a colon
-+ followed by the _bind property_ - what `HTMLElement` property to bind to
++ followed by the _bind property_ - [what `HTMLElement` property to bind to](#bind-properties)
 + optionally, a _bind key_ can be supplied after an equals sign (`=`)
 
 Some examples, to help visualise the different parts of a data bind attribute:
