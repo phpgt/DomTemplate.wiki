@@ -16,7 +16,7 @@ Source HTML:
 <h1>Wealthiest countries of the world</h1>
 
 <ul>
-	<li data-template>
+	<li data-list>
 		<img src="/flags/{{code}}.png" alt="Flag of {{name}}" />
 		<p data-bind:text="name">Country name</p>
 	</li>
@@ -65,4 +65,4 @@ Output HTML:
 
 *****
 
-Next, learn how to [bind lists of data with `data-template` attributes](binding-lists).
+Next, learn how to [bind lists of data with `data-list` attributes](binding-lists).
