@@ -7,13 +7,23 @@ Inject data from a source such as your database directly into the HTML in variou
 HTML:
 
 ```html
-<p>Your basket contains <span data-bind:text="count">0</span> items totalling <span data-bind:text="total">£0.00</span></p>
+<p>Welcome back, <span data-bind:text="firstName">user</span>!</p>
+<form>
+	<label>
+		<span>Set your status</span>
+		<input name="status" data-bind:value="status" />
+	</label>
+</form>
 ```
 
 ```php
-function example(DocumentBinder $binder, ShoppingBasket $basket):void {
-	$binder->bindKeyValue("count", count($basket->getItems());
-	$binder->bindKeyValue("total", $basket->getTotal()->format());
+function example(DocumentBinder $binder):void {
+	$data = [
+		"firstName" => "Evgeniy",
+		"lastName" => "Stepanov",
+		"status" => "Building a Testing Framework for Distributed IDEs",
+	];
+	$binder->bindData($data);
 }
 ```
 
