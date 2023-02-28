@@ -18,12 +18,12 @@ HTML:
 
 ```php
 function example(DocumentBinder $binder):void {
-	$data = [
+	$userData = [
 		"firstName" => "Evgeniy",
 		"lastName" => "Stepanov",
 		"status" => "Building a Testing Framework for Distributed IDEs",
 	];
-	$binder->bindData($data);
+	$binder->bindData($userData);
 }
 ```
 
