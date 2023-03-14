@@ -1,4 +1,4 @@
-+ [DomTemplate overview](overview)
++ [[Overview]]
 
 # Binding data
 
