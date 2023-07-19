@@ -287,6 +287,6 @@ There are three nested lists bound in the above example. The `<customer-list>` e
 
 *****
 
-Next, learn how to [bind tabular data into HTML tables](binding-tables).
+Next, learn how to [[automatically remove unbound elements]].
 
 [HTML Component files]: https://github.com/PhpGt/DomTemplate/wiki/html-components
