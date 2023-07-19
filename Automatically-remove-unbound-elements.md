@@ -54,3 +54,8 @@ In the above example, the error message is defined in the HTML, but if there is 
 The PHP passes the example authentication system the user email and password, and if it succeeds, the user is redirected to the admin page.
 
 If the authentication system throws an exception, the exception message is bound to the "error" bind key, and the error message element is not removed from the page.
+
+***
+
+
+Next, learn how to [bind tabular data into HTML tables](binding-tables).
