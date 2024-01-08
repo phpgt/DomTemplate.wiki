@@ -268,6 +268,8 @@ class CalendarEvent {
 }
 ```
 
+Run this example code locally: https://github.com/PhpGt/DomTemplate/blob/master/examples/binding/14-iterator-aggregate.php
+
 *****
 
 Next, learn about [HTML components](html-components).
