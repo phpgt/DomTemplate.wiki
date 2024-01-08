@@ -17,7 +17,7 @@ HTML:
 ```
 
 ```php
-function example(DocumentBinder $binder):void {
+function example(Binder $binder):void {
 	$userData = [
 		"firstName" => "Evgeniy",
 		"lastName" => "Stepanov",
@@ -37,7 +37,7 @@ function example(DocumentBinder $binder):void {
 ```
 
 ```php
-function example(DocumentBinder $binder):void {
+function example(Binder $binder):void {
 	$shoppingList = ["Eggs", "Tomatoes", "Bread", "Milk"];
 	$binder->bindList($shoppingList);
 }
@@ -71,7 +71,7 @@ Throughout this guide, example code is provided as HTML and PHP snippets. All PH
 To run the code examples locally, there is a need for some boilerplate code. Take a look at the examples directory for some pre-written scripts, or use the following as your boilerplate when running these examples:
 
 ```php
-function example(DocumentBinder $binder):void {
+function example(Binder $binder):void {
 	// Your code here!
 }
 
