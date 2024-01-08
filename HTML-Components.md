@@ -67,9 +67,9 @@ With components being able to be stored in separate directories, it's possible t
 
 It's possible to put components within any HTML file, including within other components' HTML. There is no limit to the number of layers components will expand through.
 
-## Planned new functionality
+# PHP functionality of components
 
-Currently, components are just HTML files but there's future functionality planned to add isolated PHP functionality to components. This functionality is tracked in https://github.com/PhpGt/DomTemplate/issues/331
+// TODO: Document how to add isolated `go` and `do` functions to components, using `ComponentBinder`.
 
 *****
 
