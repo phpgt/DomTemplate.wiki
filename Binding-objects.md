@@ -202,7 +202,7 @@ Implementing your own Iterator can be done in whatever way you prefer, defining 
 
 Applying `IteratorAggregate` to a class involves adding a `getIterator()` function, which can return any object that is `iterable`. By isolating the iterable functionality into a single function, this promotes clean coding of classes and helps visually identify the functionality when scan-reading through code.
 
-Whether you have a `Generator`, `Traversable` or an `array`, you can use the `yield from` syntax to return an iterator to your data collection.
+Whether you have a `Generator`, `Traversable` or an `array`, you can use the [`yield from` syntax][php-yield-from] to return an iterator to your data collection.
 
 A quick example of how an object can be used to define its own set of data, as well as yielding from a collection of other data objects:
 
@@ -274,3 +274,4 @@ Next, learn about [HTML components](html-components).
 
 [php-iterator]: https://www.php.net/manual/en/class.iterator.php
 [php-iterator-aggregate]: https://www.php.net/manual/en/class.iteratoraggregate.php
+[php-yield-from]: https://www.php.net/manual/en/language.generators.syntax.php#control-structures.yield.from
