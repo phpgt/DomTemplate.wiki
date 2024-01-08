@@ -186,10 +186,31 @@ The important detail to notice here is the use of nesting using the dot characte
 
 With this style of binding, complex data structures can be bound to the page with a single operation, saving lots of repetition and potential debugging time during development.
 
-# IteratorAggregate objects
+# Iterator and IteratorAggregate objects
 
-// TODO: Document how an object can represent its own data and a sub-list of other objects.
+When working with lists of data, such as an `array` of objects, the [`bindList` function](binding-lists) can be used to bind a list of repeating elements to the document.
+
+When using `bindData` to bind objects to the document, it's possible that a bound object can also represent a list of data. This can be achieved in one of three ways:
+
+1. The object has a public iterable property named according to the [`data-bind:list` attribute](binding-nested-lists).
+2. The object implements `Iterator`.
+3. The object implements `IteratorAggregate`.
+
+If an object you are binding is `iterable`, and there are `data-list` elements in the current bind scope, the object itself will be iterated upon to generate the list of elements. This allows an object to represent an outer record of data as well as a list of associated data. For example, a `CalendarDay` object could implement `Iterator<CalendarEvent>`, binding the current day's details along with a list of the events within the current day.
+
+Implementing your own Iterator can be done in whatever way you prefer, defining the [`current`, `key`, `next`, `rewind`, and `valid` functions][php-iterator] yourself, but the recommended approach due to its simplicity is by `implementing [IteratorAggregate][php-iterator-aggregate]`.
+
+Applying `IteratorAggregate` to a class involves adding a `getIterator()` function, which can return any object that is `iterable`. By isolating the iterable functionality into a single function, this promotes clean coding of classes and helps visually identify the functionality when scan-reading through code.
+
+A quick example of how an object can be used to define its own set of data, as well as representing a collection of other data objects:
+
+```html
+
+```
 
 *****
 
 Next, learn about [HTML components](html-components).
+
+[php-iterator]: https://www.php.net/manual/en/class.iterator.php
+[php-iterator-aggregate]: https://www.php.net/manual/en/class.iteratoraggregate.php
