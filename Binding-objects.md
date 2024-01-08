@@ -186,6 +186,10 @@ The important detail to notice here is the use of nesting using the dot characte
 
 With this style of binding, complex data structures can be bound to the page with a single operation, saving lots of repetition and potential debugging time during development.
 
+# IteratorAggregate objects
+
+// TODO: Document how an object can represent its own data and a sub-list of other objects.
+
 *****
 
 Next, learn about [HTML components](html-components).
