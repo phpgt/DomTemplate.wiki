@@ -69,7 +69,13 @@ It's possible to put components within any HTML file, including within other com
 
 # PHP functionality of components
 
-// TODO: Document how to add isolated `go` and `do` functions to components, using `ComponentBinder`.
+When binding data to the document as a whole, the `DocumentBinder` class is usually used, which has access to the whole document. However, since HTML components allow you to isolate a sub-tree of the document within a custom HTML tag, it is useful to be able to bind to just the component itself, without accidentally leaking data elsewhere into the document.
+
+This can be achieved using the `ComponentBinder` class, which has identical functionality to the `DocumentBinder` apart from it takes a single element as an extra dependency.
+
+The `ComponentBinder` can be used in exactly the same manner as with the `DocumentBinder`, and has no additional functionality. Its only purpose is to automatically constrain the binding process to a given context element.
+
+Both the `ComponentBinder` and the `DocumentBinder` extend from the abstract `Binder` base class. This is so that in WebEngine applications, when adding type hints in a `go` or `do` function, you will automatically be provided with the appropriate type of `Binder`, depending on whether you are in the context of page's PHP logic file, or a component's PHP logic file.
 
 *****
 
