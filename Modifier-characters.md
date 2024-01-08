@@ -124,6 +124,20 @@ The boolean modifier checks for a truthy value, but this can be inverted to chec
 
 > This modifier character is [currently in development](https://github.com/PhpGt/DomTemplate/issues/310), and will be released with the next version. It's intended to make it easier to add the `checked` attribute to a set of radio buttons.
 
+## Removing elements with a boolean modifier
+
+It's possible to remove an element from the document when a certain condition is true/truthy by marking the element with the `data-bind:remove` attribute. If the boolean modifier is triggered, the element will be removed from the document.
+
+The inverse logic can be applied by adding an exclamation mark (`!`) to the start of the bind value.
+
+In this example, a bound object has an `isDay` boolean property, and the appropriate span is removed from the document, leaving the correct sentence behind:
+
+```html
+<p id="day-or-night">Is it day or night? <span data-bind:remove="?isDay">It's nighttime!</span><span data-bind:remove="?!isDay">It's daytime!</span></p>
+```
+
+If the bound object has a truthy `isDay` property, the span containing "It's nighttime" will be removed, and the span containing "It's daytime" will persist.
+
 *****
 
 Next, learn how to [inject data into HTML with `{{curly braces}}`](injection).
