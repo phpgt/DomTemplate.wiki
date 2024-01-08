@@ -202,10 +202,70 @@ Implementing your own Iterator can be done in whatever way you prefer, defining 
 
 Applying `IteratorAggregate` to a class involves adding a `getIterator()` function, which can return any object that is `iterable`. By isolating the iterable functionality into a single function, this promotes clean coding of classes and helps visually identify the functionality when scan-reading through code.
 
-A quick example of how an object can be used to define its own set of data, as well as representing a collection of other data objects:
+Whether you have a `Generator`, `Traversable` or an `array`, you can use the `yield from` syntax to return an iterator to your data collection.
+
+A quick example of how an object can be used to define its own set of data, as well as yielding from a collection of other data objects:
 
 ```html
+<!DOCTYPE html>
+<h1>Events for <span data-bind:text="dateString">1st Jan 2000</span>:</h1>
 
+<ol>
+	<li data-list>
+		<time data-bind:text="eventStartTimeText">00:00</time>
+		<p data-bind:text="title">Title of event</p>
+	</li>
+</ol>
+```
+
+```php
+function example(Binder $binder, CalendarDay $calendarDay):void {
+	$binder->bindData($calendarDay);
+}
+```
+
+And the two classes that are used to represent the bound data:
+
+```php
+class CalendarDay implements IteratorAggregate {
+	private DateTime $dateTime;
+
+	public function __construct(
+		public int $year,
+		public int $month,
+		public int $day,
+		private EventRepository $eventRepository,
+	) {
+		$this->dateTime = new DateTime("$year-$month-$day");
+	}
+
+	#[BindGetter]
+	public function getDateString():string {
+		return $this->dateTime->format("jS M Y");
+	}
+
+	/** @return Traversable<CalendarEvent> */
+	public function getIterator():Traversable {
+		yield from $this->eventRepository->getEventsForDate(
+        		$this->year,
+        		$this->month,
+        		$this->day,
+        	);
+	}
+}
+
+class CalendarEvent {
+	public function __construct(
+		public string $id,
+		public DateTime $eventStart,
+		public string $title,
+	) {}
+
+	#[BindGetter]
+	public function getEventStartTimeText():string {
+		return $this->eventStart->format("H:i");
+	}
+}
 ```
 
 *****
