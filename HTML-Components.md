@@ -77,6 +77,8 @@ The `ComponentBinder` can be used in exactly the same manner as with the `Docume
 
 Both the `ComponentBinder` and the `DocumentBinder` extend from the abstract `Binder` base class. This is so that in WebEngine applications, when adding type hints in a `go` or `do` function, you will automatically be provided with the appropriate type of `Binder`, depending on whether you are in the context of page's PHP logic file, or a component's PHP logic file.
 
+// TODO: Link to the WebEngine documentation, when it's available.
+
 *****
 
 Next, learn how to [template pages using Partial HTML](partials).
