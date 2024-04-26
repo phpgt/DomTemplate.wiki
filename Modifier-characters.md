@@ -71,8 +71,7 @@ HTML:
 ```html
 <input name="country" data-bind:value="@name" />
 
-<!-- which is synonymous to: -->
-<input name="country" data-bind:value="country" />
+<!-- which is synonymous to: <input name="country" data-bind:value="country" /> -->
 ```
 
 PHP:
