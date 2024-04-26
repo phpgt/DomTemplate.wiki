@@ -86,6 +86,14 @@ Output HTML:
 <input name="country" value="TW" />
 ```
 
+As it is so common to use the `name` attribute's value as the bind attribute value, a shorthand was introduced in v3.4.1 allowing the single `@` character to be used in place of `@name`.
+
+Example HTML:
+
+```html
+<input name="country" data-bind:value="@" />
+```
+
 ## Boolean modifier `?`
 
 Adding a question mark as the first character of the bind key can be used to toggle the presence of any attribute, depending on whether the bound value is truthy.
