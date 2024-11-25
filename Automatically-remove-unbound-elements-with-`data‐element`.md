@@ -2,7 +2,9 @@ When an element has a `data-bind` attribute, if there is nothing bound to the el
 
 It is sometimes useful to _only_ display elements when they have data bound to them. A common example is when there's an error in a form; if there is no error message bound, the element containing the error message should ideally not exist anywhere in the document.
 
-Similar to the `data-list` attribute, when dealing with single elements the `data-element` attribute can be added to any element, which will automatically remove the element if it doesn't get bound before the `cleanupDocument()` function is called. In WebEngine applications, the document is cleaned automatically after your code has executed.
+Similar to the `data-list` attribute that deals with a list of repeating elements, when dealing with single elements the `data-element` attribute can be added, which will automatically remove the element if it doesn't get bound before the `cleanupDocument()` function is called. In WebEngine applications, the document is cleaned automatically after your code has executed.
+
+## Example binding an error message to a form
 
 Example html:  
 
@@ -53,7 +55,36 @@ In the above example, the error message is defined in the HTML, but if there is 
 
 The PHP passes the example authentication system the user email and password, and if it succeeds, the user is redirected to the admin page.
 
-If the authentication system throws an exception, the exception message is bound to the "error" bind key, and the error message element is not removed from the page.
+If the authentication system throws an exception, the exception message is bound to the "error" bind key, and therefore the error message element is _not_ removed from the page.
+
+## Using `data-element` with an attribute value to toggle the presence of an element
+
+The above example has a `data-element` attribute _without_ an attribute value. When `data-element` is used without a value, the `data-bind` attribute is used to decide whether or not to remove the element from the document - if the element is not bound, it will be removed.
+
+Sometimes you may not have any data to bind, but would still like to toggle an element's presence. This can be done by adding the bind key to the `data-element` attribute itself. For example, `<div data-element="error">` will be removed from the document if there is no `error` key bound, even though there is no `data-bind` attribute present.
+
+In this case, only "truthy" bind values will prevent the element from being removed. "Falsey" bind values will still remove the element. This allows you to use a boolean or other truthy/falsey data type as the toggle.
+
+Example only showing the delete button to admin users:
+
+HTML
+
+```html
+<div class="panel">
+	<button name="do" value="save">Save record</button>
+	<button data-element="isAdmin" name="do" value="delete">Delete record</button>
+</div>
+```
+
+```php
+function example(
+	DocumentBinder $binder,
+	User $user,
+):void {
+	// Bind the "isAdmin" bind value. If the value is false, all data-elements of isAdmin will be removed.
+	$binder->bindKeyValue("isAdmin", $user->isAdmin());
+}
+```
 
 ***
 
