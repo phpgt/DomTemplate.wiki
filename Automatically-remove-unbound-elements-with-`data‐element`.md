@@ -65,12 +65,14 @@ Sometimes you may not have any data to bind, but would still like to toggle an e
 
 In this case, only "truthy" bind values will prevent the element from being removed. "Falsey" bind values will still remove the element. This allows you to use a boolean or other truthy/falsey data type as the toggle.
 
-Example only showing the delete button to admin users:
+Example only showing the certain elements to admin users:
 
 HTML
 
 ```html
 <div class="panel">
+	<p>You are logged in as <span data-bind:text="username">username</span></p>
+	<p data-element="isAdmin">You are an administrator</p>
 	<button name="do" value="save">Save record</button>
 	<button data-element="isAdmin" name="do" value="delete">Delete record</button>
 </div>
