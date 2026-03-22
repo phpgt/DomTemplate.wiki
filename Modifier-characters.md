@@ -132,7 +132,63 @@ The boolean modifier checks for a truthy value, but this can be inverted to chec
 
 ### Boolean value modifier `=`
 
-> This modifier character is [currently in development](https://github.com/PhpGt/DomTemplate/issues/310), and will be released with the next version. It's intended to make it easier to add the `checked` attribute to a set of radio buttons.
+> [!INFO]
+> This feature was added in version 3.6 of the library.
+
+The boolean modifier can also check for a specific value by adding an equals sign after the bind key.
+
+This is useful when the bind key itself will always be truthy, but the attribute should only be added when the bound value matches a particular string.
+
+Here we can see that the `size` bind key is used for all three radio buttons, but each one only becomes checked when the value of `size` matches its condition.
+
+HTML:
+
+```html
+<label>
+	<input type="radio" name="size" value="s" data-bind:checked="?size=s" />
+	<span>Small</span>
+</label>
+<label>
+	<input type="radio" name="size" value="m" data-bind:checked="?size=m" />
+	<span>Medium</span>
+</label>
+<label>
+	<input type="radio" name="size" value="l" data-bind:checked="?size=l" />
+	<span>Large</span>
+</label>
+```
+
+PHP:
+
+```php
+function example(DocumentBinder $binder, string $size):void {
+	$binder->bindKeyValue("size", $size);
+}
+```
+
+Output HTML when `$size === "m"`:
+
+```html
+<label>
+	<input type="radio" name="size" value="s" />
+	Small
+</label>
+<label>
+	<input type="radio" name="size" value="m" checked />
+	Medium
+</label>
+<label>
+	<input type="radio" name="size" value="l" />
+	Large
+</label>
+```
+
+This syntax can be read as: "toggle this attribute when the bind key equals this value".
+
+For example:
+
++ `data-bind:checked="?size=m"` means "add `checked` when `size` is `m`"
++ `data-bind:selected="?country=GB"` means "add `selected` when `country` is `GB`"
 
 ## Removing elements with a boolean modifier
 
