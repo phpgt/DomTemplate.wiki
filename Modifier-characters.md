@@ -190,6 +190,27 @@ For example:
 + `data-bind:checked="?size=m"` means "add `checked` when `size` is `m`"
 + `data-bind:selected="?country=GB"` means "add `selected` when `country` is `GB`"
 
+### Combining boolean value modifier with attribute modifier
+
+We've seen examples of both of these modifiers above. Did you know they can be combined? The checkbox example HTML above is synonymous with this:
+
+```html
+<label>
+	<input type="radio" name="size" value="s" data-bind:checked="?@name=@value" />
+	<span>Small</span>
+</label>
+<label>
+	<input type="radio" name="size" value="m" data-bind:checked="?@name=@value" />
+	<span>Medium</span>
+</label>
+<label>
+	<input type="radio" name="size" value="l" data-bind:checked="?@name=@value" />
+	<span>Large</span>
+</label>
+```
+
+`?@name=@value` expands to replace `@name` with the "name" of the input, and `@value` with its value. If you prefer to not repeat yourself, or if you might change the value of the input in the future, and only want to change on place, this feature might be useful.
+
 ## Removing elements with a boolean modifier
 
 It's possible to remove an element from the document when a certain condition is true/truthy by marking the element with the `data-bind:remove` attribute. If the boolean modifier is triggered, the element will be removed from the document.
