@@ -132,7 +132,7 @@ The boolean modifier checks for a truthy value, but this can be inverted to chec
 
 ### Boolean value modifier `=`
 
-> [!INFO]
+> ![INFO]
 > This feature was added in version 3.6 of the library.
 
 The boolean modifier can also check for a specific value by adding an equals sign after the bind key.
