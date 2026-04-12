@@ -7,7 +7,7 @@ Why not just use DOM to manipulate the page?
 
 The different layers of your application will ideally have a strong separation of concerns. This is typically broken down into three layers: the Model, View, and Controller layers - often referred to as [MVC architecture][wiki-mvc]. When referring to MVC, the _Model_ can be described as the data within the application. The _View_ is the HTML user interface. The _Controller_ is the PHP application logic, and the Controller's job is to bind the data from the Model to the View.
 
-Having a strong separation of concerns means the HTML view can be completely changed without having to change the PHP controller, and vice versa. Directly manipulating the DOM in your PHP code can lead to tightly coupling the PHP and HTML, meaning that a slight change to the HTML source will potentially break existing PHP code, and require updating the PHP every time the page is edited.
+Having a strong [separation of concerns][wiki-separation-of-concerns] means the HTML view can be completely changed without having to change the PHP controller, and vice versa. Directly manipulating the DOM in your PHP code can lead to tightly coupling the PHP and HTML, meaning that a slight change to the HTML source will potentially break existing PHP code, and require updating the PHP every time the page is edited.
 
 Binding data using the data attributes introduced by this project leads to highly readable, maintainable HTML view files that are loosely coupled to the PHP controller logic, meaning that the HTML structure could potentially completely change in layout, and the PHP logic would not need to be changed at all.
 
@@ -52,3 +52,4 @@ To get started, read the [[overview]].
 [dom]: https://www.php.gt/dom
 [domtemplate]: https://www.php.gt/domtemplate
 [wiki-mvc]: https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller
+[wiki-separation-of-concerns]: https://en.wikipedia.org/wiki/Separation_of_concerns
