@@ -1,86 +1,132 @@
-All parts of a web application's user interface are made of HTML. Complex user interfaces like calendars or rich text editors can be made of many nested elements, which would be very difficult to maintain directly within the page. With HTML Components, it's possible to maintain nested HTML structures in separate HTML files and import them into the document by name, using custom HTML tags `<like-this>`. This has the added benefit of being able to reuse components of HTML across different pages (or multiple times within the same page).
+Components let us keep a chunk of HTML in its own file and pull it into the page using a custom element such as `<profile-summary>`.
 
-Example HTML page:
+This is particularly helpful when a section of UI becomes awkward to maintain inline, or when the same structure appears on several pages.
 
-```html
-<p>Pick a date from the calendar</p>
+## A first component
 
-<form method="post">
-	<calendar-control />
-	<button name="do" value="set-date">Pick selected date</button>
-</form>
-```
-
-The `calendar-control` component can be stored in a separate file called `calendar-control.html`, in a component directory.
-
-`_component/calendar-control.html`
+Page HTML:
 
 ```html
-<form method="post">
-	<select name="calendar-year" data-bind:value="selectedYear">
-		<option data-list data-bind:text="year">0000</option>
-	</select>
-	<select name="calendar-month" data-bind:value="selectedMonth">
-		<option data-list data-bind:text="monthName" data-bind:value="month">Month</option>
-	</select>
-
-	<ol>
-		<li data-list>
-			<label>
-				<input type="radio" name="selectedDay" data-bind:value="day" />
-				<span data-bind:text="day">0</span>
-			</label>
-		</li>
-	</ol>
-</form>
+<h2>Account details</h2>
+<profile-summary />
 ```
 
-## Naming convention
+Component file:
 
-A component can be named anything, a long as it contains a hyphen. This is a rule set by the [HTML Living Standard][whatwg-components] to avoid custom element names clashing with new functionality introduced in future HTML versions - official HTML elements will never contain hyphens.
+`_component/profile-summary.html`
 
-It's common to use a namespace-like naming convention with custom elements. For example, in an application that has heavy calendar functionality, all calendar components might have names that begin with `cal-`, which will aid the understanding of where each component lives within the application.
+```html
+<dl>
+	<dt>Name</dt>
+	<dd data-bind:text="name">Guest</dd>
 
-## Storing components in subdirectories
+	<dt>Email</dt>
+	<dd data-bind:text="email">guest@example.com</dd>
+</dl>
+```
 
-A directory path is provided to `PartialContent` objects when they are constructed, indicating where component HTML files are stored. In WebEngine applications, this path defaults to `page/_component`.
+PHP:
 
-When there are many components within an application it may be easier to manage if components were stored in subdirectories of the component directory. For example, assuming the component directory is `page/_component`, a component can be stored in `page/_component/calendar/date-picker.html` and referenced in HTML like this:
+```php
+use GT\DomTemplate\ComponentExpander;
+use GT\DomTemplate\PartialContent;
+
+$expander = new ComponentExpander(
+	$document,
+	new PartialContent(__DIR__ . "/_component"),
+);
+
+$expandedComponents = $expander->expand();
+```
+
+If we do this, the `<profile-summary>` element stays in the document, but its inner HTML is replaced with the component file contents.
+
+## Component names
+
+[The W3C have decided][w3c-custom-elements] that custom component names **must contain a hyphen**.
+
+Good examples:
+
+- `<profile-summary>`
+- `<calendar-control>`
+- `<shop-item-card>`
+
+This keeps custom elements distinct from native HTML elements.
+
+## Components in subdirectories
+
+The `src` attribute lets us load from a subdirectory.
+
+Page HTML:
 
 ```html
 <date-picker src="calendar" />
-```
-
-The `src` attribute is used to load from any subdirectory of the base component directory. It can be nested as much as necessary.
-
-With components being able to be stored in separate directories, it's possible to have components with the same name but loaded from different directories.
-
-```html
-<!-- expand from calendar/date-picker.html -->
-<date-picker src="calendar" />
-
-<!-- expand from christmas/date-picker.html -->
 <date-picker src="christmas" />
 ```
 
+Component files:
+
+- `_component/calendar/date-picker.html`
+- `_component/christmas/date-picker.html`
+
+That gives us a tidy way to organise larger component libraries without inventing a separate naming system.
+
 ## Recursive components
 
-It's possible to put components within any HTML file, including within other components' HTML. There is no limit to the number of layers components will expand through.
+Components can contain other components.
 
-# PHP functionality of components
+So if `profile-summary.html` itself contains `<avatar-image />`, DomTemplate will keep expanding until there are no more matching component files.
 
-When binding data to the document as a whole, the `DocumentBinder` class is usually used, which has access to the whole document. However, since HTML components allow you to isolate a sub-tree of the document within a custom HTML tag, it is useful to be able to bind to just the component itself, without accidentally leaking data elsewhere into the document.
+This makes it practical to build layered interfaces from smaller pieces.
 
-This can be achieved using the `ComponentBinder` class, which has identical functionality to the `DocumentBinder` apart from it takes a single element as an extra dependency.
+## `ComponentBinder`
 
-The `ComponentBinder` can be used in exactly the same manner as with the `DocumentBinder`, and has no additional functionality. Its only purpose is to automatically constrain the binding process to a given context element.
+Once a component has been expanded, we often want to bind data only within that one component, and not leak data binding out to the rest of the document. That is what `ComponentBinder` is for.
 
-Both the `ComponentBinder` and the `DocumentBinder` extend from the abstract `Binder` base class. This is so that in WebEngine applications, when adding type hints in a `go` or `do` function, you will automatically be provided with the appropriate type of `Binder`, depending on whether you are in the context of page's PHP logic file, or a component's PHP logic file.
+```php
+use GT\DomTemplate\ComponentBinder;
 
-// TODO: Link to the WebEngine documentation, when it's available.
+$componentElement = $document->querySelector("profile-summary");
+$componentBinder = new ComponentBinder($document);
+$componentBinder->setDependencies(
+	$elementBinder,
+	$placeholderBinder,
+	$tableBinder,
+	$listBinder,
+	$listElementCollection,
+	$bindableCache,
+);
+$componentBinder->setComponentBinderDependencies($componentElement);
 
-*****
+$componentBinder->bindData([
+	"name" => "Ada",
+	"email" => "ada@example.com",
+]);
+```
 
-Next, learn how to [template pages using Partial HTML](partials).
+The API is intentionally the same as `DocumentBinder`, but the scope is locked to one component subtree.
 
-[whatwg-components]: https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements
+> [!NOTE]
+> In WebEngine applications, you can use the `Binder` helper class, which will be automatically instantiated as a `DocumentBinder` when in page context, and `ComponentBinder` when in component context. 
+
+## Selector contexts inside a component
+
+`ComponentBinder` also accepts selector string contexts:
+
+```php
+$componentBinder->bindKeyValue("title", "Orders", ".heading");
+```
+
+If the selector does not match inside the component, it throws `ContextElementNotFoundException`.
+
+## Hidden `__component` fields in POST forms
+
+When a component contains a `<form method="post">`, DomTemplate automatically prepends a hidden input named `__component` with the component tag name.
+
+That gives server-side code a tidy way to tell which component submitted the form, and makes custom routing easier.
+
+---
+
+Components handle reusable fragments of HTML, but [[Partials]] are used for whole-page templates.
+
+[w3c-custom-elements]: https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements

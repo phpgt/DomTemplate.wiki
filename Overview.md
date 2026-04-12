@@ -1,94 +1,90 @@
-The functionality of DomTemplate is split into four categories. Use this quick list to briefly get an idea of what each function looks like in your code:
+DomTemplate falls into three ideas: 
 
-### 1. Bind data to HTML using `data-bind` attributes
+1) bind data into HTML, 
+2) repeat bits of HTML from lists of data,
+3) compose whole pages from reusable pieces.
 
-Inject data from a source such as your database directly into the HTML in various ways.
+In this guide we will build those ideas up one at a time, starting with the smallest useful examples and then gradually moving into the more advanced behaviour.
 
-HTML:
+## 1. Bind data to HTML elements
 
 ```html
-<p>Welcome back, <span data-bind:text="firstName">user</span>!</p>
-<form>
-	<label>
-		<span>Set your status</span>
-		<input name="status" data-bind:value="status" />
-	</label>
-</form>
+<p>Welcome back, <span data-bind:text="firstName">friend</span>!</p>
+<input name="email" data-bind:value="email" />
 ```
 
 ```php
-function example(Binder $binder):void {
-	$userData = [
-		"firstName" => "Evgeniy",
-		"lastName" => "Stepanov",
-		"status" => "Building a Testing Framework for Distributed IDEs",
-	];
-	$binder->bindData($userData);
-}
+$binder->bindData([
+	"firstName" => "Ada",
+	"email" => "ada@example.com",
+]);
 ```
 
-### 2. Bind lists of data to HTML using `data-list` attributes
+Here we can see the basic pattern of the library: the HTML already contains sensible defaults, and the binder only replaces the pieces we have marked.
+
+## 2. Repeat markup from iterable data
 
 ```html
-<h1>Shopping list</h1>
 <ul>
-	<li data-list data-bind:text>Shopping list item</li>
+	<li data-list data-bind:text>Item</li>
 </ul>
 ```
 
 ```php
-function example(Binder $binder):void {
-	$shoppingList = ["Eggs", "Tomatoes", "Bread", "Milk"];
-	$binder->bindList($shoppingList);
-}
+$binder->bindList([
+	"Tea",
+	"Milk",
+	"Biscuits",
+]);
 ```
 
-### 3. Use custom HTML elements to import fragments of HTML
+If we do this, the original `<li>` is treated as a template and cloned once for each list item.
+
+## 3. Inject partial values with placeholders
 
 ```html
-<h3>Account details</h3>
-<profile-selector />
+<a href="/user/{{id}}">View {{name ?? this user}}</a>
 ```
 
-### 4. Template pages 
+```php
+$binder->bindData([
+	"id" => 210,
+	"name" => "Cody",
+]);
+```
+
+This is handy when we only want to replace part of an attribute or bit of text rather than the whole property.
+
+## 4. Expand components
+
+```html
+<profile-summary />
+```
+
+If there is a matching component file, DomTemplate will replace the contents of the custom element with that component's HTML.
+
+## 5. Extend partial page templates
 
 ```html
 <!--
-extends=base-template
+extends=base-page
 [vars]
-title=Your account
+title=Orders
 -->
 
-<h3>Account details</h3>
-<profile-selector />
+<h1>Orders</h1>
+<ul>
+	<li data-list>
+		<order-item data-bind:id="id" />
+	</li>
+</ul>
 ```
 
-Code examples in this guide
----------------------------
+A partial template allows us to provide reusable outer page layout in a flexible way that can be extended in other pages.
 
-Throughout this guide, example code is provided as HTML and PHP snippets. All PHP code is enclosed within an `example()` function, and any objects that are used in the example are passed as a parameter to the function. If you're in the context of a WebEngine application, the example functions can be seen as your code's `go()` or `do()` functions.
+> [!NOTE]
+> In WebEngine applications, the use of _header.html and _footer.html files might be simple enough for your page template needs - consider using this before reaching for partial page templates - it might be a simpler solution that works for you.
 
-To run the code examples locally, there is a need for some boilerplate code. Take a look at the examples directory for some pre-written scripts, or use the following as your boilerplate when running these examples:
+---
 
-```php
-function example(Binder $binder):void {
-	// Your code here!
-}
-
-$html = <<<HTML
-<!-- Put your page's HTML here -->
-HTML;
-
-$document = new HTMLDocument($html);
-$binder = new DocumentBinder($document);
-
-// Call the example function...
-example($binder);
-// ...then output the manipulated document.
-echo $document;
-```
-
-
-***
-
-In the next section we will learn how to [bind data to HTML elements with `data-bind` attributes](binding).
+Now that we know what the library is for, move on to [[getting started]] so we can wire up a working binder.

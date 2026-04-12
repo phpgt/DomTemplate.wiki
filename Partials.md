@@ -1,121 +1,144 @@
-In any multi-page web application, page documents will inevitably share chunks of HTML, such as the `<head>` and any `<nav>`, or `<footer>` elements that are present on all pages. This is done by _extending_ a "partial" document. Partials can extend other partials, leading to a simple yet powerful page templating.
+Partials let us build page templates in plain HTML using INI syntax at the top of the file.
 
-Like with HTML components, a special directory is used for storing partial views. In WebEngine applications, this defaults to `page/_partial`.
+The everyday use case is straightforward: one page contains its own content, and a comment at the top says which base template it extends.
 
-## Extending a partial
+## A simple partial extension
 
-Any page's content can be "injected" into a partial view by using INI syntax in a comment at the top of the HTML. For example:
-
-`page/index.html`:
+Page HTML:
 
 ```html
 <!--
 extends=base-page
 -->
-<h2>Welcome!</h2>
-<p>I made this website all myself!</p>
+
+<h2>Welcome</h2>
+<p>This page body will be injected into the template.</p>
 ```
 
-In the comment, the partial view `base-page` is chosen. This loads the HTML from `page/_partial/base-page.html` and injects the current page's HTML into a an element specified with the `data-partial` attribute.
+Base template:
 
-`page/_partial/base-page.html`:
-
+`_partial/base-page.html`
 
 ```html
 <!doctype html>
 <html>
 <head>
-	<meta charset="utf-8" />
-	<title data-bind:test="title">My website</title>
+	<title>My site</title>
 </head>
 <body>
 	<header>
-		<h1>My website!</h1>
+		<h1>My site</h1>
 	</header>
-	<main data-partial>
-		The page content will go in here.
-	</main>
-	<footer>
-		<p>Thank you for visiting!</p>
-	</footer>
-</body>
-</html>
-```
 
-In the above example, the `<main>` element is used to contain the HTML content of the `page/index.html` file.
-
-If there are more than one elements with the `data-partial` attribute, an exception of type `PartialInjectionMultiplePointException` will be thrown.
-
-## Pre-binding using template variables
-
-Using INI syntax in the top comment of a partial view, variables can be added to a section named `[vars]`. Any variables set here will be bound to the extended partial page automatically. This is useful for setting things like the `<title>` element of a base template from within the different pages that extend it.
-
-The base template, `main-template.html`:
-
-> Note the `<title>` and `<h1>` elements are referencing the `site-heading` bind key.
-
-```html
-<!doctype html>
-<html>
-<head>
-	<meta charset="utf-8" />
-	<title>My website :: {{site-heading ?? Home}}</title>
-</head>
-<body>
-	<h1 data-bind:text="site-heading">My website!</h1>
 	<main data-partial></main>
-
-	<footer>
-		<p>Thanks for visiting</p>
-	</footer>
 </body>
 </html>
 ```
 
-An extending page, `about.html`:
+PHP:
+
+```php
+use GT\DomTemplate\PartialContent;
+use GT\DomTemplate\PartialExpander;
+
+$partialExpander = new PartialExpander(
+	$document,
+	new PartialContent(__DIR__ . "/_partial"),
+);
+
+$partialExpander->expand();
+```
+
+If we do this, the page's body content is moved into the template's `data-partial` element.
+
+> [!NOTE]
+> WebEngine applications automatically expand any partial content added to pages so the only thing you need to do in WebEngine is place the HTML files in the correct directory. All PHP is automated for you.
+
+## Template variables with `[vars]`
+
+The opening comment can also contain a `[vars]` section.
+
+Page HTML:
 
 ```html
 <!--
-extends=main-template
+extends=base-page
 
 [vars]
-site-title=About me
+title=Orders
+heading=Order history
 -->
-<p>This is my about me page on my amazing website!</p>
-<p>It's a bit short at the moment.</p>
+
+<p>Your recent orders are shown below.</p>
 ```
 
-Once extended, the `site-title` bind key will be set, which is present as a bind placeholder in the `<title>` element, and as a bind attribute on the `<h1>` element of the base template.
-
-Output HTML:
+Base template:
 
 ```html
 <!doctype html>
 <html>
 <head>
-	<meta charset="utf-8">
-	<title>My website :: About me</title>
+	<title>{{title ?? Home}}</title>
 </head>
 <body>
-	<h1>About me</h1>
-	<main>
-		<p>This is my about me page on my amazing website!</p>
-		<p>It's a bit short at the moment.</p>
-	</main>
-
-	<footer>
-		<p>Thanks for visiting</p>
-	</footer>
+	<h1 data-bind:text="heading">Default heading</h1>
+	<main data-partial></main>
 </body>
 </html>
 ```
 
-Take note of the injected `<title>` value and the updated `<h1>` text.
+If we pass a `DocumentBinder` into `expand()`, those variables are bound automatically:
 
-*****
+```php
+$partialExpander->expand(binder: $binder);
+```
 
-This is the last page of the main documentation section.
+## Recursive partials
 
-Further reading: [[Constructing DomTemplate objects]]
+Partials can extend other partials.
 
-[webengine-headers-footers]: https://www.php.gt/docs/webengine/headers-and-footers
+That means we can have:
+
+- a page extending a section layout
+- that section layout extending a global site layout
+
+DomTemplate expands that chain from the inside out until the final page is assembled.
+
+## Rules for the opening comment
+
+The comment is parsed as INI syntax.
+
+That means:
+
+- it must be the leading meaningful node in the document
+- `extends` names the partial file to load
+- `[vars]` provides simple string variables for binding
+
+If the comment is in the wrong place, DomTemplate throws `CommentIniInvalidDocumentLocationException`.
+
+## Injection point rules
+
+The target partial must contain exactly one element marked with `data-partial`.
+
+- If there's no `data-partial` element -> `PartialInjectionPointNotFoundException`
+- If there's more than one `data-partial` element -> `PartialInjectionMultiplePointException`
+
+That keeps the template structure explicit and avoids guesswork.
+
+## Partial file lookup
+
+`PartialContent` resolves partial files from the directory we gave it:
+
+```php
+$partialContent = new PartialContent(__DIR__ . "/_partial");
+```
+
+Then:
+
+- `extends=base-page` -> `_partial/base-page.html`
+
+The same `PartialContent` helper is also used by components.
+
+---
+
+The page composition story is now complete. Next, move on to [[debugging]] so we can see how to inspect where binds came from.

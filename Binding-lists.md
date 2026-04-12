@@ -1,67 +1,49 @@
-Repeating content is a common requirement when developing any web application: where an HTML element and its sub-tree repeats for every item of a dataset. It might be to output items of a to-do list, list users of the system, or show search results - all of these examples repeat HTML sub-trees to represent a list of items.
+Binding lists to the document allows us to take any iterative data such as an array of objects from the database, and clone an element in the document for each item in the list. Each cloned element will also have any `data-bind:*` attributes bound at the point of cloning.  
 
-In your source HTML, to indicate that an element should be repeated for each item of a list, add the `data-list` attribute. Any element that has this attribute will be removed from the document, but the original position in the document will be remembered. Now you can call the `bindList` or `bindListCallback` function, passing in a list of data such as an `array` or other `iterable`, and for each item in the list the original _list element_ will be cloned and added back into the document. The inserted element will be bound with whatever data is contained within the current iteration.
+Any element can be marked as a list element with `data-list`, then DomTemplate can clone it once for each item in an iterable data source.
 
-Note: in all examples in this section, we assume an `HTMLDocument` object is construced and passed to the `DocumentBinder` constructor. Learn more about [[constructing DomTemplate objects]].
+## A simple scalar list
 
-## Simple example
-
-This trivial example shows the basic concept by taking an array of strings that represent the days of the week and binding them to the `<ul>` element. Note that the `<li>` has the `data-list` attribute, along with `data-bind:text` to indicate that its textContent should be set to the value of each respective array item.
-
-Source HTML:
+HTML:
 
 ```html
-<h1>Days of the week</h1>
-
 <ul>
-	<li data-list data-bind:text>Day</li>
+	<li data-list data-bind:text>Item</li>
 </ul>
 ```
 
 PHP:
 
 ```php
-function example(DocumentBinder $binder):void {
-	$days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-	$binder->bindList($days);
-}
+$binder->bindList([
+	"Tea",
+	"Milk",
+	"Biscuits",
+]);
 ```
 
 Output HTML:
 
 ```html
-<h1>Days of the week</h1>
-
 <ul>
-	<li>Monday</li>
-	<li>Tuesday</li>
-	<li>Wednesday</li>
-	<li>Thursday</li>
-	<li>Friday</li>
-	<li>Saturday</li>
-	<li>Sunday</li>
+	<li>Tea</li>
+	<li>Milk</li>
+	<li>Biscuits</li>
 </ul>
 ```
 
-## Non-trivial example
+Because the list items are simple strings, we do not need any named bind keys here.
 
-In the trivial example, we bound an array of strings, but the more likely data structure you will be working with is lists of data, like rows from a database.
+## A list of associative arrays or objects
 
-We'll still use associative arrays in this example to show some simple example data, as if it's come from a database, but it's important to know that the items within a list can be any type of object - either a simple data transfer object (an object with public properties), or an object with functions that are marked as bindable using [Bind or BindGetter PHP Attributes](binding-objects#binding-functions-using-the-bindbindkey-attribute).
-
-Note that there is use of curly braces in this example. To learn how they work, see the section on [[injection]].
-
-Source HTML:
+HTML:
 
 ```html
-<h1>Top selling items</h1>
-
 <ul>
 	<li data-list>
-		<a href="/shop/product/{{id}}">
-			<img src="/product-image/{{id}}.jpg" alt="{{name}} product image" />
-			<span class="name" data-bind:text="name">Product title</span>
-			<p><span data-bind:text="currency">$</span><span data-bind:text="price">0.00</span></p>
+		<a href="/product/{{id}}">
+			<strong data-bind:text="name">Product name</strong>
+			<span data-bind:text="price">0.00</span>
 		</a>
 	</li>
 </ul>
@@ -70,71 +52,281 @@ Source HTML:
 PHP:
 
 ```php
-function example(DocumentBinder $binder):void {
-// The $productList data structure is hard coded here, but 
-// it could be provided from a database.
-	$productList = [
-		[
-			"id" => 67,
-			"name" => "Pot Plant",
-			"currency" => "£",
-			"price" => 8.95
-		],
-		[
-			"id" => 20,
-			"name" => "Umbrella",
-			"currency" => "£",
-			"price" => 11.99
-		],
-		[
-			"id" => 74,
-			"name" => "Wellington Boots",
-			"currency" => "£",
-			"price" => 15.00
-		],
-	];
-
-	$binder->bindList($productList);
-}
+$binder->bindList([
+		["id" => 67, "name" => "Pot plant", "price" => 12.99],
+		["id" => 20, "name" => "Umbrella", "price" => 9.50],
+	]);
+]);
 ```
 
-Output HTML:
+Here we can see the two list systems working together: the `<li>` repeats, and each clone then receives its own key/value data.
+
+An array of associative arrays is used in this example, but wherever possible it is preferred to have a class representation of the data structure - the benefits will become clear as you read on.
+
+## Associative scalar lists and the reserved key `{{}}`
+
+When the iterable keys matter, DomTemplate exposes the current list key through the reserved bind key `{{}}`.
+
+HTML:
 
 ```html
+<section>
+	<div class="currency" data-list>
+		<p data-bind:text="{{}}">CODE</p>
+		<p data-bind:text>Name</p>
+	</div>
+</section>
+```
 
-<h1>Top selling items</h1>
+PHP:
 
+```php
+$binder->bindList([
+	"GBP" => "Pound sterling",
+	"EUR" => "Euro",
+]);
+```
+
+Output HTML: 
+
+```html
+<section>
+	<div class="currency">
+		<p>GBP</p>
+		<p>Pound sterling</p>
+	</div>
+	<div class="currency">
+		<p>EUR</p>
+		<p>Euro</p>
+	</div>
+</section>
+```
+
+## Named list templates
+
+If a page contains more than one list template, it is often clearer to name them.
+
+HTML:
+
+```html
+<section>
+	<ul>
+		<li data-list="languages" data-bind:text>Language</li>
+	</ul>
+
+	<ul>
+		<li data-list="games" data-bind:text>Game</li>
+	</ul>
+</section>
+```
+
+PHP:
+
+```php
+$binder->bindList(["PHP", "TypeScript", "SCSS"], templateName: "languages");
+$binder->bindList(["Portal", "Celeste", "Terraria"], templateName: "games");
+```
+
+This is a little easier to reason about than relying on context alone.
+
+## Using a context instead of a template name
+
+An alternative approach is to pass the document context of where the list should be bound: 
+
+```php
+$binder->bindList(["PHP", "TypeScript"], "#language-panel");
+$binder->bindList(["Portal", "Celeste"], "#game-panel");
+```
+
+In this example, we would have un-named `data-list` elements within the individual elements with ID `language-panel` and `game-panel`. If more than 1 unnamed list element exists in the same context, a `ListElementNotFoundInContextException` will be thrown.
+
+## Nested lists
+
+DomTemplate can recurse through nested iterable data.
+
+HTML:
+
+```html
 <ul>
-	<li>
-		<a href="/shop/product/67">
-			<img src="/product-image/67.jpg" alt="Pot Plant product image" />
-			<span class="name">Pot Plant</span>
-			<p><span>£</span><span>8.95</span></p>
-		</a>
-	</li>
-	<li>
-		<a href="/shop/product/20">
-			<img src="/product-image/20.jpg" alt="Umbrella product image" />
-			<span class="name">Umbrella</span>
-			<p><span>£</span><span>11.99</span></p>
-		</a>
-	</li>
-	<li>
-		<a href="/shop/product/74">
-			<img src="/product-image/74.jpg" alt="Wellington Boots product image" />
-			<span class="name">Wellington Boots</span>
-			<p><span>£</span><span>15.00</span></p>
-		</a>
+	<li data-list>
+		<h2 data-bind:text>Artist name</h2>
+
+		<ul>
+			<li data-list>
+				<h3 data-bind:text>Album title</h3>
+
+				<ol>
+					<li data-list data-bind:text>Track</li>
+				</ol>
+			</li>
+		</ul>
 	</li>
 </ul>
 ```
 
-Some more complex applications will have lists of data shown within other lists. Imagine a customer order list: the outer list will display customers, and each customer can have a list of orders, and each order can have a list of products. The way you approach this is up to you - you may want to bind the different lists separately, using separate data structures for each list, but it is possible to bind nested lists in one operation, by marking where the sub-lists appear using the `data-bind:list` attribute. We will go into more detail on this in the next section.
+PHP:
 
-## `IteratorAggregate` and `ArrayIterator` objects
+```php
+$binder->bindList([
+	"A Band From Your Childhood" => [
+		"This Album is Good" => [
+			"The Best Song You‘ve Ever Heard",
+			"Another Cracking Tune",
+			"Top Notch Music Here",
+			"The Best Is Left ‘Til Last",
+		],
+		"Adequate Collection" => [
+			"Meh",
+			"‘sok",
+			"Sounds Like Every Other Song",
+		],
+	],
+	"Bongo and The Bronks" => [
+		"Salad" => [
+			"Tomatoes",
+			"Song About Cucumber",
+			"Onions Make Me Cry (but I love them)",
+		],
+		"Meat" => [
+			"Steak",
+			"Is Chicken Really a Meat?",
+			"Don‘t Look in the Sausage Factory",
+			"Stop Horsing Around",
+		],
+		"SnaxX" => [
+			"Crispy Potatoes With Salt",
+			"Pretzel Song",
+			"Pork Scratchings Are Skin",
+			"The Peanut Is Not Actually A Nut",
+		],
+	],
+]);
+```
 
-// TODO
+If we do this, the outer list binds artists, the next list binds albums, and the innermost list binds tracks.
 
-*****
+## `data-bind:list` for nested object properties
 
-Next, learn how to [bind nested lists](binding-nested-lists).
+For richer data, `data-bind:list` lets us point at a nested list property.
+
+HTML:
+
+```html
+<article>
+	<h2 data-bind:text="name">Customer</h2>
+
+	<section data-bind:list="orderList">
+		<ul>
+			<li data-list>
+				<strong data-bind:text="id">Order ID</strong>
+				for customer <span data-bind:text="customer.email">you@example.com</span>
+			</li>
+		</ul>
+	</section>
+</article>
+```
+
+If the bound customer object contains an `orderList` property, DomTemplate binds that sub-list into the nested template automatically.
+
+Within the bind operations, nested properties can be addressed with dot notation - in the example above `customer.email` will set the text of the HTML element to the email property of the customer object from the current bound object.
+
+When a custom element is used as the list container, the list name can be inferred from the tag name:
+
+```html
+<order-list data-bind:list>
+	<ul>
+		<li data-list data-bind:text="id">Order ID</li>
+	</ul>
+</order-list>
+```
+
+`order-list` maps to the key `orderList` on the bound object. // TODO: Link to unit test to show this in action.
+
+## `bindListCallback`
+
+`bindListCallback` works like `bindList`, but gives us a hook for each iteration.
+
+```php
+$binder->bindListCallback(
+	$productList,
+	function(\GT\Dom\Element $template, array $row, int|string $key):array {
+		if(($row["stock"] ?? 0) === 0) {
+			$template->classList->add("out-of-stock");
+		}
+
+		$row["price"] = number_format((float)$row["price"], 2);
+		return $row;
+	}
+);
+```
+
+This is useful when we want to tweak the cloned element, adjust the data shape, or skip pre-processing elsewhere.
+
+## `<template data-list>`
+
+List templates do not have to be ordinary visible elements. We can also use real HTML `<template>` elements, which will be unwrapped and removed after binding.
+
+HTML:
+
+```html
+<dl>
+	<template data-list>
+		<dt data-bind:text="{{}}">Key</dt>
+		<dd data-bind:text>Value</dd>
+	</template>
+</dl>
+```
+
+PHP: 
+
+```php
+$binder->bindList([
+	"GBP" => "Pound sterling",
+	"EUR" => "Euro",
+]);
+```
+
+By default, DomTemplate unwraps the template contents and inserts the child nodes into the document.
+
+Output HTML:
+
+```html
+<dl>
+	<dt>GBP</dt>
+	<dd>Pound sterling</dd>
+
+	<dt>EUR</dt>
+	<dd>Euro</dd>
+</dl>
+```
+
+## `data-list-keep-template`
+
+If we want the `<template>` wrapper itself to remain in the output, add `data-list-keep-template`. This is useful if you are planning to [register the template on the client side][client-side-template].
+
+HTML:
+
+```html
+<template data-list data-list-keep-template>
+	<dt data-bind:text="{{}}">Key</dt>
+	<dd data-bind:text>Value</dd>
+</template>
+```
+
+## Supported iterable types
+
+DomTemplate is happy with:
+
+- arrays
+- `Iterator`
+- `IteratorAggregate`
+- `ArrayIterator`
+- iterable objects that also expose bindable properties
+
+That means we can often pass domain objects directly instead of flattening everything into arrays first.
+
+---
+
+When binding lists, we could use associative arrays, but [[binding objects]] opens up many more possibilities.
+
+[client-side-template]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template
