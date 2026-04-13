@@ -29,7 +29,7 @@ If we bind `name`, the element's text content changes. If we bind `bioHtml`, the
 
 ## `class`
 
-Without a modifier, `data-bind:class` adds a class name.
+Without a modifier, `data-bind:class` adds one or more class names.
 
 HTML:
 
@@ -38,6 +38,28 @@ HTML:
 ```
 
 If we bind `extraClass` to `featured`, the element ends up with `class="panel featured"`.
+
+If the bound value contains multiple class names separated by spaces, each one is added individually.
+
+HTML:
+
+```html
+<div class="panel" data-bind:class="stateClasses"></div>
+```
+
+PHP:
+
+```php
+$binder->bindKeyValue("stateClasses", "featured compact");
+```
+
+Output HTML:
+
+```html
+<div class="panel featured compact"></div>
+```
+
+Arrays of strings are supported here too, so you can pass an array such as `["featured", "compacts"]` and DomTemplate will add the class names in the array.
 
 ### The `:` token modifier
 
@@ -51,13 +73,27 @@ HTML:
 
 If `isSelected` is truthy, `selected` is added. If it is falsey, `selected` is removed.
 
+We can also toggle several classes together:
+
+```html
+<li data-bind:class=":isSelected selected featured"></li>
+```
+
+If `isSelected` is truthy, both `selected` and `featured` are added. If it is falsey, they are both removed.
+
 If we omit the explicit token name:
 
 ```html
 <li data-bind:class=":status"></li>
 ```
 
-the bound value itself becomes the token.
+the bound value itself becomes the token. This also works with several class names:
+
+```php
+$binder->bindKeyValue("status", "featured compact");
+```
+
+In that case, both `featured` and `compact` are toggled together.
 
 ### The `?` boolean modifier
 
@@ -149,6 +185,12 @@ Here we are saying:
 - look up the bind key from `name`
 - compare it with the current element's `value`
 - add `checked` when they match
+
+We can also bundle several modifier expressions for the same property by separating them with semicolons:
+
+```html
+<div data-bind:class=":isSelected selected; :isAdmin admin"></div>
+```
 
 ## `data-rebind`
 
