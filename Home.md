@@ -7,11 +7,11 @@ HTML can be made dynamic with `data-bind` and `data-list` attributes, placeholde
 Why not just use DOM to manipulate the page?
 --------------------------------------------
 
-The different layers of your application will ideally have a strong separation of concerns. This is typically broken down into three layers: the Model, View, and Controller layers - often referred to as [MVC architecture][wiki-mvc]. When referring to MVC, the _Model_ can be described as the data within the application. The _View_ is the HTML user interface. The _Controller_ is the PHP application logic, and the Controller's job is to bind the data from the Model to the View.
+The layers of your application should ideally have a strong separation of concerns. The layers are often described as the Model, View, and Controller - referred to as [MVC architecture][wiki-mvc]. In MVC, the _Model_ represents the application's data, the _View_ is the HTML user interface, and the _Controller_ contains the PHP application logic that binds data from the Model to the View.
 
-Having a strong [separation of concerns][wiki-separation-of-concerns] means the HTML view can be completely changed without having to change the PHP controller, and vice versa. Directly manipulating the DOM in your PHP code can lead to tightly coupling the PHP and HTML, meaning that a slight change to the HTML source will potentially break existing PHP code, and require updating the PHP every time the page is edited.
+A strong [separation of concerns][wiki-separation-of-concerns] means that HTML view and PHP logic are not tightly coupled. Changes to the HTML structure should not require changes to the PHP data-binding logic. When PHP code directly manipulates the DOM, the HTML and PHP become closely tied together. As a result, even small changes to the HTML can break existing PHP code and force updates whenever the page structure is edited. Data binding helps avoid this problem.
 
-Binding data using the data attributes introduced by this project leads to highly readable, maintainable HTML view files that are loosely coupled to the PHP controller logic, meaning that the HTML structure could potentially completely change in layout, and the PHP logic would not need to be changed at all.
+By binding data through the `data-bind:*` attributes introduced by DomTemplate, we can create HTML view files that are more readable, maintainable, and loosely coupled to the PHP controller logic. This means the layout and structure of the HTML can change signifciantly without requiring changes to the PHP code.
 
 An example of what using this project looks like in your HTML:
 
