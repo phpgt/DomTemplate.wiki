@@ -25,7 +25,9 @@ title=Your order
 
 <!--
 The INI syntax at the start of an HTML file can be used to configure "partial" views.
-You can quickly see that this page extends the template provided by base-page.html
+You can quickly see that this page extends the template provided by base-page.html and
+that the `title` is set to Your order. This var can be referred to by the base-page,
+setting the page title, for example.
 -->
 
 <h1>Your order</h1>
