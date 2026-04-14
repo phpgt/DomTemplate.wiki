@@ -82,7 +82,7 @@ In the above example, the HTML can be maintained completely separately to the PH
 ```
 
 ```php
-use Gt\Dom\HTMLDocument;
+use GT\Dom\HTMLDocument;
 use GT\DomTemplate\BindableCache;
 use GT\DomTemplate\DocumentBinder;
 
