@@ -95,6 +95,24 @@ $binder->bindKeyValue("status", "featured compact");
 
 In that case, both `featured` and `compact` are toggled together.
 
+#### The inverse token modifier
+
+If we want to toggle a token when a value is falsey rather than truthy, we can add `!` alongside `:`.
+
+HTML:
+
+```html
+<li data-bind:class=":!isVisible hidden"></li>
+```
+
+Here we can read it as: "add `hidden` when `isVisible` is not truthy".
+
+The order of the modifier characters does not matter, so `!:` works in the same way as `:!`:
+
+```html
+<li data-bind:class="!:isVisible hidden"></li>
+```
+
 ### The `?` boolean modifier
 
 The question mark toggles an attribute based on truthiness.
@@ -116,6 +134,12 @@ HTML:
 ```
 
 Here we can read it as: "disable the button when `isEditable` is not truthy".
+
+The order does not matter here either, so `!?` works in the same way as `?!`:
+
+```html
+<button data-bind:disabled="!?isEditable">Save</button>
+```
 
 ## Boolean equality checks with `=`
 
