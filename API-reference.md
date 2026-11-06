@@ -26,7 +26,7 @@ Extend `GT\DomTemplate\BindFilter` and define public instance methods named `fil
 - `setDependency(object $dependency): void`
 - `getDependency(class-string<T> $class): ?T`
 
-Register one shared instance with `registerBindFilter()`. See [[Bind filters]] for chaining, sharing and error handling.
+Register shared provider instances with `registerBindFilter()`. Later providers override matching filter names; earlier providers remain available for other names. See [[Bind filters]] for chaining, sharing and error handling.
 
 ## Context arguments
 

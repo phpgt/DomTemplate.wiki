@@ -71,7 +71,7 @@ There is no automatic service-container lookup or constructor injection. The fil
 
 ## Share filters across pages, components and lists
 
-Use one filter instance for the page, its components and its lists. Binders wired to the same `ElementBinder` and `HTMLAttributeBinder` share the registration automatically. Registering the provider on either the document or component binder makes it available to the other binders using those dependencies, including list and table rows.
+Share the same provider instances across the page, its components and its lists. Binders wired to the same `ElementBinder` and `HTMLAttributeBinder` share the registrations automatically. Registering a provider on either the document or component binder makes it available to the other binders using those dependencies, including list and table rows.
 
 If binders have separately constructed dependencies, register the same filter instance on each:
 
@@ -80,7 +80,18 @@ $pageBinder->registerBindFilter($filters);
 $componentBinder->registerBindFilter($filters);
 ```
 
-There is one active provider per shared binding setup. Registering another instance replaces it. Registrations are not global: an independent document does not inherit another document's filter provider or dependencies.
+### Register several provider classes
+
+Several filter classes can be registered on the same binder:
+
+```php
+$binder->registerBindFilter($defaultFilters);
+$binder->registerBindFilter($applicationFilters);
+```
+
+Here both objects extend `BindFilter`. Each name is looked up in reverse registration order: the application provider can override a default filter, while default filters with other names remain available. A single chain can use methods from several providers. DomTemplate does not supply built-in filters; an application or integrating framework supplies these providers.
+
+Each provider retains its own optional dependencies. Registering a new instance of the same concrete class replaces the earlier instance and gives it the latest registration priority. Registrations are not global: an independent binding setup does not inherit another document's filter providers or dependencies.
 
 ## Values and modifiers
 
@@ -112,7 +123,7 @@ Normal bind-property rules still apply. A text binding writes text, while an HTM
 DomTemplate throws specific exceptions when a matching filtered expression cannot be bound:
 
 - `BindFilterNotRegisteredException` means no provider has been registered.
-- `BindFilterNotFoundException` means the provider has no matching public instance method.
+- `BindFilterNotFoundException` means none of the registered providers has a matching public instance method.
 - `InvalidBindFilterExpressionException` means a filter name is empty or invalid.
 
 All three extend `BindFilterException`, which exposes `filterName` and `expression` for callers that want to add diagnostic context. An unmatched expression does not require a provider. Exceptions thrown inside a filter propagate unchanged.
