@@ -6,6 +6,7 @@ For walkthroughs and examples, use the earlier pages in the guide.
 
 ### `DocumentBinder`
 
+- `registerBindFilter(BindFilter $filter): void`
 - `bindValue(mixed $value, null|string|Element $context = null): void`
 - `bindKeyValue(string $key, mixed $value, null|string|Element $context = null): void`
 - `bindData(mixed $kvp, null|string|Element $context = null): void`
@@ -17,6 +18,15 @@ For walkthroughs and examples, use the earlier pages in the guide.
 ### `ComponentBinder`
 
 `ComponentBinder` exposes the same binding methods as `DocumentBinder`, but confines all binding to one expanded component element.
+
+## Bind filters
+
+Extend `GT\DomTemplate\BindFilter` and define public instance methods named `filterName($value)` for use as `key|name` in binding expressions.
+
+- `setDependency(object $dependency): void`
+- `getDependency(class-string<T> $class): ?T`
+
+Register one shared instance with `registerBindFilter()`. See [[Bind filters]] for chaining, sharing and error handling.
 
 ## Context arguments
 

@@ -3,6 +3,7 @@
 + [[Getting started]]
 + [[Binding basics]]
 + [[Bind properties and modifiers]]
++ [[Bind filters]]
 + [[Binding lists]]
 + [[Binding objects]]
 + [[Binding tables]]

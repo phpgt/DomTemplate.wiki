@@ -13,6 +13,8 @@ Here are the bind properties we will use most often:
 - `remove` removes an element conditionally
 - any other property name is treated as a normal attribute name
 
+Bind expressions can also apply [[bind filters]] before the property or modifier receives the value, for example `data-bind:text="amount|numericOutput"`.
+
 ## `text` and `html`
 
 HTML:

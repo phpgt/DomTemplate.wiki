@@ -95,6 +95,10 @@ $binder->bindData([
 
 If we do this, DomTemplate iterates over each key and applies it anywhere that key is used within the current scope.
 
+## Format values with filters
+
+Use a pipe in a bind expression, such as `data-bind:text="amount|numericOutput"`, to transform a value before binding it. Filters are defined on an explicitly registered filter instance and can be chained. See [[Bind filters]] for registration, optional dependencies and examples.
+
 ## Bind contexts
 
 All the main binding methods accept an optional context.
