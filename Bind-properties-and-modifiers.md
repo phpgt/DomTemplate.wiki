@@ -87,13 +87,40 @@ If we omit the explicit token name:
 <li data-bind:class=":status"></li>
 ```
 
-the bound value itself becomes the token. This also works with several class names:
+a boolean value toggles the class with the same name as the bind key: `true` adds `status`, and `false` removes it. For other values, the bound value itself supplies the tokens. This also works with several class names:
 
 ```php
 $binder->bindKeyValue("status", "featured compact");
 ```
 
 In that case, both `featured` and `compact` are toggled together.
+
+#### Toggle classes independently
+
+A single `data-bind:class` attribute can contain several binding expressions separated by spaces:
+
+HTML:
+
+```html
+<span class="weight" data-bind:class=":overweight :oversize">0,000</span>
+```
+
+PHP:
+
+```php
+$binder->bindKeyValue("overweight", true);
+$binder->bindKeyValue("oversize", true);
+```
+
+Both classes are added, preserving the existing `weight` class. The keys can be bound in either order.
+
+Each new modifier starts another expression. Class names without a modifier belong to the preceding expression, so we can also write:
+
+```html
+<span data-bind:class=":overweight heavy warning :oversize bulky">0,000</span>
+```
+
+Here `overweight` toggles `heavy` and `warning` together, while `oversize` independently toggles `bulky`.
 
 #### The inverse token modifier
 
@@ -216,9 +243,29 @@ We can also bundle several modifier expressions for the same property by separat
 <div data-bind:class=":isSelected selected; :isAdmin admin"></div>
 ```
 
+### Mixing modifiers in class bindings
+
+Space-separated class expressions also support `?` and inverse modifiers, including `:!`, `!:`, `?!` and `!?`:
+
+```html
+<div data-bind:class="?isAdmin :featured !?loggedIn"></div>
+```
+
+Each expression keeps its usual behaviour. `:` adds or removes individual class tokens. `?` sets or removes the entire `class` attribute: binding `isAdmin` to `"admin"` sets `class="admin"`, while a falsey value removes the attribute. `!?loggedIn` removes the entire attribute when `loggedIn` is truthy. A later whole-attribute binding can therefore replace or remove classes added by an earlier binding.
+
+For independently toggled classes, use colon modifiers instead:
+
+```html
+<div data-bind:class=":isAdmin admin :!loggedIn guest" data-rebind></div>
+```
+
+This toggles `admin` when `isAdmin` is truthy and `guest` when `loggedIn` is falsey, preserving unrelated classes. With `data-rebind`, either key can be bound again to update its classes.
+
+Space-separated modifier expressions are supported for `data-bind:class`. For other bind properties, separate multiple expressions with semicolons.
+
 ## `data-rebind`
 
-By default, once a bind attribute has been used, DomTemplate removes it to prevent any further bind functions from affecting the element again.
+By default, DomTemplate removes each expression after its key has been bound. If other expressions remain in the attribute, they stay available until their keys are bound. Once all expressions have been used, the bind attribute is removed.
 
 If we want the property to remain bindable, add `data-rebind`.
 
