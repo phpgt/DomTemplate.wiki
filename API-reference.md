@@ -21,7 +21,7 @@ For walkthroughs and examples, use the earlier pages in the guide.
 
 ## Bind filters
 
-Extend `GT\DomTemplate\BindFilter` and define public instance methods named `filterName($value)` for use as `key|name` in binding expressions.
+Extend `GT\DomTemplate\BindFilter` and define public instance methods named `name($value)` for use as `key|name` in binding expressions.
 
 - `setDependency(object $dependency): void`
 - `getDependency(class-string<T> $class): ?T`

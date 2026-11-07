@@ -20,17 +20,17 @@ Do not put spaces around the pipes. Filter names start with a letter and contain
 
 ## Define and register a filter class
 
-Extend `GT\DomTemplate\BindFilter`. Each filter is a public instance method whose name starts with `filter`, followed by the filter name. For example, `numericOutput` calls `filterNumericOutput()`.
+Extend `GT\DomTemplate\BindFilter`. Each filter is a public instance method with the same name as the filter in the HTML. For example, `numericOutput` calls `numericOutput()`.
 
 ```php
 use GT\DomTemplate\BindFilter;
 
 class DisplayFilters extends BindFilter {
-	public function filterNumericOutput(float $value):string {
+	public function numericOutput(float $value):string {
 		return number_format($value, 2);
 	}
 
-	public function filterUserCurrency(string $value):string {
+	public function userCurrency(string $value):string {
 		$preference = $this->getDependency(CurrencyPreference::class);
 		return ($preference?->symbol ?? "£") . $value;
 	}
@@ -47,7 +47,7 @@ $binder->bindKeyValue("amount", 12345);
 
 With the chained HTML above, the output text is `£12,345.00`. The filters shown here are application code, rather than built-in filters supplied by DomTemplate.
 
-Registration is explicit. DomTemplate does not scan entity attributes, load a specially named application class or look up services. Protected, private and static methods are not exposed as filters, and helper methods without the `filter` prefix cannot be called from a binding expression.
+Registration is explicit. DomTemplate does not scan entity attributes, load a specially named application class or look up services. Protected, private and static methods are not exposed as filters, and the inherited `setDependency()`, `getDependency()` and `getFilter()` methods cannot be called from a binding expression.
 
 ## Optional dependencies
 
@@ -63,7 +63,7 @@ class CurrencyPreference {
 $filters->setDependency(new CurrencyPreference("€"));
 ```
 
-The next call to `filterUserCurrency()` uses `€`. Without a supplied preference, it falls back to `£`.
+The next call to `userCurrency()` uses `€`. Without a supplied preference, it falls back to `£`.
 
 `getDependency(SomeClass::class)` returns a matching supplied object, or `null` if none is available. Parent classes and interfaces can also be requested. If several supplied objects match, the most recently supplied one is returned. Supplying another object of the same concrete class replaces the earlier one.
 
